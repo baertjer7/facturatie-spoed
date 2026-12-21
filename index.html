@@ -278,7 +278,7 @@ const CONS={zonder:{acc:{SU:'590553',SA:'590671',BA:'590796',S:'590715'},non:{SU
             met:{acc:{SU:'590575',SA:'590693',BA:'590811',S:'590730'},non:{SU:'590531',SA:'590656',BA:'590774',S:'590612'}}};
 const ALLCONS=new Set(Object.values(CONS).flatMap(a=>Object.values(a).flatMap(b=>Object.values(b))));
 
-const CATS=[['ped','Pediatrie (kind < 7 jaar)'],['tech','Courante technische prestaties'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
+const CATS=[['tech','Meest voorkomende technische prestaties'],['ped','Pediatrie (kind < 7 jaar)'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
 // id, cat, label NL, code urgentie/MUG, herkenning in brief
 const ACTS=[
  ['gaz','tech','Bloedgas of arteriële katheter (1×/dag)','355530',/arteri[eë]{1,2}l(e)? ?bloedgas|\bbloedgas|\babg\b|\bbga\b|\bpao2\b|gazom[eé]trie|gaz du sang|arteri[eë]le (lijn|katheter|punctie)|\ba-lijn|arterial line|cath[eé]ter art[eé]riel/],
