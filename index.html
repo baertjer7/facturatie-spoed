@@ -96,6 +96,7 @@ aside{position:sticky;top:12px}
 .cd .ch .code{font-family:"Space Grotesk",monospace;font-weight:600;font-size:19px;color:var(--coi)}
 .cd.off .ch .code{text-decoration:line-through;color:var(--mut)}
 .cd .chk{margin:4px 0}
+.cd.done:not(.open) .chk{display:none}.cd.done .ch{cursor:pointer}.cd.done .ch .code{color:var(--ok)}.cd.done{background:color-mix(in srgb,var(--ok) 6%,transparent)}
 .ovh{margin-top:20px;color:var(--mut);font-size:13px;font-weight:600}
 .sumry{font-size:12.5px;color:var(--mut)}
 .sumry .line{padding:4px 0}.sumry .line .code{font-size:13px;color:var(--mut)}.sumry .line .dt{font-size:12px}.sumry .tot{font-size:14px;color:var(--mut);border-top-width:1px}
@@ -139,7 +140,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
     <h2>1. Plak de ontslagbrief van de patiënt</h2>
     <textarea id="letterIn" data-nohot placeholder="Plak hier de volledige spoedbrief uit KWS (anamnese, technische onderzoeken, behandeling, beleid)."></textarea>
     <div class="btns"><button id="analyse">Analyseer brief</button><button class="ghost" id="reset">Nieuwe patiënt</button></div>
-    <p class="hint">De brief blijft in deze browser en wordt nergens naartoe gestuurd. De app maakt de lijst van wat in Oasis moet staan. Rechts (of hieronder op gsm): wat je in Oasis moet nakijken, in het rood tot het afgevinkt is.</p>
+    <p class="hint">De brief blijft in deze browser en wordt nergens naartoe gestuurd.</p>
     <div id="anaMsg"></div>
   </section>
 </div>
@@ -449,7 +450,7 @@ const KNOWN=new Set([...ALLCONS,'590833','475075','767056','767071','212026','21
 
 const rowH=a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}${ib(a[3])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed (spoedarts)</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`;
 const FXTOP=['fd1','fd1m','fd2','fd2m','ft'];
-$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='ped'||c==='fx'?' open':''}><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${c==='fx'?'<p class="hint" style="margin:8px 0">Vingers en tenen: zoals vroeger. Enkel de fractuur aanrekenen als er geen orthopedische opvolging in dit ziekenhuis is, anders de gips.</p>'+ACTS.filter(a=>FXTOP.includes(a[0])).map(rowH).join('')+'<details style="margin-top:10px"><summary style="cursor:pointer"><b>Andere fracturen en luxaties (skelet)</b></summary><p class="hint" style="margin:8px 0">Enkel te gebruiken als de patiënt buiten het ziekenhuis wordt opgevolgd (andere instelling). Fracturen en luxaties van deze zone. Tik op het bot.</p><div id="skel"></div><div hidden>'+ACTS.filter(a=>(a[1]===c||a[1]==='luxs')&&!FXTOP.includes(a[0])).map(rowH).join('')+'</div></details>':(CATHINT[c]?`<p class="hint" style="margin:8px 0">${CATHINT[c]}</p>`:'')+ACTS.filter(a=>a[1]===c).map(rowH).join('')}</div></details>`).join('');
+$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='tech'||c==='ped'?' open':''}><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${c==='fx'?'<p class="hint" style="margin:8px 0">Vingers en tenen: zoals vroeger. Enkel de fractuur aanrekenen als er geen orthopedische opvolging in dit ziekenhuis is, anders de gips.</p>'+ACTS.filter(a=>FXTOP.includes(a[0])).map(rowH).join('')+'<details style="margin-top:10px"><summary style="cursor:pointer"><b>Andere fracturen en luxaties (skelet)</b></summary><p class="hint" style="margin:8px 0">Enkel te gebruiken als de patiënt buiten het ziekenhuis wordt opgevolgd (andere instelling). Fracturen en luxaties van deze zone. Tik op het bot.</p><div id="skel"></div><div hidden>'+ACTS.filter(a=>(a[1]===c||a[1]==='luxs')&&!FXTOP.includes(a[0])).map(rowH).join('')+'</div></details>':(CATHINT[c]?`<p class="hint" style="margin:8px 0">${CATHINT[c]}</p>`:'')+ACTS.filter(a=>a[1]===c).map(rowH).join('')}</div></details>`).join('');
 
 // ---------- skelet voor fracturen
 const BONES=[
@@ -645,11 +646,11 @@ function analyse(){
  $('sed').value=sd?'0':'';if(sd)$('sedEv').textContent='Brief: « '+sd+' » · kies de juiste K/N-categorie van de verrichting.';
  // feedback
  const n=found.length+(e?1:0)+(nF+nO?1:0),m=[];
- m.push(`<div class="msg ok"><b>${n} prestatie(s) herkend</b>Controleer de aangevinkte items en de zinnen uit de brief.</div>`);
- if(!arr)m.push('<div class="msg warn"><b>Aankomstwijze niet gevonden</b>Kies eigen initiatief, verwijsbrief of ziekenwagen.</div>');
- if(!dest)m.push('<div class="msg warn"><b>Bestemming niet gevonden</b>Kies naar huis, opname, IZ, stroke unit of transfer.</div>');
+ m.push(`<div class="msg ok"><b>${n} prestatie(s) herkend</b></div>`);
+ if(!arr)m.push('<div class="msg warn"><b>Aankomstwijze niet gevonden</b></div>');
+ if(!dest)m.push('<div class="msg warn"><b>Bestemming niet gevonden</b></div>');
  if(mugHint)m.push('<div class="msg warn"><b>MUG vermeld in de brief</b>Kies « MUG-interventie » als de MUG van SM Halle uitrukte: alles op het uur van de 112-oproep.</div>');
- m.push('<div class="msg info"><b>Nog in te vullen</b>Uur van aankomst en vertrek (voor het supplement).</div>');
+ m.push('<div class="msg info"><b>Vul aankomst- en vertrekuur in</b></div>');
  $('anaMsg').innerHTML=m.join('');
  CATS.forEach(([c])=>{if(ACTS.some(a=>a[1]===c&&on('x-'+a[0])))$('cat-'+c).open=true});
  compute();
@@ -780,7 +781,8 @@ function compute(){
    }
    add(who,c,a[2],D,TT);
  });
- const s=$('sed').value;
+ let s=$('sed').value,sAuto=false;
+ if(s===''&&redSel.length&&mode!=='cc'){const ix=(L,n)=>L==='K'?(n>=192?5:n>=121?4:n===120?3:n>=76?2:n>=25?1:0):(n>=301?5:n>=201?4:n===200?3:n>=126?2:n>=41?1:0);s=String(Math.max(...redSel.map(a=>{const f=FEES[actCode(a)];return f?ix(f[0],f[1]):0})));sAuto=true}
  if(s!==''&&mode!=='cc'){const x=SED[+s];add(ANESDOC,x[1],x[0],D,TT)}
  if(supp)add(docUG,'590833',`Bijkomend honorarium (${supp.why})`,D,supp.t,'auto');
 
@@ -803,7 +805,7 @@ function compute(){
    if(fu==='ortho')W('info','Fractuurconsult','Alle fracturen worden binnen de week teruggezien op consult orthopedie. Geen distorsies of wondcontroles in dit blok.');
  }
  if(redSel.length){letter.push('Reductie op urgentie onder narcose door urgentie-arts.');letter.push('Radiologische controle post reductie.');
-   if(s==='')W('warn','Reductie zonder sedatiecode','Gebeurde de reductie onder sedatie? Geef dan ook de sedatiecode in.')}
+   if(sAuto)W('err','Sedatiecode ontbreekt',`Reducties gebeuren onder sedatie: ${SED[+s][1]} voorgesteld (${SED[+s][0]}). Geef die in op naam van een anesthesist, of kies de sedatie in het blok Prestaties.`)}
  if(s==='0'&&(redSel.length||sel.some(a=>a[0]==='intub')))W('info','Sedatiecategorie','Kies de categorie volgens de K/N-waarde van de verrichting: dat levert meer op dan de algemene code.');
  const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i&&c!=='475075');
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
@@ -825,7 +827,7 @@ function compute(){
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
    if(l.auto){cc(K('a'),`Staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,'Wordt normaal automatisch toegevoegd volgens het uur: controleer dat het verschijnt.',false,g);return}
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
-   cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'} · arts: ${l.who}`,sub,false,g);
+   cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
    if(ALLCONS.has(code)){
      if(mode==='urg')cc(K('c'),'Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.',false,g);
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
@@ -846,17 +848,19 @@ function compute(){
 
 // ---------- controlelijst
 let ticked={};
+const openC={};
 function renderChecks(){
  const C=last.checks||[],G=last.groups||[];
  const row=c=>`<label class="chk${ticked[c.k]?' done':''}"><input type="checkbox" data-k="${esc(c.k)}"${ticked[c.k]?' checked':''}><span>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</span></label>`;
  $('checks').innerHTML=G.map(g=>{const it=C.filter(c=>c.g===g);if(!it.length)return '';const h=g.head;
-   return `<div class="cd${h&&h.off?' off':''}">${h?`<div class="ch"><span class="code">${esc(dc(h.code))}</span><span class="l">${esc(h.nl)}${ib(h.code)}</span>${h.un?`<button type="button" class="unst" data-un="${h.un}">${h.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</div>`:''}${it.map(row).join('')}</div>`}).join('');
+   const all=it.every(c=>ticked[c.k]);return `<div class="cd${h&&h.off?' off':''}${all&&h?' done':''}${openC[g.id]?' open':''}" data-g="${esc(g.id)}">${h?`<div class="ch"><span class="code">${all?'✓ ':''}${esc(dc(h.code))}</span><span class="l">${esc(h.nl)}${ib(h.code)}</span>${h.un?`<button type="button" class="unst" data-un="${h.un}">${h.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</div>`:''}${it.map(row).join('')}</div>`}).join('');
  $('checksL').innerHTML=C.filter(c=>c.L).map(row).join('');
  $('letterBox').classList.toggle('hide',!C.some(c=>c.L));
  const n=C.filter(c=>ticked[c.k]).length;
  $('prog').textContent=C.length?`${n} / ${C.length} nagekeken`+(n===C.length?' · alles in orde':''):'';
  last.prog=C.length?`${n}/${C.length}`:'';
 }
+$('checks').addEventListener('click',e=>{const c=e.target.closest('.cd.done .ch');if(!c||e.target.closest('button,.inf'))return;const g=c.parentNode.dataset.g;openC[g]=!openC[g];renderChecks()});
 for(const id of ['checks','checksL'])$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks()});
 
 // ---------- profiel
