@@ -127,6 +127,10 @@ th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);verti
 .chk small{display:block;font-weight:400;font-size:13px;color:var(--ink)}
 .chk.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent);color:var(--ok)}
 .chk b.miss{color:var(--err)}
+.optl{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.optl label{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;font-weight:400;cursor:pointer}
+.optl label:has(input:checked){border-color:#1240e0;box-shadow:inset 0 0 0 1px #1240e0}
+.optl input{width:18px;height:18px;margin:0}
 .supp{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#e0111f;color:#fff;font-weight:700;font-size:16px;padding:10px 16px}
 .supp button{background:transparent;border:1px solid #fff;color:#fff;border-radius:8px;min-width:36px;min-height:36px;font-size:16px;cursor:pointer}
 footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
@@ -154,10 +158,10 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
 
   <section class="f">
     <h2>2. Type prestatie</h2>
-    <div class="seg">
+    <div class="optl">
       <label><input type="radio" name="mode" id="m-urg" value="urg" checked> Spoedpassage</label>
       <label><input type="radio" name="mode" id="m-mug" value="mug"> MUG-interventie</label>
-      <label><input type="radio" name="mode" id="m-cc" value="cc"> Reanimatie op afdeling / overlijdensattest</label>
+      <label><input type="radio" name="mode" id="m-cc" value="cc"> Reanimatie op afdeling</label>
     </div>
     <p class="hint" id="modeHint"></p>
   </section>
@@ -165,16 +169,13 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
   <section class="f">
     <h2 id="profTitle">3. Arts</h2>
     <div class="row">
-      <div class="fld"><span>Naam (optioneel)</span><input type="text" id="docName" placeholder="Dr ..."></div>
       <div class="fld"><span>Kwalificatie</span>
         <select id="qual"><option value="SU">Specialist urgentie (SU)</option><option value="SA">Specialist acute (SA)</option><option value="BA">Brevet acute (BA)</option><option value="S">Andere specialist (S)</option></select></div>
       <label class="row"><input type="checkbox" id="acc"> Geaccrediteerd</label>
     </div>
     <div id="mugDocBox" class="hide row">
-      <input type="hidden" id="mugName">
       <div id="ugBox" class="row" style="width:100%">
         <p class="hint" style="width:100%"><b>Spoedarts die de patiënt opvangt op spoed</b> (bilan na MUG): een <b>andere</b> arts dan de MUG-arts hierboven. Hij of zij rekent de spoedconsultatie aan.</p>
-        <div class="fld"><span>Naam spoedarts (verplicht)</span><input type="text" id="ugName" placeholder="Dr ..."></div>
         <div class="fld"><span>Kwalificatie</span>
           <select id="ugQual"><option value="SU">Specialist urgentie (SU)</option><option value="SA">Specialist acute (SA)</option><option value="BA">Brevet acute (BA)</option><option value="S">Andere specialist (S)</option></select></div>
         <label class="row"><input type="checkbox" id="ugAcc"> Geaccrediteerd</label>
@@ -185,7 +186,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
 
   <section class="f" id="sArrival">
     <h2>4. Aankomst</h2>
-    <div class="seg">
+    <div class="optl">
       <label><input type="radio" name="arr" id="a-self" value="self" checked> Op eigen initiatief (zonder verwijsbrief)</label>
       <label><input type="radio" name="arr" id="a-ref" value="ref"> Verwezen door arts (met verwijsbrief)</label>
       <label><input type="radio" name="arr" id="a-amb" value="amb"> Ziekenwagen 100/112 of MUG (met verwijsbrief)</label>
@@ -228,7 +229,6 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
     <div id="transBox" class="hide">
       <div class="row"><label class="row"><input type="checkbox" id="transMug"> Transfer begeleid door een spoedarts (MUG) – 590446</label></div>
       <div class="row" id="transRow">
-        <div class="fld"><span>Arts transfer (naam, optioneel)</span><input type="text" id="transName" placeholder="Dr ..."></div>
         <label class="row"><input type="checkbox" id="ecgTrans"> ECG tijdens het transport</label>
       </div>
       <p class="hint">Komt bovenop de spoedconsultatie of de MUG. Uur en datum = uur van de 112-missie voor de transfer.</p>
@@ -641,9 +641,8 @@ function compute(){
  const add=(who,code,nl,D,T,kind,why,grp)=>lines.push({who,code,nl,d:D,t:T,off:kind==='off',auto:kind==='auto',why,grp});
  const W=(k,b,t)=>msgs.push({k,b,t});
  const mugH=mode==='mug'&&mugt==='halle',sep=mugH&&!on('sameDoc');
- const docMug=$('docName').value.trim()||'MUG-arts';
- const ugN=$('ugName').value.trim();
- const docUG=mode==='mug'?(sep?(ugN||'Spoedarts (andere arts dan MUG)'):docMug):($('docName').value.trim()||'Spoedarts');
+ const docMug='MUG-arts',ugN='';
+ const docUG=mode==='mug'?(sep?'Spoedarts (andere arts dan MUG)':docMug):'Spoedarts';
  const q=sep?$('ugQual').value:$('qual').value,acc=(sep?on('ugAcc'):on('acc'))?'acc':'non';
  const consLbl=`Hoofdconsultatie ${q}, ${acc==='acc'?'geaccrediteerd':'niet geaccrediteerd'}`;
 
@@ -679,9 +678,7 @@ function compute(){
    const mc={halle:['590472','Honorarium MUG met transport naar SM Halle'],other:['590435','Honorarium MUG met transport naar ander ZH']}[mugt];
    add(docMug,mc[0],mc[1],D,T);
    if(on('ecgMug')){add(docMug,'475075','ECG MUG (extramuraal)',D,T,'','','A');add(docMug,'767056','Pseudocode ECG extramuraal (MUG), samen met 475075',D,T,'','','A')}
-   if(mugt==='halle'){add(docUG,CONS.met[acc][q],'Spoedconsultatie na MUG (opvang op spoed): '+consLbl,D,T);
-     if(sep&&!ugN)W('warn','Naam spoedarts ontbreekt','Vul de spoedarts in die de patiënt op spoed opving: een andere arts dan de MUG-arts. Kwalificatie en accreditatie van die arts bepalen de consultatiecode.');
-     else if(sep&&ugN.toLowerCase().replace(/\W/g,'')===docMug.toLowerCase().replace(/\W/g,''))W('warn','Zelfde naam voor MUG en spoed','Spoedarts en MUG-arts zijn dezelfde persoon: vink dan « Uitzondering: dezelfde arts » aan, zodat de app de interessantste optie kiest.')}
+   if(mugt==='halle'){add(docUG,CONS.met[acc][q],'Spoedconsultatie na MUG (opvang op spoed): '+consLbl,D,T)}
  } else {
    add(docUG,'599082',on('death')?'C-consult (vaststelling overlijden)':'C-consult (reanimatie op afdeling)',D,T);
  }
@@ -691,7 +688,7 @@ function compute(){
  const patHere=mode==='urg'||(mode==='mug'&&mugt==='halle');
  // interhospitaal transfer met MUG-arts
  const trans=patHere&&dest==='trans'&&on('transMug');
- if(trans){const tw=$('transName').value.trim()||'Arts transfer',tD='',tT='';
+ if(trans){const tw='Arts transfer',tD='',tT='';
    add(tw,'590446','Honorarium interhospitaal transfer (MUG) van ambulante patiënt',tD,tT,'','','T');
    if(on('ecgTrans')){add(tw,'475075','ECG tijdens het interhospitaal transport',tD,tT,'','','T');add(tw,'767056','Pseudocode ECG extramuraal (transport), samen met 475075',tD,tT,'','','T')}
    if(on('ecgTrans')&&(on('ecg')||on('ecgRet')||on('ecgMug')))W('info','Meerdere ECG’s','ECG tijdens transport aanrekenbaar bovenop het ECG op spoed (volgens de dienst); controleer de dagregel 1×/dag in Oasis.');
@@ -785,7 +782,7 @@ function compute(){
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
    if(mode==='mug'||code==='590446')cc(K('d'),mode==='mug'&&code!=='590446'?'Uur en datum = uur van de 112-oproep'+(l.who===docUG?'':' · '+(l.who===ANESDOC?'anesthesist':l.who===SURGDOC?'chirurg':l.who)):'Uur en datum = uur van de 112-missie voor de transfer','',false,g);
    if(ALLCONS.has(code)){
-     if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
+     if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),'Op naam van de andere spoedarts, niet van de MUG-arts','Twee verschillende artsen.',false,g);
    }
    if((code==='212026'||code==='214023')&&obs)cc(K('o2'),'Staat op de tweede lijn « obs spoed », aangemaakt vóór 00:00','Niet op de eerste lijn.',false,g);
    if(l.who===ANESDOC)cc(K('an'),'Op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.',false,g);
@@ -819,8 +816,8 @@ $('checks').addEventListener('click',e=>{const c=e.target.closest('.cd.done .ch'
 for(const id of ['checks','checksL'])$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks()});
 
 // ---------- profiel
-function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({n:$('docName').value,q:$('qual').value,a:on('acc'),m:$('mugName').value}))}catch(e){}}
-function loadProfile(){try{const p=JSON.parse(localStorage.getItem('factu-profil')||'null');if(p){$('docName').value=p.n||'';$('qual').value=p.q||'SU';$('acc').checked=!!p.a;$('mugName').value=p.m||''}}catch(e){}}
+function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({q:$('qual').value,a:on('acc')}))}catch(e){}}
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem('factu-profil')||'null');if(p){$('qual').value=p.q||'SU';$('acc').checked=!!p.a}}catch(e){}}
 
 document.addEventListener('input',e=>{if(e.target.id!=='letterIn'&&!e.target.dataset?.k)compute()});
 document.addEventListener('change',e=>{if(e.target.id!=='letterIn'&&!e.target.dataset?.k)compute()});
@@ -842,7 +839,7 @@ $('analyse').addEventListener('click',analyse);
 $('reset').addEventListener('click',()=>{
  document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death,#sameDoc,#transMug,#ecgTrans').forEach(x=>x.checked=false);
  ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
- ['sed','transName','ugName','letterIn','age'].forEach(i=>$(i).value='');
+ ['sed','letterIn','age'].forEach(i=>$(i).value='');
  $('nFace').value=0;$('nOther').value=0;
  document.querySelectorAll('.ev').forEach(e=>e.textContent='');$('anaMsg').innerHTML='';
 ticked={};compute();
