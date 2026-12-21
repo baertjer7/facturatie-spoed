@@ -297,8 +297,9 @@ const ACTS=[
  ['pm','rea','Plaatsing voorlopige PM of Swan-Ganz','212214',/(tijdelijke|voorlopige) (pacemaker|pm)|swan[- ]?ganz/],
  ['mci','rea','Inwendige hartmassage','229191',/inwendige hartmassage|open hartmassage/],
  ['asc','punc','Ascitespunctie','355434',/ascitespunctie|paracentese|ascites[^.]{0,20}punctie/],
- ['pleu','punc','Pleurapunctie','355434',/pleurapunctie|thoracocentese|pleura(vocht)?[^.]{0,20}punctie/],
- ['drain','punc','Thoraxdrain – thoracostomie','227496',/thoraxdrain|thoracostomie/],
+ ['pleud','punc','Pleurapunctie, diagnostisch (sinds 1/7/2025)','355994',/diagnostische pleurapunctie|pleurapunctie[^.]{0,40}diagnost/],
+ ['pleu','punc','Pleurapunctie, therapeutisch: evacuatie vocht of lucht (sinds 1/7/2025)','356016',/pleurapunctie|thoracocentese|pleura(vocht)?[^.]{0,20}punctie|exsufflatie/],
+ ['drain','punc','Thoraxdrain (pleuradrain), met of zonder aspiratie (sinds 1/7/2025)','356031',/thoraxdrain|thoracostomie|pleuradrain/],
  ['pl','punc','Lumbaalpunctie','355493',/lumba(a)?l(e)? ?punctie|\blp\b/],
  ['spk','punc','Suprapubische katheter (plaatsing)','262430',/(plaatsing|geplaatst|plaatsen)[^.]{0,30}suprapubi|suprapubische katheter geplaatst/],
  ['sng','punc','Maagsonde bij kind < 7 j.','474250',/maagsonde/],
@@ -306,8 +307,7 @@ const ACTS=[
  ['pan','chir','Panaritium incisie van pulpa','145552',/panarit|paronychia/],
  ['nag','chir','Nagelvenestratie (subunguaal hematoom)','114052',/nagelvenestratie|trepanatie[^.]{0,20}nagel|subungu/],
  ['mat','chir','Wegnemen subcutaan synthesemateriaal (HLK)','280033',/(verwijder|wegnemen|weggenomen)[^.]{0,40}(osteosynthese|synthesemateriaal|k-draad|kirschner)/],
- ['hemh','chir','Incisie hemorroïdale trombose (HLK)','220135',/(hemorro[iï]d|perianale?)[^.]{0,30}tromb|tromb[^.]{0,30}hemorro/],
- ['hemi','chir','Incisie hemorroïdale trombose (Int)','474054',null],
+ ['hemi','chir','Insnijding hemorroïdale trombose','472054',/(hemorro[iï]d|perianale?)[^.]{0,30}tromb|tromb[^.]{0,30}hemorro/],
  ['ongl','chir','Extractie ingegroeide nagel','145530',/ingegroeide (teen)?nagel|unguis incarnatus/],
  ['lsh','lux','Luxatie schouder (glenohumeraal)','296015',null],
  ['lshr','lux','Recidiverende luxatie schouder','296155',null],
@@ -331,9 +331,11 @@ const ACTS=[
 ];
 const SUT=[['sfl','Hechting gelaat < 3 wonden','148013'],['sfg','Hechting gelaat 3 of meer wonden','148035'],['sal','Hechting andere (ook mond, tong) < 3 wonden','148094'],['sag','Hechting andere (ook mond, tong) 3 of meer wonden','148116']];
 // Bron: RIZIV-tariefomzendbrieven artsen (deel, datum van toepassing). Honorarium 100 %, incl. accreditatiesupplement Q waar van toepassing.
-const FEES={"590516":["A","38",53.11,"deel02_20261101"],"590531":["A","38",53.11,"deel02_20261101"],"590553":["A","38",56.05,"deel02_20261101"],"590575":["A","38",56.05,"deel02_20261101"],"590590":["A","34",47.52,"deel02_20261101"],"590612":["A","34",47.52,"deel02_20261101"],"590634":["A","29",40.53,"deel02_20261101"],"590656":["A","29",40.53,"deel02_20261101"],"590671":["A","29",43.07,"deel02_20261101"],"590693":["A","29",43.07,"deel02_20261101"],"590715":["A","34",50.28,"deel02_20261101"],"590730":["A","34",50.28,"deel02_20261101"],"590752":["A","22",30.75,"deel02_20261101"],"590774":["A","22",30.75,"deel02_20261101"],"590796":["A","22",32.98,"deel02_20261101"],"590811":["A","22",32.98,"deel02_20261101"],"590833":["C","4",14.66,"deel02_20261101"],"475075":["K","14,95",21.04,"deel07_20260101"],"212026":["N","40",37.91,"deel07_20260101"],"214023":["N","96",90.97,"deel07_20260101"],"590472":["A","50",70.7,"deel02_20261101"],"590435":["A","75",106.05,"deel02_20261101"],"590446":["A","150",212.09,"deel02_20261101"],"599082":["C","26",49.99,"deel02_20261101"],"355530":["K","6",0.0,"deel07_20260101"],"474294":["K","16,95",31.61,"deel11_20260901"],"262452":["K","15",26.03,"deel09_20260701"],"144594":["K","2",3.16,"deel07_20260101"],"144653":["K","24",37.98,"deel07_20260101"],"255813":["K","20",30.86,"deel09_20260701"],"144712":["K","6",9.49,"deel07_20260101"],"350033":["K","24",36.17,"deel07_20260101"],"353172":["K","156",235.1,"deel07_20260101"],"149133":["K","20",31.65,"deel07_20260101"],"212111":["N","96",90.97,"deel07_20260101"],"355552":["K","19",28.63,"deel07_20260101"],"212214":["N","128",121.3,"deel07_20260101"],"355434":["K","10,5",15.82,"deel07_20260101"],"355493":["K","30",45.21,"deel07_20260101"],"262430":["K","50",86.78,"deel09_20260701"],"474250":["K","9,04",16.86,"deel11_20260901"],"145574":["K","10",15.82,"deel07_20260101"],"145552":["K","10",15.82,"deel07_20260101"],"114052":["K","6",9.49,"deel07_20260101"],"280033":["N","30",37.72,"deel10_20260101"],"145530":["K","20",31.65,"deel07_20260101"],"296015":["N","90",100.6,"deel10_20260101"],"296155":["N","20",22.35,"deel10_20260101"],"296133":["N","20",22.35,"deel10_20260101"],"296295":["N","200",227.31,"deel10_20260101"],"296096":["N","50",55.89,"deel10_20260101"],"296111":["N","75",83.83,"deel10_20260101"],"294792":["N","90",113.16,"deel10_20260101"],"298034":["N","100",111.77,"deel10_20260101"],"298115":["N","25",27.94,"deel10_20260101"],"298130":["N","40",44.71,"deel10_20260101"],"296973":["N","30",17.18,"deel10_20260101"],"296995":["N","40",22.91,"deel10_20260101"],"298631":["N","40",22.91,"deel10_20260101"],"299176":["N","65",72.65,"deel10_20260101"],"299154":["N","75",83.83,"deel10_20260101"],"297150":["N","50",55.89,"deel10_20260101"],"297172":["N","65",72.65,"deel10_20260101"],"297113":["N","20",22.35,"deel10_20260101"],"145250":["K","12",18.99,"deel07_20260101"],"148013":["K","27",42.73,"deel07_20260101"],"148035":["K","45",71.21,"deel07_20260101"],"148094":["K","18",28.48,"deel07_20260101"],"148116":["K","30",47.47,"deel07_20260101"],"201272":["K","30",59.51,"deel07_20260101"],"201110":["K","36",101.17,"deel07_20260101"],"201073":["K","45",124.88,"deel07_20260101"],"200255":["K","51",124.87,"deel07_20260101"],"200211":["K","72",174.55,"deel07_20260101"],"200196":["K","105",253.14,"deel07_20260101"],"229191":["N","375",495.11,"deel07_20260101"]};
+const FEES={"355994":["K","25",37.68,"deel07_20260101"],"356016":["K","32",48.23,"deel07_20260101"],"356031":["K","56",84.40,"deel07_20260101"],"472054":["K","20",31.11,"deel07_20260101"],"475A75":["K","14,95",21.04,"deel07_20260101"],"475R75":["K","14,95",21.04,"deel07_20260101"],"590516":["A","38",53.11,"deel02_20261101"],"590531":["A","38",53.11,"deel02_20261101"],"590553":["A","38",56.05,"deel02_20261101"],"590575":["A","38",56.05,"deel02_20261101"],"590590":["A","34",47.52,"deel02_20261101"],"590612":["A","34",47.52,"deel02_20261101"],"590634":["A","29",40.53,"deel02_20261101"],"590656":["A","29",40.53,"deel02_20261101"],"590671":["A","29",43.07,"deel02_20261101"],"590693":["A","29",43.07,"deel02_20261101"],"590715":["A","34",50.28,"deel02_20261101"],"590730":["A","34",50.28,"deel02_20261101"],"590752":["A","22",30.75,"deel02_20261101"],"590774":["A","22",30.75,"deel02_20261101"],"590796":["A","22",32.98,"deel02_20261101"],"590811":["A","22",32.98,"deel02_20261101"],"590833":["C","4",14.66,"deel02_20261101"],"475075":["K","14,95",21.04,"deel07_20260101"],"212026":["N","40",37.91,"deel07_20260101"],"214023":["N","96",90.97,"deel07_20260101"],"590472":["A","50",70.7,"deel02_20261101"],"590435":["A","75",106.05,"deel02_20261101"],"590446":["A","150",212.09,"deel02_20261101"],"599082":["C","26",49.99,"deel02_20261101"],"355530":["K","6",0.0,"deel07_20260101"],"474294":["K","16,95",31.61,"deel11_20260901"],"262452":["K","15",26.03,"deel09_20260701"],"144594":["K","2",3.16,"deel07_20260101"],"144653":["K","24",37.98,"deel07_20260101"],"255813":["K","20",30.86,"deel09_20260701"],"144712":["K","6",9.49,"deel07_20260101"],"350033":["K","24",36.17,"deel07_20260101"],"353172":["K","156",235.1,"deel07_20260101"],"149133":["K","20",31.65,"deel07_20260101"],"212111":["N","96",90.97,"deel07_20260101"],"355552":["K","19",28.63,"deel07_20260101"],"212214":["N","128",121.3,"deel07_20260101"],"355434":["K","10,5",15.82,"deel07_20260101"],"355493":["K","30",45.21,"deel07_20260101"],"262430":["K","50",86.78,"deel09_20260701"],"474250":["K","9,04",16.86,"deel11_20260901"],"145574":["K","10",15.82,"deel07_20260101"],"145552":["K","10",15.82,"deel07_20260101"],"114052":["K","6",9.49,"deel07_20260101"],"280033":["N","30",37.72,"deel10_20260101"],"145530":["K","20",31.65,"deel07_20260101"],"296015":["N","90",100.6,"deel10_20260101"],"296155":["N","20",22.35,"deel10_20260101"],"296133":["N","20",22.35,"deel10_20260101"],"296295":["N","200",227.31,"deel10_20260101"],"296096":["N","50",55.89,"deel10_20260101"],"296111":["N","75",83.83,"deel10_20260101"],"294792":["N","90",113.16,"deel10_20260101"],"298034":["N","100",111.77,"deel10_20260101"],"298115":["N","25",27.94,"deel10_20260101"],"298130":["N","40",44.71,"deel10_20260101"],"296973":["N","30",17.18,"deel10_20260101"],"296995":["N","40",22.91,"deel10_20260101"],"298631":["N","40",22.91,"deel10_20260101"],"299176":["N","65",72.65,"deel10_20260101"],"299154":["N","75",83.83,"deel10_20260101"],"297150":["N","50",55.89,"deel10_20260101"],"297172":["N","65",72.65,"deel10_20260101"],"297113":["N","20",22.35,"deel10_20260101"],"145250":["K","12",18.99,"deel07_20260101"],"148013":["K","27",42.73,"deel07_20260101"],"148035":["K","45",71.21,"deel07_20260101"],"148094":["K","18",28.48,"deel07_20260101"],"148116":["K","30",47.47,"deel07_20260101"],"201272":["K","30",59.51,"deel07_20260101"],"201110":["K","36",101.17,"deel07_20260101"],"201073":["K","45",124.88,"deel07_20260101"],"200255":["K","51",124.87,"deel07_20260101"],"200211":["K","72",174.55,"deel07_20260101"],"200196":["K","105",253.14,"deel07_20260101"],"229191":["N","375",495.11,"deel07_20260101"]};
+const DISP={'475A75':'475075 + 767056','475R75':'475075 + 767071'};const dc=c=>DISP[c]||c;
+const SURG=new Set(['drain']);const SURGDOC='Dr Baert of Dr Geens (chirurg)';const ANESDOC='Anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier';
 const SED=[['Sedatie voor onderzoek / technische verrichting (ANES)','201272'],['Sedatie K25–K75 / N41–N125','201110'],['Sedatie K76–K119 / N126–N199','201073'],['Sedatie K120 / N200','200255'],['Sedatie K121–K191 / N201–N300','200211'],['Sedatie K181–K240 / N301–N400','200196']];
-const KNOWN=new Set([...ALLCONS,'590833','475075','475A75','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
+const KNOWN=new Set([...ALLCONS,'590833','475075','475A75','475R75','767056','767071','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
 
 $('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${
  ACTS.filter(a=>a[1]===c).map(a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed bij terugkeer</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`).join('')
@@ -405,6 +407,7 @@ function analyse(){
  ACTS.forEach(a=>{if(!a[4])return;const s=find(ss,a[4]);if(!s)return;
    if((a[0]==='ivk'||a[0]==='sng')&&!(age!==null&&age<7))return;
    if(a[0]==='spk'&&on('x-spkr'))return;
+   if(a[0]==='pleu'&&/diagnost/i.test(s)&&!/therapeut|evacu|ontlast|exsuffl/i.test(s))return;
    mark(a[0],s)});
  // hechtingen (aantal wonden)
  let nF=0,nO=0,sutS=null;
@@ -495,7 +498,7 @@ function compute(){
  const sel=mode==='cc'?[]:ACTS.filter(a=>on('x-'+a[0]));
  ACTS.forEach(a=>{$('c-'+a[0]).textContent=actCode(a);$('w-'+a[0]).classList.toggle('hide',!(mode==='mug'&&mugt==='halle'&&on('x-'+a[0])))});
  CATS.forEach(([c])=>{const n=sel.filter(a=>a[1]===c).length;$('n-'+c).textContent=n?n+' aangevinkt':''});
- const whoOf=a=>mode!=='mug'?docUG:mugt!=='halle'?docMug:$('w-'+a[0]).value==='mug'?docMug:docUG;
+ const whoOf=a=>SURG.has(a[0])?SURGDOC:mode!=='mug'?docUG:mugt!=='halle'?docMug:$('w-'+a[0]).value==='mug'?docMug:docUG;
  const TT=mode==='urg'?Tenc:T;
 
  if(mode==='urg'){
@@ -504,7 +507,7 @@ function compute(){
  } else if(mode==='mug'){
    const mc={halle:['590472','Honorarium MUG met transport naar SM Halle'],other:['590435','Honorarium MUG met transport naar ander ZH'],inter:['590446','Honorarium interhospitaal transfer ambulante patiënt']}[mugt];
    add(docMug,mc[0],mc[1],D,T);
-   if(on('ecgMug'))add(docMug,'475A75','ECG MUG (extramuraal)',D,T);
+   if(on('ecgMug'))add(docMug,'475A75','ECG MUG (extramuraal): 475075 met pseudocode 767056',D,T);
    if(mugt==='halle'){add(docUG,CONS.met[acc][q],consLbl+', aankomst via MUG',D,T);
      W('warn','Consultatie bij terugkeer',`In te geven door de spoedarts, niet door de MUG-arts, op het uur van de 112-oproep (${T||'—'}).`)}
    if(mugt==='inter')W('info','Interhospitaal transfer','De consultatie van de spoedpassage zelf wordt apart aangerekend (type « Spoedpassage »).');
@@ -529,13 +532,13 @@ function compute(){
    W('warn','Tweede lijn controleren','Kijk in Oasis na of het secretariaat de lijn « obs spoed » wel aanmaakte, vóór 00:00. Zonder die lijn wordt de monitoring geweigerd.');
    if(dest==='icu'||dest==='stroke')W('warn','Monitoring toch ingeven',`Patiënt naar ${dest==='icu'?'intensieve zorgen':'stroke unit'}: de spoedmonitoring valt wellicht weg voor de code van die afdeling, maar moet ingegeven worden.`);
  } else {
-   if(ecgHere)add(docUG,'475075',mode==='mug'?'ECG bij terugkeer op spoed':'ECG (1× per dag)',D,TT);
+   if(ecgHere)add(docUG,mode==='mug'?'475R75':'475075',mode==='mug'?'Tweede ECG bij terugkeer op spoed: 475075 met pseudocode 767071':'ECG (1× per dag)',D,TT);
    if(patHere&&admitted){
      W('info','Geen monitoring','Monitoring 212026 kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.');
      if(ecgHere)W('info','ECG bij opname','ECG ingeven; het kan wegvallen door de monitoring van de afdeling.');
    }
  }
- if(mode==='mug'&&on('ecgMug')&&mugt==='halle')W('info','ECG MUG cumuleerbaar',obs?'475A75 + monitoring 212026: toegestaan bij opgenomen patiënt.':'475A75 + 475075: toegestaan bij ambulante patiënt.');
+ if(mode==='mug'&&on('ecgMug')&&mugt==='halle')W('info','ECG MUG cumuleerbaar',obs?'475A75 + monitoring 212026: toegestaan bij opgenomen patiënt.':'ECG MUG (475075 + 767056) en tweede ECG (475075 + 767071): cumuleerbaar bij ambulante patiënt.');
 
  // hechtingen
  const nF=mode==='cc'?0:+$('nFace').value||0,nO=mode==='cc'?0:+$('nOther').value||0;$('n-sut').textContent=nF+nO?(nF+nO)+' wonde(n)':'';
@@ -560,7 +563,7 @@ function compute(){
    add(who,c,a[2],D,TT);
  });
  const s=$('sed').value;
- if(s!==''&&mode!=='cc'){const x=SED[+s];add(sw,x[1],x[0],D,TT)}
+ if(s!==''&&mode!=='cc'){const x=SED[+s];add(ANESDOC,x[1],x[0],D,TT)}
  if(supp)add(docUG,'590833',`Bijkomend honorarium (${supp.why})`,D,supp.t,'auto');
 
  // regels en optimalisatie
@@ -581,7 +584,7 @@ function compute(){
  if(mode==='mug')W('err','MUG: uur = 112-oproep',`Alle lijnen op ${fmtD(D)} ${T||'—'}. Een ander uur (aankomst ter plaatse, aankomst spoed, ingave, ontslagdatum) betekent weigering door het RIZIV.`);
 
  const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(l.code)}</span><span class="l">${esc(l.nl)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
  {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
   $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">Honorarium 100 % volgens de RIZIV-tarieven (omzendbrieven artsen, deel 2 van 01/11/2026, overige delen 2026), accreditatiesupplement inbegrepen waar van toepassing. Ter informatie: het werkelijke bedrag hangt af van accreditatie, conventionering en terugbetalingsregels.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  $('letter').innerHTML=letter.length?`<div class="msg warn"><b>Verplicht in de ontslagbrief</b>${letter.map(x=>`<div class="quote">« ${esc(x)} »</div>`).join('')}</div>`:'';
@@ -589,10 +592,10 @@ function compute(){
  $('msgs').innerHTML=msgs.sort((a,b)=>order[a.k]-order[b.k]).map(m=>`<div class="msg ${m.k}"><b>${esc(m.b)}</b>${esc(m.t)}</div>`).join('');
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
  const C=[],cc=(k,t,sub)=>C.push({k,t,sub});
- lines.filter(l=>!l.off&&!l.auto).forEach(l=>cc('c'+l.code+l.who,`${l.code} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
+ lines.filter(l=>!l.off&&!l.auto).forEach(l=>cc('c'+l.code+l.who,`${dc(l.code)} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
  if(obs){cc('obs2','Tweede facturatielijn « obs spoed » bestaat, aangemaakt door het secretariaat vóór 00:00',`Monitoring ${on('inv')?'214023':'212026'} moet op die tweede lijn staan, niet op de eerste.`)}
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Zonder tweede lijn vóór 00:00 wordt de monitoring geweigerd.');
- lines.filter(l=>l.off).forEach(l=>cc('o'+l.code,`${l.code} staat NIET in Oasis`,l.why));
+ lines.filter(l=>l.off).forEach(l=>cc('o'+l.code,`${dc(l.code)} staat NIET in Oasis`,l.why));
  if(mode==='urg'){cc('date','Elke lijn staat op de opnamedatum '+fmtD(D),'Niet op de ontslagdatum, ook niet als de patiënt na middernacht vertrok.');
    cc('cons','Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.')}
  if(mode==='mug'){cc('mugT',`Alle MUG-lijnen op ${fmtD(D)} om ${T||'—'} (uur 112-oproep)`,'Ook de consultatie bij terugkeer en het ECG bij terugkeer. Niet het uur van aankomst of ingave.');
@@ -603,6 +606,8 @@ function compute(){
  if(supp)cc('supp',`590833 (supplement) verschijnt in Oasis`,`Uur ${supp.t} valt in de supplementperiode (${supp.why}).`);
  if(Tenc!==T&&mode==='urg')cc('t21','Uur in Oasis is 21:00, niet het aankomstuur '+T,'Zo valt de passage in het nachtsupplement.');
  letter.forEach((x,i)=>cc('l'+i,'Zin staat in de ontslagbrief',`« ${x} »`));
+ if(lines.some(l=>l.who===ANESDOC&&!l.off))cc('anes','Sedatie aangerekend op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.');
+ if(lines.some(l=>l.who===SURGDOC&&!l.off))cc('surg','Thoraxdrain aangerekend op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.');
  cc('doc','Juiste arts geselecteerd in Oasis','De arts die de patiënt zag.');
  last.checks=C;
  renderChecks();
@@ -628,15 +633,19 @@ function compare(){
  const raw=$('oasis').value;
  if(!raw.trim()){$('cmp').innerHTML='';last.cmp='';last.got=null;renderChecks();return}
  const got=[...new Set((raw.toUpperCase().match(/\b\d{3}[0-9A]\d{2}\b/g)||[]))];
+ if(got.includes('767056')&&got.includes('475075'))got.push('475A75');
+ if(got.includes('767071')&&got.includes('475075'))got.push('475R75');
+ for(const x of ['767056','767071'])if(got.includes(x))got.splice(got.indexOf(x),1);
+ if(got.includes('475R75')&&!last.lines.some(l=>l.code==='475075'&&!l.off))got.splice(got.indexOf('475075'),1);
  const want=last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),offs=last.lines.filter(l=>l.off).map(l=>l.code);
  const out=[];
  const miss=want.filter(c=>!got.includes(c));
  const bad=got.filter(c=>offs.includes(c)&&!want.includes(c));
  const wrongCons=got.filter(c=>ALLCONS.has(c)&&!want.includes(c));
  const extra=got.filter(c=>!want.includes(c)&&!offs.includes(c)&&!ALLCONS.has(c)&&c!=='590833');
- if(miss.length)out.push(`<div class="msg err"><b>Ontbreekt in Oasis</b>${miss.map(c=>esc(c)+' · '+esc(last.lines.find(l=>l.code===c).nl)).join('<br>')}</div>`);
+ if(miss.length)out.push(`<div class="msg err"><b>Ontbreekt in Oasis</b>${miss.map(c=>esc(dc(c))+' · '+esc(last.lines.find(l=>l.code===c).nl)).join('<br>')}</div>`);
  if(wrongCons.length)out.push(`<div class="msg err"><b>Verkeerde consultatiecode</b>${wrongCons.map(esc).join(', ')}: past niet bij kwalificatie, accreditatie of aankomstwijze.</div>`);
- if(bad.length)out.push(`<div class="msg err"><b>Niet aanrekenen</b>${bad.map(c=>esc(c)+' · '+esc(last.lines.find(l=>l.code===c).why)).join('<br>')}</div>`);
+ if(bad.length)out.push(`<div class="msg err"><b>Niet aanrekenen</b>${bad.map(c=>esc(dc(c))+' · '+esc(last.lines.find(l=>l.code===c).why)).join('<br>')}</div>`);
  if(extra.length)out.push(`<div class="msg warn"><b>Niet in het voorstel</b>${extra.map(c=>esc(c)+(KNOWN.has(c)?'':' (onbekend in de bundel)')).join(', ')}: controleer met de brief.</div>`);
  if(!out.length)out.push('<div class="msg ok"><b>Oasis klopt met het voorstel</b>Controleer nog datum en uur van elke lijn.</div>');
  else out.push('<div class="msg info"><b>Uur</b>Controleer ook datum en uur van elke lijn in Oasis.</div>');
