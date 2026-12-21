@@ -90,6 +90,17 @@ aside{position:sticky;top:12px}
 .tot{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--co);margin-top:6px;padding-top:8px;font-weight:600;font-size:17px}
 .line .dt{font-family:"Space Grotesk",monospace;font-size:14px;white-space:nowrap;text-align:right}
 .line .l small{display:block;color:var(--mut);font-size:13px}
+.cd{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:var(--card)}
+.cd .ch{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;gap:4px 10px;padding-bottom:4px}
+.cd .ch .unst{grid-column:2;justify-self:start;margin:0}
+.cd .ch .code{font-family:"Space Grotesk",monospace;font-weight:600;font-size:19px;color:var(--coi)}
+.cd.off .ch .code{text-decoration:line-through;color:var(--mut)}
+.cd .chk{margin:4px 0}
+.ovh{margin-top:20px;color:var(--mut);font-size:13px;font-weight:600}
+.sumry{font-size:12.5px;color:var(--mut)}
+.sumry .line{padding:4px 0}.sumry .line .code{font-size:13px;color:var(--mut)}.sumry .line .dt{font-size:12px}.sumry .tot{font-size:14px;color:var(--mut);border-top-width:1px}
+@media(max-width:640px){.sumry .line{grid-template-columns:4.6em minmax(0,1fr)}.sumry .line .dt{grid-column:2;text-align:left;white-space:normal}}
+.sumry .who{font-size:12px;margin:8px 0 2px}
 .unst{margin-left:6px;border:1px solid #1240e0;background:#fff;color:#1240e0;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
 .line.off .code{text-decoration:line-through;color:var(--mut)}
 .line.auto .code{color:var(--mut)}
@@ -286,9 +297,9 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <div id="checks"></div>
       <div id="letterBox"><h3>In ontslagbrief</h3>
       <div id="checksL"></div></div>
-      <h3>Verwachte codes</h3>
-      <div id="out"></div>
-      <div id="total"></div>
+      <h3 class="ovh">Overzicht (ter informatie)</h3>
+      <div id="out" class="sumry"></div>
+      <div id="total" class="sumry"></div>
     </div>
   </div>
 </aside>
@@ -798,34 +809,36 @@ function compute(){
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
 
  const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}${ib(l.code)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}${l.un?` <button type="button" class="unst" data-un="${l.un}">${l.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':esc(fmtD(l.d)+' '+(l.t||'—'))+(FEES[l.code]?' · '+esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
  {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
   $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  const order={err:0,warn:1,info:2};
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
  if(typeof skelSync==='function')skelSync();
- const C=[],cc=(k,t,sub,L)=>C.push({k,t,sub,L});
- msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t));
- lines.filter(l=>!l.off&&!l.auto).forEach((l,i)=>cc('c'+l.code+'_'+i,`${dc(l.code)} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
- if(obs){cc('obs2','Tweede facturatielijn « obs spoed » bestaat, aangemaakt door het secretariaat vóór 00:00',`Monitoring ${on('inv')?'214023':'212026'} moet op die tweede lijn staan, niet op de eerste.`)}
- if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.');
- lines.filter(l=>l.off).forEach((l,i)=>cc('o'+l.code+'_'+i,`${dc(l.code)} (${l.nl}) staat NIET in Oasis`,l.why));
- if(mode==='urg'){cc('date',(trans?'Elke spoedlijn (behalve de transfer)':'Elke lijn')+' staat op de opnamedatum '+fmtD(D),'Niet op de ontslagdatum, ook niet als de patiënt na middernacht vertrok.');
-   cc('cons','Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.')}
- if(trans)cc('trT',`Transferlijnen (590446${on('ecgTrans')?' en ECG 475075 + 767056':''}) op ${fmtD($('tDate').value)} om ${$('tTime').value||'—'}`,'Uur van de 112-missie voor de transfer, niet het uur van aankomst of 112-oproep.');
- if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst; de andere staat als « NIET in Oasis » met de vergelijking.');
- if(mode==='mug'){cc('mugT',`Alle MUG-lijnen op ${fmtD(D)} om ${T||'—'} (uur 112-oproep)`,'Ook de spoedconsultatie en het ECG op spoed na de MUG. Niet het uur van aankomst of ingave.');
-   if(mugt==='halle'&&!on('sameDoc'))cc('mugDoc',`Spoedconsultatie na MUG op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen: MUG-honorarium op naam van de MUG-arts, spoedconsultatie op naam van de spoedarts die de patiënt opving.')}
- if(mode==='cc'){cc('ccOnce','599082 niet al eerder aangerekend tijdens deze opname in dezelfde dienst','Eenmalig per opname per dienst.');
-   cc('ccRiziv','Aanvragende arts heeft een ander RIZIV-nummer dan de uitvoerende arts','');
-   if(on('death'))cc('ccDeath',`Uur van het consult (${T||'—'}) vóór het uur van overlijden (${$('deathTime').value||'—'})`,'Anders geweigerd.')}
- if(supp)cc('supp',`590833 (supplement) verschijnt in Oasis`,`Uur ${supp.t} valt in de supplementperiode (${supp.why}).`);
- if(Tenc!==T&&mode==='urg')cc('t21','Uur in Oasis is 21:00, niet het aankomstuur '+T,'Zo valt de passage in het nachtsupplement.');
+ const C=[],G=[],cc=(k,t,sub,L,g)=>C.push({k,t,sub,L,g});
+ const gen={head:null,id:'g'};G.push(gen);
+ msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t,false,gen));
+ if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.',false,gen);
+ if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst.',false,gen);
+ lines.forEach((l,i)=>{
+   const g={head:l,id:'c'+l.code+'_'+i};G.push(g);const K=n=>g.id+'_'+n,code=l.code;
+   if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
+   if(l.auto){cc(K('a'),`Staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,'Wordt normaal automatisch toegevoegd volgens het uur: controleer dat het verschijnt.',false,g);return}
+   const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
+   cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'} · arts: ${l.who}`,sub,false,g);
+   if(ALLCONS.has(code)){
+     if(mode==='urg')cc(K('c'),'Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.',false,g);
+     if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
+   }
+   if((code==='212026'||code==='214023')&&obs)cc(K('o2'),'Staat op de tweede lijn « obs spoed », aangemaakt vóór 00:00','Niet op de eerste lijn.',false,g);
+   if(l.who===ANESDOC)cc(K('an'),'Op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.',false,g);
+   if(l.who===SURGDOC)cc(K('su'),'Op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.',false,g);
+   if(code==='599082'){cc(K('1'),'Niet al eerder aangerekend tijdens deze opname in dezelfde dienst','Eenmalig per opname per dienst.',false,g);
+     cc(K('2'),'Aanvragende arts heeft een ander RIZIV-nummer dan de uitvoerende arts','',false,g);
+     if(on('death'))cc(K('3'),`Uur van het consult (${T||'—'}) vóór het uur van overlijden (${$('deathTime').value||'—'})`,'Anders geweigerd.',false,g)}
+ });
  letter.forEach((x,i)=>cc('l'+i,`« ${x} »`,'',true));
- if(lines.some(l=>l.who===ANESDOC&&!l.off))cc('anes','Sedatie aangerekend op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.');
- if(lines.some(l=>l.who===SURGDOC&&!l.off))cc('surg','Thoraxdrain aangerekend op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.');
- cc('doc','Juiste arts geselecteerd in Oasis','De arts die de patiënt zag.');
- last.checks=C;
+ last.checks=C;last.groups=G;
  renderChecks();
  last.got=null;renderChecks();
  saveProfile();
@@ -834,9 +847,10 @@ function compute(){
 // ---------- controlelijst
 let ticked={};
 function renderChecks(){
- const C=last.checks||[];
+ const C=last.checks||[],G=last.groups||[];
  const row=c=>`<label class="chk${ticked[c.k]?' done':''}"><input type="checkbox" data-k="${esc(c.k)}"${ticked[c.k]?' checked':''}><span>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</span></label>`;
- $('checks').innerHTML=C.filter(c=>!c.L).map(row).join('');
+ $('checks').innerHTML=G.map(g=>{const it=C.filter(c=>c.g===g);if(!it.length)return '';const h=g.head;
+   return `<div class="cd${h&&h.off?' off':''}">${h?`<div class="ch"><span class="code">${esc(dc(h.code))}</span><span class="l">${esc(h.nl)}${ib(h.code)}</span>${h.un?`<button type="button" class="unst" data-un="${h.un}">${h.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</div>`:''}${it.map(row).join('')}</div>`}).join('');
  $('checksL').innerHTML=C.filter(c=>c.L).map(row).join('');
  $('letterBox').classList.toggle('hide',!C.some(c=>c.L));
  const n=C.filter(c=>ticked[c.k]).length;
