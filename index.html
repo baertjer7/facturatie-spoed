@@ -416,7 +416,7 @@ function analyse(){
  if(arr)$('a-'+arr).checked=true;
  // bestemming, eerst in het beleid
  const pol=sentences(section(t,/opnamebeleid|\bbeleid|besluit|conclusie|dispositie/i)||t);
- const DEST=[['icu',/intensieve zorg|\biz\b|\bicu\b|\bccu\b|\bmicu\b|coronaire zorg|soins intensifs|\busi\b|intensive care/],['stroke',/stroke ?unit|unit[eé] (neuro-?vasculaire|stroke)/],['trans',/transfer|getransfereerd|overgebracht naar|overplaatsing|overgeplaatst|interhospita/],['obs',/obs(ervatie)? spoed|observatie|blijft (ter observatie|op spoed)|nacht op spoed|observation aux urgences/],['hosp',/opname|opgenomen|hospitalisatie|gehospitaliseerd|opnemen|hospitalis|admis (en|dans|[aà] l)/],['home',/naar huis|huiswaarts|ontslag|ambulant|thuis|domicile|rentre chez|\brad\b/]];
+ const DEST=[['icu',/intensieve zorg|\biz\b|\bicu\b|\bccu\b|\bmicu\b|coronaire zorg|soins intensifs|\busi\b|intensive care/],['stroke',/stroke ?unit|\bsumid\b|unit[eé] (neuro-?vasculaire|stroke)/],['trans',/transfer|getransfereerd|overgebracht naar|overplaatsing|overgeplaatst|interhospita/],['obs',/obs(ervatie)? spoed|observatie|blijft (ter observatie|op spoed)|nacht op spoed|observation aux urgences/],['hosp',/opname|opgenomen|hospitalisatie|gehospitaliseerd|opnemen|hospitalis|admis (en|dans|[aà] l)/],['home',/naar huis|huiswaarts|ontslag|ambulant|thuis|domicile|rentre chez|\brad\b/]];
  let dest=null;
  for(const [k,re] of DEST){const s=find(pol,re);if(s){dest=k;$('destEv').textContent='Brief: « '+s+' »';break}}
  if(dest)$('d-'+dest).checked=true;
