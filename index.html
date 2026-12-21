@@ -769,14 +769,14 @@ function compute(){
  if(typeof skelSync==='function')skelSync();
  const C=[],G=[],cc=(k,t,sub,L,g)=>C.push({k,t,sub,L,g});
  const gen={head:null,id:'g'};G.push(gen);
- if(mode!=='mug')cc('dt','Controleer voor elke ingegeven code: uur en datum van opname','',false,gen);
+ if(mode!=='mug')cc('dt','Controleer voor elke ingegeven code: uur en datum van opname (hoofdconsultatie, indien mogelijk binnen een supplementuur)','',false,gen);
  msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t,false,gen));
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.',false,gen);
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst.',false,gen);
  lines.forEach((l,i)=>{
    const g={head:l,id:'c'+l.code+'_'+i};G.push(g);const K=n=>g.id+'_'+n,code=l.code;
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
-   if(l.auto){cc(K('a'),'Supplement 590833 indien nacht, weekend of feestdag: enkel voor de hoofdconsultatie (uur binnen de supplementperiode)','',false,g);return}
+   if(l.auto)return;
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
    if(mode==='mug'||code==='590446')cc(K('d'),mode==='mug'&&code!=='590446'?'Uur en datum = uur van de 112-oproep'+(l.who===docUG?'':' · '+(l.who===ANESDOC?'anesthesist':l.who===SURGDOC?'chirurg':l.who)):'Uur en datum = uur van de 112-missie voor de transfer','',false,g);
    if(ALLCONS.has(code)){
@@ -801,14 +801,14 @@ let ticked={};
 const consAlt=code=>{for(const k of Object.keys(CONS))for(const ac of Object.keys(CONS[k]))for(const q of Object.keys(CONS[k][ac]))if(CONS[k][ac][q]===code){const o=CONS[k][ac==='acc'?'non':'acc'][q];return {acc:ac==='acc',d:Math.abs((FEES[CONS[k].acc[q]]||[0,0,0])[2]-(FEES[CONS[k].non[q]]||[0,0,0])[2])}}return null};
 function renderSum(){
  const lines=last.lines||[],mode=last.mode,groups=[...new Set(lines.map(l=>l.who))];
- const sI=lines.findIndex(l=>l.code==='590833'),suppOn=sI>=0&&!!ticked['c590833_'+sI+'_a'];
+ const suppOn=false;
  let accIn=0,accPot=0,accX=0;
  const fee=l=>FEES[l.code]?esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'';
  $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>{
    let ex='';
    if(!l.off&&ALLCONS.has(l.code)){const c=consAlt(l.code);if(c&&c.d){if(c.acc){accIn+=c.d;ex=`<br><i>waarvan accreditatie +${esc(eur(c.d))}</i>`}else{accPot+=c.d;ex=`<br><i>accreditatie: +${esc(eur(c.d))} mogelijk</i>`}}}
    if(!l.off&&l.code==='214023'){const acc0=last.acc;if(acc0){accX+=4.27;ex='<br><i>+ accreditatiehonorarium 214922: '+esc(eur(4.27))+'</i>'}else{accPot+=4.27;ex='<br><i>accreditatie: +'+esc(eur(4.27))+' mogelijk</i>'}}
-   if(!l.off&&l.auto)ex=FEES[l.code]?`<br><i>${suppOn?'aangevinkt: in totaal':'+'+esc(eur(FEES[l.code][2]))+' indien van toepassing'}</i>`:'';
+   if(!l.off&&l.auto)ex=FEES[l.code]?`<br><i>+${esc(eur(FEES[l.code][2]))} automatisch in Oasis, niet in het totaal</i>`:'';
    return `<div class="line${l.off?' off':''}${l.auto&&!suppOn?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':fee(l)+ex}</span></div>`}).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
  const bill=lines.filter(l=>!l.off&&(!l.auto||suppOn)),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0)+accX;
  $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${accIn+accX?` Accreditatie in dit totaal: +${esc(eur(accIn+accX))}.`:''}${accPot?` Met accreditatie: +${esc(eur(accPot))}.`:''}${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';
