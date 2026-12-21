@@ -44,14 +44,14 @@ details.cat summary .n{font-weight:500;color:var(--coi);font-size:14px}
 .acts{padding:0 12px 8px}
 .skel{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:14px;align-items:start;margin:8px 0}
 @media(max-width:640px){.skel{grid-template-columns:1fr}.skel svg{max-width:250px;margin:0 auto}}
-.skel svg{width:100%;height:auto;display:block;background:#f4f6fd;border-radius:12px}
+.skel svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
 .skel .dc{fill:none;stroke:#cfd6ea;stroke-width:3;stroke-linecap:round}
 .skel .bn{cursor:pointer;outline:none}
-.skel .bf{fill:#dfe6fb;stroke:#8da0d8;stroke-width:2}
-.skel .bl{fill:none;stroke:#b9c7f2;stroke-linecap:round}
-.skel .bn:hover .bf,.skel .bn:focus .bf,.skel .bn.cur .bf{fill:#b4c6fb;stroke:#1240e0}
-.skel .bn:hover .bl,.skel .bn:focus .bl,.skel .bn.cur .bl{stroke:#7f9bf5}
-.skel .bn.sel .bf{fill:#f08a5d;stroke:#b83a16}.skel .bn.sel .bl{stroke:#e4572e}
+.skel .bf{fill:rgba(18,64,224,.04);stroke:rgba(18,64,224,.25);stroke-width:1.5}
+.skel .bl{fill:none;stroke:rgba(18,64,224,.07);stroke-linecap:round}
+.skel .bn:hover .bf,.skel .bn:focus .bf,.skel .bn.cur .bf{fill:rgba(18,64,224,.3);stroke:#1240e0}
+.skel .bn:hover .bl,.skel .bn:focus .bl,.skel .bn.cur .bl{stroke:rgba(18,64,224,.3)}
+.skel .bn.sel .bf{fill:rgba(228,87,46,.55);stroke:#b83a16}.skel .bn.sel .bl{stroke:rgba(228,87,46,.55)}
 .chip,.tg{color:#1a1f36}.chip.sel,.tg.on{color:#7a2a0e}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
@@ -295,7 +295,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
 </main>
 
 
-<footer>Bron: bundel « factu urgences final ». Hulpmiddel: de herkenning in de brief is een voorstel, de arts valideert. Te bevestigen door de facturatiedienst.</footer>
+<footer>Bron: bundel « factu urgences final ». Skelet: Servier Medical Art, CC BY 4.0. Hulpmiddel: de herkenning in de brief is een voorstel, de arts valideert. Te bevestigen door de facturatiedienst.</footer>
 
 <script>
 {
@@ -442,26 +442,26 @@ $('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='
 
 // ---------- skelet voor fracturen
 const BONES=[
- {k:'clav',n:'Clavicula',sh:(m)=>m.line(180,92,124,100,16),rows:[['Fractuur van clavicula',[['fclav','']]],['Acromio- of sternoclaviculaire luxatie',[['lacro','']]]]},
- {k:'scap',n:'Scapula',sh:(m)=>m.poly([[96,104],[128,108],[124,150],[98,142]]),rows:[['Fractuur van scapula',[['fscap','']]],['Fractuur van processus coronoideus',[['fcor','']]]]},
- {k:'hum',n:'Humerus / schouder',sh:(m)=>m.line(112,122,94,238,18),rows:[['Humeruskop of -hals',[['fhhz','z/r'],['fhhm','m/r']]],['Humerusdiafyse',[['fhdz','z/r'],['fhdm','m/r']]],['Humeruspalet',[['fhpz','z/r'],['fhpm','m/r']]],['Luxatie en fractuur van schouder',[['lshfx','']]]]},
- {k:'elb',n:'Elleboog',sh:(m)=>m.circ(92,250,13),rows:[['Olecranon',[['foz','z/r'],['fom','m/r']]],['Radiuskop of -hals',[['frz','z/r'],['frm','m/r']]]]},
- {k:'fore',n:'Onderarm',sh:(m)=>m.line(90,268,80,366,16),rows:[['Onderarmdiafyse',[['fodz','één of beide beenderen z/r'],['fod1','één been m/r'],['fod2','beide beenderen m/r']]],['Distale uiteinde van de onderarm (distale radius/ulna)',[['fdiz','z/r'],['fdim','m/r']]]]},
- {k:'carp',n:'Handwortel',sh:(m)=>m.ell(78,380,14,10),rows:[['Fractuur van handwortel',[['fcarp','']]]]},
- {k:'meta',n:'Middelhand',sh:(m)=>m.line(76,394,72,424,14),rows:[['Middelhand (één of meer metacarpalen)',[['fmhz','z/r'],['fmhm','m/r']]]]},
- {k:'fem',n:'Femur',sh:(m)=>m.line(150,372,143,546,22),rows:[['Femurdiafyse',[['ffdz','z/r'],['ffdm','m/r']]],['Femurcondylus of -condyli',[['ffcz','z/r'],['ffcm','m/r']]],['Heup (opgenomen patiënt): huidtractie, supplement',[['fhtr','']]]]},
- {k:'pat',n:'Patella / knie',sh:(m)=>m.circ(143,563,13),rows:[['Fractuur van patella',[['fpaz','z/r'],['fpam','m/r']]],['Luxatie van patella',[['lpat','']]],['Femorotibiale luxatie',[['lknee','']]]]},
- {k:'tib',n:'Tibia / fibula',sh:(m)=>m.line(143,582,141,676,16)+m.line(161,586,161,672,8),rows:[['Tibiaplateau',[['ftpz','z/r'],['ftpm','m/r']]],['Tibiaschacht',[['ftsz','z/r'],['ftsm','m/r']]],['Diafysaire fractuur van been: tibia of beide beenderen',[['ftbz','z/r'],['ftbm','m/r']]],['Fibulakop of -diafyse',[['ffib','']]]]},
- {k:'mall',n:'Enkel (malleoli)',sh:(m)=>m.circ(133,686,10,true)+m.circ(163,686,10,true),rows:[['Unimalleolaire fractuur',[['fuz','z/r'],['fum','m/r']]],['Bi- of trimalleolaire fractuur',[['fbz','z/r'],['fbm','m/r']]],['Tibiotarsale luxatie',[['lankle','']]]]},
- {k:'tal',n:'Talus',sh:(m)=>m.ell(146,710,13,9,true),rows:[['Fractuur van talus',[['ftaz','z/r'],['ftam','m/r']]]]},
- {k:'cal',n:'Calcaneus',sh:(m)=>m.ell(168,722,10,13,true),rows:[['Fractuur van calcaneus',[['fcaz','z/r'],['fcam','m/r']]]]},
- {k:'mid',n:'Voetwortel / middelvoet',sh:(m)=>m.ell(150,744,20,11,true),rows:[['Voetwortel vooraan',[['fvwz','z/r'],['fvwm','m/r']]],['Middelvoet',[['fmvz','z/r'],['fmvm','m/r']]],['Voetwortel- of tarsometatarsale luxatie',[['ltars','']]],['Luxatie en fractuur van voetwortel',[['lvwfx','']]]]},
- {k:'toe',n:'Tenen (luxatie)',sh:(m)=>[134,142,150,158,166].map((x,i)=>m.line(x,762,x-1+i*0.5,782,7,true)).join(''),rows:[['Luxatie van één teen',[['lt1','']]],['Luxatie van 2 of meer tenen (zelfde voet)',[['lt2','']]]]}
+ {k:'clav',n:'Clavicula',sh:(m)=>m.line(236,207,132,212,16),rows:[['Fractuur van clavicula',[['fclav','']]],['Acromio- of sternoclaviculaire luxatie',[['lacro','']]]]},
+ {k:'scap',n:'Scapula',sh:(m)=>m.circ(132,236,14),rows:[['Fractuur van scapula',[['fscap','']]],['Fractuur van processus coronoideus',[['fcor','']]]]},
+ {k:'hum',n:'Humerus / schouder',sh:(m)=>m.line(118,262,94,425,26),rows:[['Humeruskop of -hals',[['fhhz','z/r'],['fhhm','m/r']]],['Humerusdiafyse',[['fhdz','z/r'],['fhdm','m/r']]],['Humeruspalet',[['fhpz','z/r'],['fhpm','m/r']]],['Luxatie en fractuur van schouder',[['lshfx','']]]]},
+ {k:'elb',n:'Elleboog',sh:(m)=>m.circ(97,440,20),rows:[['Olecranon',[['foz','z/r'],['fom','m/r']]],['Radiuskop of -hals',[['frz','z/r'],['frm','m/r']]]]},
+ {k:'fore',n:'Onderarm',sh:(m)=>m.line(90,462,56,588,26),rows:[['Onderarmdiafyse',[['fodz','één of beide beenderen z/r'],['fod1','één been m/r'],['fod2','beide beenderen m/r']]],['Distale uiteinde van de onderarm (distale radius/ulna)',[['fdiz','z/r'],['fdim','m/r']]]]},
+ {k:'carp',n:'Handwortel',sh:(m)=>m.ell(57,606,22,12),rows:[['Fractuur van handwortel',[['fcarp','']]]]},
+ {k:'meta',n:'Middelhand',sh:(m)=>m.ell(55,642,26,22),rows:[['Middelhand (één of meer metacarpalen)',[['fmhz','z/r'],['fmhm','m/r']]]]},
+ {k:'fem',n:'Femur',sh:(m)=>m.line(165,600,197,825,34),rows:[['Femurdiafyse',[['ffdz','z/r'],['ffdm','m/r']]],['Femurcondylus of -condyli',[['ffcz','z/r'],['ffcm','m/r']]],['Heup (opgenomen patiënt): huidtractie, supplement',[['fhtr','']]]]},
+ {k:'pat',n:'Patella / knie',sh:(m)=>m.circ(200,850,26),rows:[['Fractuur van patella',[['fpaz','z/r'],['fpam','m/r']]],['Luxatie van patella',[['lpat','']]],['Femorotibiale luxatie',[['lknee','']]]]},
+ {k:'tib',n:'Tibia / fibula',sh:(m)=>m.line(198,880,206,1075,30),rows:[['Tibiaplateau',[['ftpz','z/r'],['ftpm','m/r']]],['Tibiaschacht',[['ftsz','z/r'],['ftsm','m/r']]],['Diafysaire fractuur van been: tibia of beide beenderen',[['ftbz','z/r'],['ftbm','m/r']]],['Fibulakop of -diafyse',[['ffib','']]]]},
+ {k:'mall',n:'Enkel (malleoli)',sh:(m)=>m.circ(222,1103,17),rows:[['Unimalleolaire fractuur',[['fuz','z/r'],['fum','m/r']]],['Bi- of trimalleolaire fractuur',[['fbz','z/r'],['fbm','m/r']]],['Tibiotarsale luxatie',[['lankle','']]]]},
+ {k:'tal',n:'Talus',sh:(m)=>m.ell(224,1126,16,11),rows:[['Fractuur van talus',[['ftaz','z/r'],['ftam','m/r']]]]},
+ {k:'cal',n:'Calcaneus',sh:(m)=>m.ell(237,1146,11,13),rows:[['Fractuur van calcaneus',[['fcaz','z/r'],['fcam','m/r']]]]},
+ {k:'mid',n:'Voetwortel / middelvoet',sh:(m)=>m.ell(212,1150,22,14),rows:[['Voetwortel vooraan',[['fvwz','z/r'],['fvwm','m/r']]],['Middelvoet',[['fmvz','z/r'],['fmvm','m/r']]],['Voetwortel- of tarsometatarsale luxatie',[['ltars','']]],['Luxatie en fractuur van voetwortel',[['lvwfx','']]]]},
+ {k:'toe',n:'Tenen (luxatie)',sh:(m)=>m.ell(192,1178,24,10),rows:[['Luxatie van één teen',[['lt1','']]],['Luxatie van 2 of meer tenen (zelfde voet)',[['lt2','']]]]}
 ];
 let skelCur=null;
 function skelShapes(b){
  // bilateraal: links en rechts (gespiegeld)
- const mk=(mir)=>{const X=x=>mir?360-x:x;return{
+ const mk=(mir)=>{const X=x=>mir?499-x:x;return{
   line:(a,b2,c,d,w,flat)=>`<line class="bl" x1="${X(a)}" y1="${b2}" x2="${X(c)}" y2="${d}" stroke-width="${w}"/>`,
   circ:(x,y,r)=>`<circle class="bf" cx="${X(x)}" cy="${y}" r="${r}"/>`,
   ell:(x,y,rx,ry)=>`<ellipse class="bf" cx="${X(x)}" cy="${y}" rx="${rx}" ry="${ry}"/>`,
@@ -469,15 +469,16 @@ function skelShapes(b){
   polyRaw:(pts)=>`<polygon points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`}};
  return b.sh(mk(false))+b.sh(mk(true));
 }
-function skelDeco(){
+function skelDeco(){return '<image href="icons/skelet.png" x="0" y="0" width="499" height="1191"/>'}
+function skelDecoOld(){
  let d='<circle class="dc" cx="180" cy="40" r="26"/><path class="dc" d="M166,58 q14,14 28,0"/><line class="dc" x1="180" y1="66" x2="180" y2="334"/>';
  for(let i=0;i<7;i++){const y=104+i*16,w=58-i*3;d+=`<path class="dc" d="M180,${y} Q${180-w+8},${y+4} ${180-w},${y+28}"/><path class="dc" d="M180,${y} Q${180+w-8},${y+4} ${180+w},${y+28}"/>`}
  for(let i=0;i<9;i++)d+=`<line class="dc" x1="173" y1="${74+i*4*7}" x2="187" y2="${74+i*4*7}"/>`;
  return d}
 function skelRender(){
  const el=$('skel');if(!el)return;
- const svg=`<svg viewBox="0 0 360 800" role="group" aria-label="Skelet: tik op een bot">${skelDeco()}${BONES.map(b=>`<g class="bn" data-bone="${b.k}" tabindex="0" role="button" aria-label="${esc(b.n)}"><title>${esc(b.n)}</title>${skelShapes(b)}</g>`).join('')}</svg>`;
- el.innerHTML=`<div class="skel">${svg}<div><div class="chips" id="skChips">${BONES.map(b=>`<button type="button" class="chip" data-bone="${b.k}">${esc(b.n)}<span class="n"></span></button>`).join('')}</div><div id="skPanel"></div></div></div><div id="skSum"></div>`;
+ const svg=`<svg viewBox="0 0 499 1191" role="group" aria-label="Skelet: tik op een bot">${skelDeco()}${BONES.map(b=>`<g class="bn" data-bone="${b.k}" tabindex="0" role="button" aria-label="${esc(b.n)}"><title>${esc(b.n)}</title>${skelShapes(b)}</g>`).join('')}</svg>`;
+ el.innerHTML=`<div class="skel">${svg}<div><div class="chips" id="skChips">${BONES.map(b=>`<button type="button" class="chip" data-bone="${b.k}">${esc(b.n)}<span class="n"></span></button>`).join('')}</div><div id="skPanel"></div></div></div><div id="skSum"></div><p class="hint" style="margin:6px 0 0;font-size:11px">Afbeelding: Servier Medical Art (smart.servier.com), CC BY 4.0.</p>`;
  skelSync()}
 function fxFee(code){const f=FEES[code];return f?`${f[0]} ${f[1]} · ${eur(f[2])}`:''}
 function skelPanel(){
@@ -751,7 +752,7 @@ function compute(){
  if(nO){const s=SUT[nO>=3?3:2];add(sw,sc(s),s[1]+` (${nO})`,D,TT)}
 
  // overige prestaties
- const fxSel=sel.filter(a=>a[1]==='fx'&&a[0]!=='fhtr'),gSel=sel.filter(a=>a[1]==='gips'),lSel=sel.filter(a=>a[1]==='lux'||a[1]==='luxs'),lsSel=sel.filter(a=>a[1]==='luxs');
+ const fxSel=sel.filter(a=>a[1]==='fx'&&a[0]!=='fhtr'),gSel=sel.filter(a=>a[1]==='gips'),lSel=sel.filter(a=>a[1]==='lux'||a[1]==='luxs'),lsSel=sel.filter(a=>a[1]==='luxs'),MR=new Set(['fd1m','fd2m','fhhm','fhdm','fhpm','fom','frm','fod1','fod2','fdim','fmhm','ffdm','ffcm','fpam','ftpm','ftsm','ftbm','fum','fbm','ftam','fcam','fvwm','fmvm']),redSel=sel.filter(a=>a[1]==='lux'||a[1]==='luxs'||MR.has(a[0]));
  $('fxBox').classList.toggle('hide',!(fxSel.length||gSel.length||lsSel.length));
  $('contBox').classList.toggle('hide',!on('x-cont'));
  const fu=val('fu');
@@ -787,9 +788,9 @@ function compute(){
    if(fu==='ext')letter.push('Patiënt kiest zelf voor externe orthopedische opvolging.');
    if(fu==='ortho')W('info','Fractuurconsult','Alle fracturen worden binnen de week teruggezien op consult orthopedie. Geen distorsies of wondcontroles in dit blok.');
  }
- if(lSel.length){letter.push('Reductie op urgentie onder narcose door urgentie-arts.');letter.push('Radiologische controle post reductie.');
+ if(redSel.length){letter.push('Reductie op urgentie onder narcose door urgentie-arts.');letter.push('Radiologische controle post reductie.');
    if(s==='')W('warn','Reductie zonder sedatiecode','Gebeurde de reductie onder sedatie? Geef dan ook de sedatiecode in.')}
- if(s==='0'&&(lSel.length||sel.some(a=>a[0]==='intub')))W('info','Sedatiecategorie','Kies de categorie volgens de K/N-waarde van de verrichting: dat levert meer op dan de algemene code.');
+ if(s==='0'&&(redSel.length||sel.some(a=>a[0]==='intub')))W('info','Sedatiecategorie','Kies de categorie volgens de K/N-waarde van de verrichting: dat levert meer op dan de algemene code.');
  const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i&&c!=='475075');
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
 
