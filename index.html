@@ -344,16 +344,16 @@ const ACTS=[
  ['ld1','lux','Luxatie van een vinger','296096',null],
  ['ld2','lux','Luxatie van 2 of meer vingers (zelfde hand)','296111',null],
  ['lel','lux','Luxatie van de elleboog','296030',null],
- ['lacro','lux','Acromio- of sternoclaviculaire luxatie','296693',null],
- ['lshfx','lux','Luxatie – fractuur van schouder','296214',null],
+ ['lacro','luxs','Acromio- of sternoclaviculaire luxatie','296693',null],
+ ['lshfx','luxs','Luxatie – fractuur van schouder','296214',null],
  ['lmand','lux','Onbloedige repositie van temporomaxillaire luxatie onder algemene anesthesie','312056',null],
- ['lknee','lux','Femorotibiale luxatie','298056',null],
- ['lankle','lux','Tibiotarsale luxatie','298071',null],
- ['ltars','lux','Voetwortel- of tarsometatarsale luxatie m/r','298093',null],
- ['lvwfx','lux','Luxatie en fractuur van voetwortel m/r','298513',null],
- ['lpat','lux','Luxatie van patella','298034',null],
- ['lt1','lux','Luxatie van één teen m/r','298115',null],
- ['lt2','lux','Luxatie van 2 of meer tenen (zelfde voet)','298130',null],
+ ['lknee','luxs','Femorotibiale luxatie','298056',null],
+ ['lankle','luxs','Tibiotarsale luxatie','298071',null],
+ ['ltars','luxs','Voetwortel- of tarsometatarsale luxatie m/r','298093',null],
+ ['lvwfx','luxs','Luxatie en fractuur van voetwortel m/r','298513',null],
+ ['lpat','luxs','Luxatie van patella','298034',null],
+ ['lt1','luxs','Luxatie van één teen m/r','298115',null],
+ ['lt2','luxs','Luxatie van 2 of meer tenen (zelfde voet)','298130',null],
  ['fhtr','fx','Fractuur huidtractie heup (supplement continue tractie)','294792',null],
  ['fclav','fx','Fractuur van clavicula','296612',null],
  ['fscap','fx','Fractuur van scapula','296634',null],
@@ -427,7 +427,7 @@ const infoFor=(code,id)=>{
  if(typeof ALLCONS!=='undefined'&&ALLCONS.has(code))return INFO.cons;
  if(['148013','148035','148094','148116'].includes(code))return INFO.suture;
  const a=ACTS.find(x=>x[3]===code);
- if(a){if(a[1]==='fx')return INFO.fx;if(a[1]==='gips')return INFO.gips;if(a[1]==='lux')return INFO.lux;if(code==='356031'||code==='472054')return INFO.chir;if(a[1]==='chir'&&false)return null}
+ if(a){if(a[1]==='fx')return INFO.fx;if(a[1]==='gips')return INFO.gips;if(a[1]==='lux'||a[1]==='luxs')return INFO.lux;if(code==='356031'||code==='472054')return INFO.chir;if(a[1]==='chir'&&false)return null}
  if(SED.some(x=>x[1]===code))return INFO.sed;
  return null};
 const ib=(code)=>{const t=infoFor(code);return t?`<span class="inf" tabindex="0" role="note" aria-label="${esc(t)}" data-i="${esc(t)}">i</span>`:''};
@@ -438,24 +438,25 @@ const KNOWN=new Set([...ALLCONS,'590833','475075','767056','767071','212026','21
 
 const rowH=a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}${ib(a[3])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed (spoedarts)</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`;
 const FXTOP=['fd1','fd1m','fd2','fd2m','ft'];
-$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='ped'||c==='fx'?' open':''}><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${c==='fx'?'<p class="hint" style="margin:8px 0">Vingers en tenen: zoals vroeger. Enkel de fractuur aanrekenen als er geen orthopedische opvolging in dit ziekenhuis is, anders de gips.</p>'+ACTS.filter(a=>FXTOP.includes(a[0])).map(rowH).join('')+'<details style="margin-top:10px"><summary style="cursor:pointer"><b>Andere fracturen (skelet)</b></summary><p class="hint" style="margin:8px 0">Enkel te gebruiken als de patiënt buiten het ziekenhuis wordt opgevolgd (andere instelling). Tik op het bot.</p><div id="skel"></div><div hidden>'+ACTS.filter(a=>a[1]===c&&!FXTOP.includes(a[0])).map(rowH).join('')+'</div></details>':(CATHINT[c]?`<p class="hint" style="margin:8px 0">${CATHINT[c]}</p>`:'')+ACTS.filter(a=>a[1]===c).map(rowH).join('')}</div></details>`).join('');
+$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='ped'||c==='fx'?' open':''}><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${c==='fx'?'<p class="hint" style="margin:8px 0">Vingers en tenen: zoals vroeger. Enkel de fractuur aanrekenen als er geen orthopedische opvolging in dit ziekenhuis is, anders de gips.</p>'+ACTS.filter(a=>FXTOP.includes(a[0])).map(rowH).join('')+'<details style="margin-top:10px"><summary style="cursor:pointer"><b>Andere fracturen en luxaties (skelet)</b></summary><p class="hint" style="margin:8px 0">Enkel te gebruiken als de patiënt buiten het ziekenhuis wordt opgevolgd (andere instelling). Fracturen en luxaties van deze zone. Tik op het bot.</p><div id="skel"></div><div hidden>'+ACTS.filter(a=>(a[1]===c||a[1]==='luxs')&&!FXTOP.includes(a[0])).map(rowH).join('')+'</div></details>':(CATHINT[c]?`<p class="hint" style="margin:8px 0">${CATHINT[c]}</p>`:'')+ACTS.filter(a=>a[1]===c).map(rowH).join('')}</div></details>`).join('');
 
 // ---------- skelet voor fracturen
 const BONES=[
- {k:'clav',n:'Clavicula',sh:(m)=>m.line(180,92,124,100,16),rows:[['Fractuur van clavicula',[['fclav','']]]]},
+ {k:'clav',n:'Clavicula',sh:(m)=>m.line(180,92,124,100,16),rows:[['Fractuur van clavicula',[['fclav','']]],['Acromio- of sternoclaviculaire luxatie',[['lacro','']]]]},
  {k:'scap',n:'Scapula',sh:(m)=>m.poly([[96,104],[128,108],[124,150],[98,142]]),rows:[['Fractuur van scapula',[['fscap','']]],['Fractuur van processus coronoideus',[['fcor','']]]]},
- {k:'hum',n:'Humerus',sh:(m)=>m.line(112,122,94,238,18),rows:[['Humeruskop of -hals',[['fhhz','z/r'],['fhhm','m/r']]],['Humerusdiafyse',[['fhdz','z/r'],['fhdm','m/r']]],['Humeruspalet',[['fhpz','z/r'],['fhpm','m/r']]]]},
+ {k:'hum',n:'Humerus / schouder',sh:(m)=>m.line(112,122,94,238,18),rows:[['Humeruskop of -hals',[['fhhz','z/r'],['fhhm','m/r']]],['Humerusdiafyse',[['fhdz','z/r'],['fhdm','m/r']]],['Humeruspalet',[['fhpz','z/r'],['fhpm','m/r']]],['Luxatie en fractuur van schouder',[['lshfx','']]]]},
  {k:'elb',n:'Elleboog',sh:(m)=>m.circ(92,250,13),rows:[['Olecranon',[['foz','z/r'],['fom','m/r']]],['Radiuskop of -hals',[['frz','z/r'],['frm','m/r']]]]},
  {k:'fore',n:'Onderarm',sh:(m)=>m.line(90,268,80,366,16),rows:[['Onderarmdiafyse',[['fodz','één of beide beenderen z/r'],['fod1','één been m/r'],['fod2','beide beenderen m/r']]],['Distale uiteinde van de onderarm (distale radius/ulna)',[['fdiz','z/r'],['fdim','m/r']]]]},
  {k:'carp',n:'Handwortel',sh:(m)=>m.ell(78,380,14,10),rows:[['Fractuur van handwortel',[['fcarp','']]]]},
  {k:'meta',n:'Middelhand',sh:(m)=>m.line(76,394,72,424,14),rows:[['Middelhand (één of meer metacarpalen)',[['fmhz','z/r'],['fmhm','m/r']]]]},
  {k:'fem',n:'Femur',sh:(m)=>m.line(150,372,143,546,22),rows:[['Femurdiafyse',[['ffdz','z/r'],['ffdm','m/r']]],['Femurcondylus of -condyli',[['ffcz','z/r'],['ffcm','m/r']]],['Heup (opgenomen patiënt): huidtractie, supplement',[['fhtr','']]]]},
- {k:'pat',n:'Patella',sh:(m)=>m.circ(143,563,13),rows:[['Fractuur van patella',[['fpaz','z/r'],['fpam','m/r']]]]},
+ {k:'pat',n:'Patella / knie',sh:(m)=>m.circ(143,563,13),rows:[['Fractuur van patella',[['fpaz','z/r'],['fpam','m/r']]],['Luxatie van patella',[['lpat','']]],['Femorotibiale luxatie',[['lknee','']]]]},
  {k:'tib',n:'Tibia / fibula',sh:(m)=>m.line(143,582,141,676,16)+m.line(161,586,161,672,8),rows:[['Tibiaplateau',[['ftpz','z/r'],['ftpm','m/r']]],['Tibiaschacht',[['ftsz','z/r'],['ftsm','m/r']]],['Diafysaire fractuur van been: tibia of beide beenderen',[['ftbz','z/r'],['ftbm','m/r']]],['Fibulakop of -diafyse',[['ffib','']]]]},
- {k:'mall',n:'Malleoli (enkel)',sh:(m)=>m.circ(133,686,10,true)+m.circ(163,686,10,true),rows:[['Unimalleolaire fractuur',[['fuz','z/r'],['fum','m/r']]],['Bi- of trimalleolaire fractuur',[['fbz','z/r'],['fbm','m/r']]]]},
+ {k:'mall',n:'Enkel (malleoli)',sh:(m)=>m.circ(133,686,10,true)+m.circ(163,686,10,true),rows:[['Unimalleolaire fractuur',[['fuz','z/r'],['fum','m/r']]],['Bi- of trimalleolaire fractuur',[['fbz','z/r'],['fbm','m/r']]],['Tibiotarsale luxatie',[['lankle','']]]]},
  {k:'tal',n:'Talus',sh:(m)=>m.ell(146,710,13,9,true),rows:[['Fractuur van talus',[['ftaz','z/r'],['ftam','m/r']]]]},
  {k:'cal',n:'Calcaneus',sh:(m)=>m.ell(168,722,10,13,true),rows:[['Fractuur van calcaneus',[['fcaz','z/r'],['fcam','m/r']]]]},
- {k:'mid',n:'Voetwortel / middelvoet',sh:(m)=>m.ell(150,744,20,11,true),rows:[['Voetwortel vooraan',[['fvwz','z/r'],['fvwm','m/r']]],['Middelvoet',[['fmvz','z/r'],['fmvm','m/r']]]]}
+ {k:'mid',n:'Voetwortel / middelvoet',sh:(m)=>m.ell(150,744,20,11,true),rows:[['Voetwortel vooraan',[['fvwz','z/r'],['fvwm','m/r']]],['Middelvoet',[['fmvz','z/r'],['fmvm','m/r']]],['Voetwortel- of tarsometatarsale luxatie',[['ltars','']]],['Luxatie en fractuur van voetwortel',[['lvwfx','']]]]},
+ {k:'toe',n:'Tenen (luxatie)',sh:(m)=>[134,142,150,158,166].map((x,i)=>m.line(x,762,x-1+i*0.5,782,7,true)).join(''),rows:[['Luxatie van één teen',[['lt1','']]],['Luxatie van 2 of meer tenen (zelfde voet)',[['lt2','']]]]}
 ];
 let skelCur=null;
 function skelShapes(b){
@@ -485,12 +486,12 @@ function skelPanel(){
  el.innerHTML=`<h3 style="margin:6px 0">${esc(b.n)}${ib('296612')}</h3>`+b.rows.map(r=>`<div class="fxrow"><span>${esc(r[0])}</span><div class="tgs">${r[1].map(([id,t])=>{const a=ACTS.find(x=>x[0]===id);return `<button type="button" class="tg${on('x-'+id)?' on':''}" data-fx="${id}" aria-pressed="${on('x-'+id)}">${t?esc(t)+' · ':''}${a[3]}<small>${esc(fxFee(a[3]))}</small></button>`}).join('')}</div></div>`).join('')}
 function skelSync(){
  const el=$('skel');if(!el||!$('skChips'))return;
- const sel=new Set(ACTS.filter(a=>a[1]==='fx'&&!FXTOP.includes(a[0])&&on('x-'+a[0])).map(a=>a[0]));
+ const sel=new Set(ACTS.filter(a=>(a[1]==='fx'||a[1]==='luxs')&&!FXTOP.includes(a[0])&&on('x-'+a[0])).map(a=>a[0]));
  BONES.forEach(b=>{const ids=b.rows.flatMap(r=>r[1].map(x=>x[0])),n=ids.filter(i=>sel.has(i)).length;
   el.querySelectorAll(`[data-bone="${b.k}"]`).forEach(e=>{e.classList.toggle('sel',n>0);e.classList.toggle('cur',skelCur===b.k);const c=e.querySelector('.n');if(c)c.textContent=n?' ('+n+')':''})});
  skelPanel();
  const rows=ACTS.filter(a=>sel.has(a[0]));
- $('skSum').innerHTML=rows.length?`<div class="fxsum"><b>Aangevinkte fracturen</b>${val('fu')==='ortho'?'<div><small><b>Opvolging staat op orthopedie SM Halle: deze fracturen komen niet in de codes.</b> Kies hieronder « Geen orthopedische opvolging » of « Externe orthopedische opvolging ».</small></div>':''}${rows.map(a=>`<div><span>${esc(a[3])} · ${esc(a[2])} <small>${esc(fxFee(a[3]))}</small>${$('e-'+a[0]).textContent?`<br><small>${esc($('e-'+a[0]).textContent)}</small>`:''}</span><button type="button" data-fx="${a[0]}" aria-label="Verwijderen">✕</button></div>`).join('')}</div>`:''}
+ $('skSum').innerHTML=rows.length?`<div class="fxsum"><b>Aangevinkt in het skelet</b>${val('fu')==='ortho'?'<div><small><b>Opvolging staat op orthopedie SM Halle: deze fracturen en luxaties komen niet in de codes.</b> Kies hieronder « Geen orthopedische opvolging » of « Externe orthopedische opvolging ».</small></div>':''}${rows.map(a=>`<div><span>${esc(a[3])} · ${esc(a[2])} <small>${esc(fxFee(a[3]))}</small>${$('e-'+a[0]).textContent?`<br><small>${esc($('e-'+a[0]).textContent)}</small>`:''}</span><button type="button" data-fx="${a[0]}" aria-label="Verwijderen">✕</button></div>`).join('')}</div>`:''}
 function skelToggle(id){
  const cb=$('x-'+id);if(!cb)return;const v=!cb.checked;
  if(v){const pair={fhhz:'fhhm',fhhm:'fhhz',fhdz:'fhdm',fhdm:'fhdz',fhpz:'fhpm',fhpm:'fhpz',foz:'fom',fom:'foz',frz:'frm',frm:'frz',fdiz:'fdim',fdim:'fdiz',fmhz:'fmhm',fmhm:'fmhz',fd1:'fd1m',fd1m:'fd1',fd2:'fd2m',fd2m:'fd2',ffdz:'ffdm',ffdm:'ffdz',ffcz:'ffcm',ffcm:'ffcz',fpaz:'fpam',fpam:'fpaz',ftpz:'ftpm',ftpm:'ftpz',ftsz:'ftsm',ftsm:'ftsz',ftbz:'ftbm',ftbm:'ftbz',fuz:'fum',fum:'fuz',fbz:'fbm',fbm:'fbz',ftaz:'ftam',ftam:'ftaz',fcaz:'fcam',fcam:'fcaz',fvwz:'fvwm',fvwm:'fvwz',fmvz:'fmvm',fmvm:'fmvz'}[id];
@@ -597,7 +598,7 @@ function analyse(){
  const LX=/luxatie|luxation|luxé|ontwrichting|geluxeerd|uit de kom|\bdislocat/,RED=/reductie|gereduceerd|gereponeerd|repositie|reponeren|teruggezet|ingezet|terug op zijn plaats|r[eé]duction|r[eé]duit|kocher|cunningham|stimson|milch|\bfares\b|spaso|hippocrat|davos/;
  for(const s of ss){const l=s.toLowerCase(),i=l.search(LX);if(i<0||NEG.test(l.slice(0,i)))continue;if(!RED.test(l)&&!RED.test(low))continue;
    if(/mandibul|onderkaak|kaak(gewricht)?|temporomax|\bkaak/.test(l)){if(!on('x-lmand'))mark('lmand',cut(s));continue}
-   const fxw=/fractu|breuk|fx\b/.test(l),id=/acromio|sternoclav|ac[- ]gewricht|\bacj\b/.test(l)?'lacro':/schouder|[eé]paule|glenohum|gleno-hum/.test(l)?(fxw?'lshfx':/recidiv|r[eé]cidiv/.test(l)?'lshr':'lsh'):/elleboog|coude/.test(l)?'lel':/femorotibia|knie|genou/.test(l)&&!/patella|knieschijf|rotule/.test(l)?'lknee':/tibiotarsa|enkel|cheville/.test(l)?'lankle':/voetwortel|tarsometatars|lisfranc|chopart/.test(l)?(fxw?'lvwfx':'ltars'):/vingers|doigts/.test(l)?'ld2':/vinger|\bpip\b|\bdip\b|\bmcp\b|duim|doigt|pouce/.test(l)?'ld1':/heup|hanche|prothe|\bthp\b/.test(l)?null:/patella|knieschijf|rotule/.test(l)?'lpat':/tenen|orteils/.test(l)?'lt2':/teen|orteil|hallux/.test(l)?'lt1':null;
+   const fxw=/fractu|breuk|fx\b/.test(l),id=/schouder|[eé]paule|glenohum|gleno-hum/.test(l)?(fxw||/acromio|sternoclav/.test(l)?null:/recidiv|r[eé]cidiv/.test(l)?'lshr':'lsh'):/elleboog|coude/.test(l)?'lel':/vingers|doigts/.test(l)?'ld2':/vinger|\bpip\b|\bdip\b|\bmcp\b|duim|doigt|pouce/.test(l)?'ld1':/heup|hanche|prothe|\bthp\b/.test(l)?null:null;
    if(id&&!on('x-'+id))mark(id,cut(s))}
  // fracturen: plaats + repositie (m/r) of niet (z/r)
  const FXMAP=[[/clavicula|sleutelbeen/,'fclav'],[/scapula|schouderblad/,'fscap'],[/coronoid/,'fcor'],[/scafo|scaph|handwortel|os lunatum|os capitatum|(?<!meta)carp/,'fcarp'],
@@ -610,13 +611,13 @@ function analyse(){
   [/bi-? ?of trimalle|bimalle|trimalle/,'fb'],[/malleol|enkelfractuur|enkel ?breuk|weber|fractuur[^.]{0,15}enkel|enkel[^.]{0,15}fractuur/,'fu'],[/talus|astragal/,'fta'],[/calcaneus|hielbeen/,'fca'],
   [/voetwortel|os cuboid|naviculare|cuneiform|lisfranc|chopart/,'fvw'],[/metatars|middelvoet/,'fmv'],[/teen|tenen|hallux|orteil/,'ft']];
  for(const s of ss){const l=s.toLowerCase(),m=l.match(/fractu|breuk|\bfx\b|gebroken/);if(!m||NEG.test(l.slice(0,m.index)))continue;
-   if(LX.test(l)&&['lshfx','lel','lvwfx'].some(i=>on('x-'+i)))continue;const hit=FXMAP.find(x=>x[0].test(l));if(!hit)continue;const mr=RED.test(l);let k=hit[1],id;
+   if(LX.test(l)&&['lel'].some(i=>on('x-'+i)))continue;const hit=FXMAP.find(x=>x[0].test(l));if(!hit)continue;const mr=RED.test(l);let k=hit[1],id;
    if(k==='fd')id=/vingers|doigts/.test(l)?(mr?'fd2m':'fd2'):(mr?'fd1m':'fd1');
    else if(k==='fod')id=mr?(/beide|both|twee|2 beenderen|radius en ulna|ulna en radius/.test(l)?'fod2':'fod1'):'fodz';
    else if(['fclav','fscap','fcor','fcarp','ffib','ft'].includes(k))id=k;
    else if(k==='ftb')id=mr?'ftbm':'ftbz';
    else id=k+(mr?'m':'z');
-   if(on('x-'+id)||!ACTS.some(a=>a[0]===id))continue;mark(id,cut(s))}
+   if(!FXTOP.includes(id)||on('x-'+id))continue;mark(id,cut(s))}
  // gips
  for(const s of ss){const l=s.toLowerCase();if(!/gips|cast\b|spalk|pl[aâ]tre|attelle|\bbotte\b|\b(ava|va|cp|ob)[- ]?(gips|spalk)/.test(l))continue;
    const id=/\bdij|femur|knie|cruro|\bcp\b|\bcm\b|cuisse|genou/.test(l)?'gcp':/onderbeen|enkel|voet|tibia|fibula|malleol|achilles|\bob\b|cheville|jambe|\bpied|botte/.test(l)?'gob':/elleboog|bovenarm|humerus|brachio|\bava\b|coude|bras\b/.test(l)?'gava':/vinger|duim|phalan|falanx|doigt|pouce|syndactyl/.test(l)?'gvi':/onderarm|pols|radius|ulna|scafo|scaph|hand|\bva\b|antebrach|avant-bras|poignet|colles|smith|\bmain\b/.test(l)?'gva':null;
@@ -750,13 +751,14 @@ function compute(){
  if(nO){const s=SUT[nO>=3?3:2];add(sw,sc(s),s[1]+` (${nO})`,D,TT)}
 
  // overige prestaties
- const fxSel=sel.filter(a=>a[1]==='fx'&&a[0]!=='fhtr'),gSel=sel.filter(a=>a[1]==='gips'),lSel=sel.filter(a=>a[1]==='lux');
- $('fxBox').classList.toggle('hide',!(fxSel.length||gSel.length));
+ const fxSel=sel.filter(a=>a[1]==='fx'&&a[0]!=='fhtr'),gSel=sel.filter(a=>a[1]==='gips'),lSel=sel.filter(a=>a[1]==='lux'||a[1]==='luxs'),lsSel=sel.filter(a=>a[1]==='luxs');
+ $('fxBox').classList.toggle('hide',!(fxSel.length||gSel.length||lsSel.length));
  $('contBox').classList.toggle('hide',!on('x-cont'));
  const fu=val('fu');
  sel.forEach(a=>{
    const c=actCode(a),who=whoOf(a);
    if(a[1]==='fx'&&a[0]!=='fhtr'&&fu==='ortho'){add(who,c,a[2],D,'','off','Opvolging op fractuurconsult: gips aanrekenen, niet de fractuur.');return}
+   if(a[1]==='luxs'&&fu==='ortho'){add(who,c,a[2],D,'','off','Enkel als de patiënt buiten het ziekenhuis wordt opgevolgd (niet bij orthopedische opvolging hier).');return}
    if(a[1]==='gips'&&fu!=='ortho'){add(who,c,a[2],D,'','off','Geen orthopedische opvolging hier: fractuur aanrekenen, geen gips.');return}
    if(a[0]==='cont'){
      if((fxSel.length&&fu!=='ortho')||lSel.length){add(who,c,a[2],D,'','off','Verboden met een fractuur- of luxatiecode (al inbegrepen).');return}
