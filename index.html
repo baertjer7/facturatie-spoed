@@ -332,11 +332,11 @@ const ACTS=[
 ];
 const SUT=[['sfl','Hechting gelaat < 3 wonden','148013'],['sfg','Hechting gelaat 3 of meer wonden','148035'],['sal','Hechting andere (ook mond, tong) < 3 wonden','148094'],['sag','Hechting andere (ook mond, tong) 3 of meer wonden','148116']];
 // Bron: RIZIV-tariefomzendbrieven artsen (deel, datum van toepassing). Honorarium 100 %, incl. accreditatiesupplement Q waar van toepassing.
-const FEES={"355994":["K","25",37.68,"deel07_20260101"],"356016":["K","32",48.23,"deel07_20260101"],"356031":["K","56",84.40,"deel07_20260101"],"472054":["K","20",31.11,"deel07_20260101"],"475A75":["K","14,95",21.04,"deel07_20260101"],"475R75":["K","14,95",21.04,"deel07_20260101"],"590516":["A","38",53.11,"deel02_20261101"],"590531":["A","38",53.11,"deel02_20261101"],"590553":["A","38",56.05,"deel02_20261101"],"590575":["A","38",56.05,"deel02_20261101"],"590590":["A","34",47.52,"deel02_20261101"],"590612":["A","34",47.52,"deel02_20261101"],"590634":["A","29",40.53,"deel02_20261101"],"590656":["A","29",40.53,"deel02_20261101"],"590671":["A","29",43.07,"deel02_20261101"],"590693":["A","29",43.07,"deel02_20261101"],"590715":["A","34",50.28,"deel02_20261101"],"590730":["A","34",50.28,"deel02_20261101"],"590752":["A","22",30.75,"deel02_20261101"],"590774":["A","22",30.75,"deel02_20261101"],"590796":["A","22",32.98,"deel02_20261101"],"590811":["A","22",32.98,"deel02_20261101"],"590833":["C","4",14.66,"deel02_20261101"],"475075":["K","14,95",21.04,"deel07_20260101"],"212026":["N","40",37.91,"deel07_20260101"],"214023":["N","96",90.97,"deel07_20260101"],"590472":["A","50",70.7,"deel02_20261101"],"590435":["A","75",106.05,"deel02_20261101"],"590446":["A","150",212.09,"deel02_20261101"],"599082":["C","26",49.99,"deel02_20261101"],"355530":["K","6",0.0,"deel07_20260101"],"474294":["K","16,95",31.61,"deel11_20260901"],"262452":["K","15",26.03,"deel09_20260701"],"144594":["K","2",3.16,"deel07_20260101"],"144653":["K","24",37.98,"deel07_20260101"],"255813":["K","20",30.86,"deel09_20260701"],"144712":["K","6",9.49,"deel07_20260101"],"350033":["K","24",36.17,"deel07_20260101"],"353172":["K","156",235.1,"deel07_20260101"],"149133":["K","20",31.65,"deel07_20260101"],"212111":["N","96",90.97,"deel07_20260101"],"355552":["K","19",28.63,"deel07_20260101"],"212214":["N","128",121.3,"deel07_20260101"],"355434":["K","10,5",15.82,"deel07_20260101"],"355493":["K","30",45.21,"deel07_20260101"],"262430":["K","50",86.78,"deel09_20260701"],"474250":["K","9,04",16.86,"deel11_20260901"],"145574":["K","10",15.82,"deel07_20260101"],"145552":["K","10",15.82,"deel07_20260101"],"114052":["K","6",9.49,"deel07_20260101"],"280033":["N","30",37.72,"deel10_20260101"],"145530":["K","20",31.65,"deel07_20260101"],"296015":["N","90",100.6,"deel10_20260101"],"296155":["N","20",22.35,"deel10_20260101"],"296133":["N","20",22.35,"deel10_20260101"],"296295":["N","200",227.31,"deel10_20260101"],"296096":["N","50",55.89,"deel10_20260101"],"296111":["N","75",83.83,"deel10_20260101"],"294792":["N","90",113.16,"deel10_20260101"],"298034":["N","100",111.77,"deel10_20260101"],"298115":["N","25",27.94,"deel10_20260101"],"298130":["N","40",44.71,"deel10_20260101"],"296973":["N","30",17.18,"deel10_20260101"],"296995":["N","40",22.91,"deel10_20260101"],"298631":["N","40",22.91,"deel10_20260101"],"299176":["N","65",72.65,"deel10_20260101"],"299154":["N","75",83.83,"deel10_20260101"],"297150":["N","50",55.89,"deel10_20260101"],"297172":["N","65",72.65,"deel10_20260101"],"297113":["N","20",22.35,"deel10_20260101"],"145250":["K","12",18.99,"deel07_20260101"],"148013":["K","27",42.73,"deel07_20260101"],"148035":["K","45",71.21,"deel07_20260101"],"148094":["K","18",28.48,"deel07_20260101"],"148116":["K","30",47.47,"deel07_20260101"],"201272":["K","30",59.51,"deel07_20260101"],"201110":["K","36",101.17,"deel07_20260101"],"201073":["K","45",124.88,"deel07_20260101"],"200255":["K","51",124.87,"deel07_20260101"],"200211":["K","72",174.55,"deel07_20260101"],"200196":["K","105",253.14,"deel07_20260101"],"229191":["N","375",495.11,"deel07_20260101"]};
-const DISP={'475A75':'475075 + 767056','475R75':'475075 + 767071'};const dc=c=>DISP[c]||c;
+const FEES={"355994":["K","25",37.68,"deel07_20260101"],"356016":["K","32",48.23,"deel07_20260101"],"356031":["K","56",84.40,"deel07_20260101"],"472054":["K","20",31.11,"deel07_20260101"],"767056":["pseudocode","",0,""],"767071":["pseudocode","",0,""],"590516":["A","38",53.11,"deel02_20261101"],"590531":["A","38",53.11,"deel02_20261101"],"590553":["A","38",56.05,"deel02_20261101"],"590575":["A","38",56.05,"deel02_20261101"],"590590":["A","34",47.52,"deel02_20261101"],"590612":["A","34",47.52,"deel02_20261101"],"590634":["A","29",40.53,"deel02_20261101"],"590656":["A","29",40.53,"deel02_20261101"],"590671":["A","29",43.07,"deel02_20261101"],"590693":["A","29",43.07,"deel02_20261101"],"590715":["A","34",50.28,"deel02_20261101"],"590730":["A","34",50.28,"deel02_20261101"],"590752":["A","22",30.75,"deel02_20261101"],"590774":["A","22",30.75,"deel02_20261101"],"590796":["A","22",32.98,"deel02_20261101"],"590811":["A","22",32.98,"deel02_20261101"],"590833":["C","4",14.66,"deel02_20261101"],"475075":["K","14,95",21.04,"deel07_20260101"],"212026":["N","40",37.91,"deel07_20260101"],"214023":["N","96",90.97,"deel07_20260101"],"590472":["A","50",70.7,"deel02_20261101"],"590435":["A","75",106.05,"deel02_20261101"],"590446":["A","150",212.09,"deel02_20261101"],"599082":["C","26",49.99,"deel02_20261101"],"355530":["K","6",0.0,"deel07_20260101"],"474294":["K","16,95",31.61,"deel11_20260901"],"262452":["K","15",26.03,"deel09_20260701"],"144594":["K","2",3.16,"deel07_20260101"],"144653":["K","24",37.98,"deel07_20260101"],"255813":["K","20",30.86,"deel09_20260701"],"144712":["K","6",9.49,"deel07_20260101"],"350033":["K","24",36.17,"deel07_20260101"],"353172":["K","156",235.1,"deel07_20260101"],"149133":["K","20",31.65,"deel07_20260101"],"212111":["N","96",90.97,"deel07_20260101"],"355552":["K","19",28.63,"deel07_20260101"],"212214":["N","128",121.3,"deel07_20260101"],"355434":["K","10,5",15.82,"deel07_20260101"],"355493":["K","30",45.21,"deel07_20260101"],"262430":["K","50",86.78,"deel09_20260701"],"474250":["K","9,04",16.86,"deel11_20260901"],"145574":["K","10",15.82,"deel07_20260101"],"145552":["K","10",15.82,"deel07_20260101"],"114052":["K","6",9.49,"deel07_20260101"],"280033":["N","30",37.72,"deel10_20260101"],"145530":["K","20",31.65,"deel07_20260101"],"296015":["N","90",100.6,"deel10_20260101"],"296155":["N","20",22.35,"deel10_20260101"],"296133":["N","20",22.35,"deel10_20260101"],"296295":["N","200",227.31,"deel10_20260101"],"296096":["N","50",55.89,"deel10_20260101"],"296111":["N","75",83.83,"deel10_20260101"],"294792":["N","90",113.16,"deel10_20260101"],"298034":["N","100",111.77,"deel10_20260101"],"298115":["N","25",27.94,"deel10_20260101"],"298130":["N","40",44.71,"deel10_20260101"],"296973":["N","30",17.18,"deel10_20260101"],"296995":["N","40",22.91,"deel10_20260101"],"298631":["N","40",22.91,"deel10_20260101"],"299176":["N","65",72.65,"deel10_20260101"],"299154":["N","75",83.83,"deel10_20260101"],"297150":["N","50",55.89,"deel10_20260101"],"297172":["N","65",72.65,"deel10_20260101"],"297113":["N","20",22.35,"deel10_20260101"],"145250":["K","12",18.99,"deel07_20260101"],"148013":["K","27",42.73,"deel07_20260101"],"148035":["K","45",71.21,"deel07_20260101"],"148094":["K","18",28.48,"deel07_20260101"],"148116":["K","30",47.47,"deel07_20260101"],"201272":["K","30",59.51,"deel07_20260101"],"201110":["K","36",101.17,"deel07_20260101"],"201073":["K","45",124.88,"deel07_20260101"],"200255":["K","51",124.87,"deel07_20260101"],"200211":["K","72",174.55,"deel07_20260101"],"200196":["K","105",253.14,"deel07_20260101"],"229191":["N","375",495.11,"deel07_20260101"]};
+const dc=c=>c;
 const SURG=new Set(['drain']);const SURGDOC='Dr Baert of Dr Geens (chirurg)';const ANESDOC='Anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier';
 const SED=[['Sedatie voor onderzoek / technische verrichting (ANES)','201272'],['Sedatie K25–K75 / N41–N125','201110'],['Sedatie K76–K119 / N126–N199','201073'],['Sedatie K120 / N200','200255'],['Sedatie K121–K191 / N201–N300','200211'],['Sedatie K181–K240 / N301–N400','200196']];
-const KNOWN=new Set([...ALLCONS,'590833','475075','475A75','475R75','767056','767071','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
+const KNOWN=new Set([...ALLCONS,'590833','475075','767056','767071','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
 
 $('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${
  ACTS.filter(a=>a[1]===c).map(a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed bij terugkeer</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`).join('')
@@ -453,7 +453,7 @@ function compute(){
  const mode=val('mode'),dest=val('dest'),mugt=val('mugt');
  const admitted=['hosp','icu','stroke','obs'].includes(dest);
  const lines=[],msgs=[],letter=[];
- const add=(who,code,nl,D,T,kind,why)=>lines.push({who,code,nl,d:D,t:T,off:kind==='off',auto:kind==='auto',why});
+ const add=(who,code,nl,D,T,kind,why,grp)=>lines.push({who,code,nl,d:D,t:T,off:kind==='off',auto:kind==='auto',why,grp});
  const W=(k,b,t)=>msgs.push({k,b,t});
  const docUG=$('docName').value.trim()||'Spoedarts';
  const docMug=$('mugName').value.trim()||'MUG-arts';
@@ -508,7 +508,7 @@ function compute(){
  } else if(mode==='mug'){
    const mc={halle:['590472','Honorarium MUG met transport naar SM Halle'],other:['590435','Honorarium MUG met transport naar ander ZH'],inter:['590446','Honorarium interhospitaal transfer ambulante patiënt']}[mugt];
    add(docMug,mc[0],mc[1],D,T);
-   if(on('ecgMug'))add(docMug,'475A75','ECG MUG (extramuraal): 475075 met pseudocode 767056',D,T);
+   if(on('ecgMug')){add(docMug,'475075','ECG MUG (extramuraal)',D,T,'','','A');add(docMug,'767056','Pseudocode ECG extramuraal (MUG), samen met 475075',D,T,'','','A')}
    if(mugt==='halle'){add(docUG,CONS.met[acc][q],consLbl+', aankomst via MUG',D,T);
      if(!on('sameDoc'))W('warn','Consultatie bij terugkeer',`In te geven door de spoedarts, niet door de MUG-arts, op het uur van de 112-oproep (${T||'—'}).`)}
    if(mugt==='inter')W('info','Interhospitaal transfer','De consultatie van de spoedpassage zelf wordt apart aangerekend (type « Spoedpassage »).');
@@ -533,13 +533,13 @@ function compute(){
    W('warn','Tweede lijn controleren','Kijk in Oasis na of het secretariaat de lijn « obs spoed » wel aanmaakte, vóór 00:00. Zonder die lijn wordt de monitoring geweigerd.');
    if(dest==='icu'||dest==='stroke')W('warn','Monitoring toch ingeven',`Patiënt naar ${dest==='icu'?'intensieve zorgen':'stroke unit'}: de spoedmonitoring valt wellicht weg voor de code van die afdeling, maar moet ingegeven worden.`);
  } else {
-   if(ecgHere)add(docUG,mode==='mug'?'475R75':'475075',mode==='mug'?'Tweede ECG bij terugkeer op spoed: 475075 met pseudocode 767071':'ECG (1× per dag)',D,TT);
+   if(ecgHere){if(mode==='mug'){add(docUG,'475075','Tweede ECG bij terugkeer op spoed',D,TT,'','','B');add(docUG,'767071','Pseudocode tweede ECG bij terugkeer, samen met 475075',D,TT,'','','B')}else add(docUG,'475075','ECG (1× per dag)',D,TT)}
    if(patHere&&admitted){
      W('info','Geen monitoring','Monitoring 212026 kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.');
      if(ecgHere)W('info','ECG bij opname','ECG ingeven; het kan wegvallen door de monitoring van de afdeling.');
    }
  }
- if(mode==='mug'&&on('ecgMug')&&mugt==='halle')W('info','ECG MUG cumuleerbaar',obs?'475A75 + monitoring 212026: toegestaan bij opgenomen patiënt.':'ECG MUG (475075 + 767056) en tweede ECG (475075 + 767071): cumuleerbaar bij ambulante patiënt.');
+ if(mode==='mug'&&on('ecgMug')&&mugt==='halle')W('info','ECG MUG cumuleerbaar',obs?'ECG MUG (475075 + 767056) + monitoring 212026: toegestaan bij opgenomen patiënt.':'ECG MUG (475075 + 767056) en tweede ECG (475075 + 767071): cumuleerbaar bij ambulante patiënt.');
 
  // hechtingen
  const nF=mode==='cc'?0:+$('nFace').value||0,nO=mode==='cc'?0:+$('nOther').value||0;$('n-sut').textContent=nF+nO?(nF+nO)+' wonde(n)':'';
@@ -569,7 +569,7 @@ function compute(){
 
  // MUG: zelfde arts voor MUG en spoed -> enkel de interessantste optie
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc')){
-   const A=lines.filter(l=>!l.off&&['590472','475A75'].includes(l.code)),B=lines.filter(l=>!l.off&&(ALLCONS.has(l.code)||l.code==='475R75'));
+   const A=lines.filter(l=>!l.off&&(l.code==='590472'||l.grp==='A')),B=lines.filter(l=>!l.off&&(ALLCONS.has(l.code)||l.grp==='B'));
    const sum=g=>g.reduce((a,l)=>a+(FEES[l.code]?.[2]||0),0),sa=sum(A),sb=sum(B),keepA=sa>=sb,lose=keepA?B:A;
    const la=A.map(l=>dc(l.code)).join(' + ')||'—',lb=B.map(l=>dc(l.code)).join(' + ')||'—';
    lose.forEach(l=>{l.off=true;l.why=`Zelfde arts voor MUG en spoed: twee verschillende artsen nodig. Optie ${keepA?'MUG':'spoed'} levert meer op (${eur(keepA?sa:sb)} tegen ${eur(keepA?sb:sa)}).`});
@@ -589,7 +589,7 @@ function compute(){
  if(s==='0'&&(lSel.length||sel.some(a=>a[0]==='intub')))W('info','Sedatiecategorie','Kies de categorie volgens de K/N-waarde van de verrichting: dat levert meer op dan de algemene code.');
  if(on('x-gaz'))W('info','Bloedgas','Eén keer per dag.');
  if(on('x-mce'))W('info','Hartmassage','Eén keer per dag.');
- const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i);
+ const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i&&!(mode==='mug'&&c==='475075'));
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
  if(mode==='mug')W('err','MUG: uur = 112-oproep',`Alle lijnen op ${fmtD(D)} ${T||'—'}. Een ander uur (aankomst ter plaatse, aankomst spoed, ingave, ontslagdatum) betekent weigering door het RIZIV.`);
 
@@ -602,10 +602,10 @@ function compute(){
  $('msgs').innerHTML=msgs.sort((a,b)=>order[a.k]-order[b.k]).map(m=>`<div class="msg ${m.k}"><b>${esc(m.b)}</b>${esc(m.t)}</div>`).join('');
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
  const C=[],cc=(k,t,sub)=>C.push({k,t,sub});
- lines.filter(l=>!l.off&&!l.auto).forEach(l=>cc('c'+l.code+l.who,`${dc(l.code)} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
+ lines.filter(l=>!l.off&&!l.auto).forEach((l,i)=>cc('c'+l.code+'_'+i,`${dc(l.code)} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
  if(obs){cc('obs2','Tweede facturatielijn « obs spoed » bestaat, aangemaakt door het secretariaat vóór 00:00',`Monitoring ${on('inv')?'214023':'212026'} moet op die tweede lijn staan, niet op de eerste.`)}
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Zonder tweede lijn vóór 00:00 wordt de monitoring geweigerd.');
- lines.filter(l=>l.off).forEach(l=>cc('o'+l.code,`${dc(l.code)} staat NIET in Oasis`,l.why));
+ lines.filter(l=>l.off).forEach((l,i)=>cc('o'+l.code+'_'+i,`${dc(l.code)} (${l.nl}) staat NIET in Oasis`,l.why));
  if(mode==='urg'){cc('date','Elke lijn staat op de opnamedatum '+fmtD(D),'Niet op de ontslagdatum, ook niet als de patiënt na middernacht vertrok.');
    cc('cons','Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.')}
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft staan; de andere lijnen staan hierboven als « NIET in Oasis ».');
@@ -629,9 +629,10 @@ function compute(){
 // ---------- controlelijst
 let ticked={};
 function renderChecks(){
- const C=last.checks||[],got=last.got||null;
+ const C=last.checks||[],got=last.got||null,used={},cnt=c=>got.filter(x=>x===c).length;
  $('checks').innerHTML=C.map(c=>{const code=(c.k.match(/^c(\w{6})/)||[])[1],off=(c.k.match(/^o(\w{6})/)||[])[1];
-   const miss=got&&code&&!got.includes(code)?' <b class="miss">· ontbreekt in de geplakte codes</b>':got&&off&&got.includes(off)?' <b class="miss">· staat wél in de geplakte codes</b>':'';
+   let lack=false;if(got&&code){used[code]=(used[code]||0)+1;lack=used[code]>cnt(code)}
+   const miss=lack?' <b class="miss">· ontbreekt in de geplakte codes</b>':got&&off&&got.includes(off)?' <b class="miss">· staat wél in de geplakte codes</b>':'';
    return `<label class="chk${ticked[c.k]?' done':''}"><input type="checkbox" data-k="${esc(c.k)}"${ticked[c.k]?' checked':''}><span>${esc(c.t)}${miss}${c.sub?`<small>${esc(c.sub)}</small>`:''}</span></label>`}).join('');
  const n=C.filter(c=>ticked[c.k]).length;
  $('prog').textContent=C.length?`${n} / ${C.length} nagekeken`+(n===C.length?' · alles in orde':''):'';
@@ -643,14 +644,10 @@ $('checks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)retur
 function compare(){
  const raw=$('oasis').value;
  if(!raw.trim()){$('cmp').innerHTML='';last.cmp='';last.got=null;renderChecks();return}
- const got=[...new Set((raw.toUpperCase().match(/\b\d{3}[0-9A]\d{2}\b/g)||[]))];
- if(got.includes('767056')&&got.includes('475075'))got.push('475A75');
- if(got.includes('767071')&&got.includes('475075'))got.push('475R75');
- for(const x of ['767056','767071'])if(got.includes(x))got.splice(got.indexOf(x),1);
- if(got.includes('475R75')&&!last.lines.some(l=>l.code==='475075'&&!l.off))got.splice(got.indexOf('475075'),1);
+ const all=raw.toUpperCase().match(/\b\d{6}\b/g)||[],got=[...new Set(all)];
  const want=last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),offs=last.lines.filter(l=>l.off).map(l=>l.code);
  const out=[];
- const miss=want.filter(c=>!got.includes(c));
+ const left=[...all],miss=[];want.forEach(c=>{const i=left.indexOf(c);if(i<0)miss.push(c);else left.splice(i,1)});
  const bad=got.filter(c=>offs.includes(c)&&!want.includes(c));
  const wrongCons=got.filter(c=>ALLCONS.has(c)&&!want.includes(c));
  const extra=got.filter(c=>!want.includes(c)&&!offs.includes(c)&&!ALLCONS.has(c)&&c!=='590833');
@@ -662,7 +659,7 @@ function compare(){
  else out.push('<div class="msg info"><b>Uur</b>Controleer ook datum en uur van elke lijn in Oasis.</div>');
  $('cmp').innerHTML=out.join('');
  last.cmp=miss.length||bad.length||wrongCons.length?'fouten':extra.length?'te controleren':'ok';
- last.got=got;renderChecks();
+ last.got=all;renderChecks();
 }
 
 // ---------- profiel & daglijst
