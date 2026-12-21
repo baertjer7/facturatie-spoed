@@ -180,19 +180,12 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
   </section>
 
   <section class="f" id="sArrival">
-    <h2>4. Aankomst en vertrek</h2>
+    <h2>4. Aankomst</h2>
     <div class="seg">
       <label><input type="radio" name="arr" id="a-self" value="self" checked> Op eigen initiatief (zonder verwijsbrief)</label>
       <label><input type="radio" name="arr" id="a-ref" value="ref"> Verwezen door arts (met verwijsbrief)</label>
       <label><input type="radio" name="arr" id="a-amb" value="amb"> Ziekenwagen 100/112 of MUG (met verwijsbrief)</label>
     </div>
-    <div class="row">
-      <div class="fld"><span>Datum aankomst</span><input type="date" id="aDate"></div>
-      <div class="fld"><span>Uur aankomst</span><input type="time" id="aTime"></div>
-      <div class="fld"><span>Datum vertrek</span><input type="date" id="dDate"></div>
-      <div class="fld"><span>Uur vertrek</span><input type="time" id="dTime"></div>
-    </div>
-    <p class="hint">Het vertrekuur bepaalt of het nacht- of weekendsupplement mogelijk is.</p>
   </section>
 
   <section class="f hide" id="sMug">
@@ -201,23 +194,13 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <label><input type="radio" name="mugt" id="g-halle" value="halle" checked> Transport naar SM Halle</label>
       <label><input type="radio" name="mugt" id="g-other" value="other"> Transport naar ander ZH</label>
     </div>
-    <div class="row">
-      <div class="fld"><span>Datum 112-oproep</span><input type="date" id="cDate"></div>
-      <div class="fld"><span>Uur 112-oproep</span><input type="time" id="cTime"></div>
-    </div>
-    <p class="hint">Niet het uur van aankomst ter plaatse, op spoed of van de ingave.</p>
     <div class="row"><label class="row"><input type="checkbox" id="ecgMug"> ECG extramuraal (MUG)</label></div>
     <div class="row" id="ecgRetBox"><label class="row"><input type="checkbox" id="ecgRet"> Nieuw ECG op spoed na MUG</label></div>
   </section>
 
   <section class="f hide" id="sCC">
     <h2>4. Reanimatie op afdeling / overlijdensattest</h2>
-    <div class="row">
-      <div class="fld"><span>Datum oproep</span><input type="date" id="kDate"></div>
-      <div class="fld"><span>Uur oproep / consult</span><input type="time" id="kTime"></div>
-    </div>
-    <div class="row"><label class="row"><input type="checkbox" id="death"> Patiënt overleden</label>
-      <div class="fld" id="deathBox"><span>Uur overlijden</span><input type="time" id="deathTime"></div></div>
+    <div class="row"><label class="row"><input type="checkbox" id="death"> Patiënt overleden</label></div>
     <p class="hint">C-consult 599082: eenmalig per opname in dezelfde dienst. De aanvragende arts heeft een ander RIZIV-nummer. Bij overlijden: uur van het consult vóór het uur van overlijden.</p>
   </section>
 
@@ -234,8 +217,6 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
     <div id="invBox">
       <div class="row"><label class="row"><input type="checkbox" id="obsLine"> Obs spoed: tweede facturatielijn aangemaakt door het secretariaat vóór 00:00</label></div>
       <div class="row" id="obsRow">
-        <div class="fld"><span>Datum tweede lijn</span><input type="date" id="obsDate"></div>
-        <div class="fld"><span>Uur tweede lijn</span><input type="time" id="obsTime"></div>
         <label class="row"><input type="checkbox" id="inv"> Invasieve monitoring (arteriële lijn…)</label>
       </div>
       <p class="hint">Monitoring 212026 / 214023 kan enkel op een tweede lijn « obs spoed », aangemaakt vóór middernacht.</p>
@@ -244,11 +225,9 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <div class="row"><label class="row"><input type="checkbox" id="transMug"> Transfer begeleid door een spoedarts (MUG) – 590446</label></div>
       <div class="row" id="transRow">
         <div class="fld"><span>Arts transfer (naam, optioneel)</span><input type="text" id="transName" placeholder="Dr ..."></div>
-        <div class="fld"><span>Datum 112-missie</span><input type="date" id="tDate"></div>
-        <div class="fld"><span>Uur 112-missie</span><input type="time" id="tTime"></div>
         <label class="row"><input type="checkbox" id="ecgTrans"> ECG tijdens het transport</label>
       </div>
-      <p class="hint">Komt bovenop de spoedconsultatie of de MUG. Datum en uur = uur van de 112-missie voor de transfer, dus later dan de andere lijnen.</p>
+      <p class="hint">Komt bovenop de spoedconsultatie of de MUG. Uur en datum = uur van de 112-missie voor de transfer.</p>
     </div>
     <div id="destEv" class="ev"></div>
   </section>
@@ -521,16 +500,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 $('sed').innerHTML+=SED.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
 
 // ---------- datum / feestdagen
-function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
-function holiday(d){const k=(d.getMonth()+1)+'-'+d.getDate();if(['1-1','5-1','7-21','8-15','11-1','11-11','12-25'].includes(k))return true;const e=easter(d.getFullYear());return [1,39,50].some(o=>{const x=new Date(e);x.setDate(x.getDate()+o);return x.toDateString()===d.toDateString()})}
-const dt=(D,T)=>{if(!D||!T)return null;const [y,m,d]=D.split('-').map(Number),[h,mi]=T.split(':').map(Number);return new Date(y,m-1,d,h,mi)};
-const weekendOrHoliday=d=>d.getDay()===0||d.getDay()===6||holiday(d);
-const inWindow=d=>{const h=d.getHours();return h>=21||h<8||weekendOrHoliday(d)};
 const eur=n=>n.toLocaleString('nl-BE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const fmtD=s=>{if(!s)return '—';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
 const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-const nowT=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
 
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 const on=id=>$(id).checked;
@@ -567,7 +538,7 @@ function analyse(){
  const ccS=find(ss,/(reanimatie|oproep|opgeroepen)[^.]{0,40}(afdeling|verdieping|kamer)|interne mug|overlijdensattest|vaststelling (van )?(het )?overlijden|overlijden vastgesteld|constat(ation)? de d[eé]c[eè]s|certificat de d[eé]c[eè]s|r[eé]animation [aà] l'[eé]tage/,false);
  if(ccS){$('m-cc').checked=true;
    const dm=low.match(/(overleden|overlijden|dood verklaard)[^.]{0,30}?(\d{1,2})[u:h.](\d{2})/);
-   $('death').checked=/overl(eden|ijden)|dood verklaard/.test(low);if(dm)$('deathTime').value=dm[2].padStart(2,'0')+':'+dm[3]}
+   $('death').checked=/overl(eden|ijden)|dood verklaard/.test(low);}
  else if($('m-cc').checked)$('m-urg').checked=true;
  // aankomst
  let arr=null,ae,mugHint=false;
@@ -678,7 +649,6 @@ function compute(){
  $('sDest').classList.toggle('hide',mode==='cc'||(mode==='mug'&&mugt!=='halle'));
  $('sCC').classList.toggle('hide',mode!=='cc');
  $('sActs').classList.toggle('hide',mode==='cc');
- $('deathBox').classList.toggle('hide',!on('death'));
  $('ecgBox').classList.toggle('hide',mode!=='urg');
  $('ecgRetBox').classList.toggle('hide',mugt!=='halle');
  $('invBox').classList.toggle('hide',!admitted);
@@ -688,24 +658,9 @@ function compute(){
  $('modeHint').textContent=mode==='urg'?'Alles op de datum van aankomst, ook als de patiënt na middernacht vertrekt.':
    mode==='mug'?'Alle codes, ook de spoedconsultatie en het ECG op spoed na de MUG, op het uur van de 112-oproep.':'Enkel de C-consult 599082, op het uur van de oproep.';
 
- let D,T,refLbl;
- if(mode==='urg'){D=$('aDate').value;T=$('aTime').value;refLbl='aankomst'}
- else if(mode==='mug'){D=$('cDate').value;T=$('cTime').value;refLbl='de 112-oproep'}
- else {D=$('kDate').value;T=$('kTime').value;refLbl='de oproep'}
- 
- if(!D||!T)W('err','Datum of uur ontbreekt',`Vul datum en uur van ${refLbl} in: zonder correct uur wordt de code niet aanvaard.`);
+ const D='',T='';
 
- // supplement 590833: optimaal uur
- let supp=null,Tenc=T;
- if(mode==='urg'&&D&&T){
-   const A=dt(D,T),Dp=$('dTime').value?dt($('dDate').value||D,$('dTime').value):null;
-   if(inWindow(A))supp={t:T,why:A.getHours()>=21||A.getHours()<8?'nacht':'weekend / feestdag'};
-   else{const n21=new Date(A);n21.setHours(21,0,0,0);
-     if(Dp&&Dp>=n21){supp={t:'21:00',why:'nacht'};Tenc='21:00'}
-     }
-   if(Dp&&Dp<A)W('err','Vertrek vóór aankomst','Controleer datum en uur van vertrek.');
- } else if(mode!=='urg'&&D&&T&&inWindow(dt(D,T)))supp={t:T,why:mode==='mug'?'uur 112-oproep':'uur oproep'};
-
+ const Tenc=T;
  const actCode=a=>a[3];
  const sel=mode==='cc'?[]:ACTS.filter(a=>on('x-'+a[0]));
  ACTS.forEach(a=>{$('c-'+a[0]).textContent=actCode(a);$('w-'+a[0]).classList.toggle('hide',!(mode==='mug'&&mugt==='halle'&&on('x-'+a[0])))});
@@ -725,9 +680,6 @@ function compute(){
      else if(sep&&ugN.toLowerCase().replace(/\W/g,'')===docMug.toLowerCase().replace(/\W/g,''))W('warn','Zelfde naam voor MUG en spoed','Spoedarts en MUG-arts zijn dezelfde persoon: vink dan « Uitzondering: dezelfde arts » aan, zodat de app de interessantste optie kiest.')}
  } else {
    add(docUG,'599082',on('death')?'C-consult (vaststelling overlijden)':'C-consult (reanimatie op afdeling)',D,T);
-   if(on('death')){const dtm=$('deathTime').value;
-     if(!dtm)W('warn','Uur overlijden ontbreekt','Vul het uur van overlijden in: het consult moet vóór dat uur geregistreerd staan.');
-     else if(T&&T>=dtm)W('err','Consult na overlijden',`Het uur van het consult (${T}) moet vóór het uur van overlijden (${dtm}) liggen, anders wordt de code geweigerd.`)}
  }
 
  // ECG en monitoring
@@ -735,21 +687,17 @@ function compute(){
  const patHere=mode==='urg'||(mode==='mug'&&mugt==='halle');
  // interhospitaal transfer met MUG-arts
  const trans=patHere&&dest==='trans'&&on('transMug');
- if(trans){const tw=$('transName').value.trim()||'Arts transfer',tD=$('tDate').value,tT=$('tTime').value;
+ if(trans){const tw=$('transName').value.trim()||'Arts transfer',tD='',tT='';
    add(tw,'590446','Honorarium interhospitaal transfer (MUG) van ambulante patiënt',tD,tT,'','','T');
    if(on('ecgTrans')){add(tw,'475075','ECG tijdens het interhospitaal transport',tD,tT,'','','T');add(tw,'767056','Pseudocode ECG extramuraal (transport), samen met 475075',tD,tT,'','','T')}
-   if(!tD||!tT)W('err','Uur 112-missie transfer ontbreekt','Vul datum en uur van de 112-missie voor de transfer in.');
-   else if(D&&T&&dt(tD,tT)<dt(D,T))W('err','Uur transfer vóór de andere lijnen','Het uur van de 112-missie voor de transfer moet later zijn dan aankomst of 112-oproep.');
    if(on('ecgTrans')&&(on('ecg')||on('ecgRet')||on('ecgMug')))W('info','Meerdere ECG’s','ECG tijdens transport aanrekenbaar bovenop het ECG op spoed (volgens de dienst); controleer de dagregel 1×/dag in Oasis.');
  }
  const obs=patHere&&admitted&&on('obsLine');
  $('obsRow').classList.toggle('hide',!on('obsLine'));
  if(obs){
-   const inv=on('inv'),oD=$('obsDate').value||D,oT=$('obsTime').value||TT;
-   const late=oD!==D;
+   const inv=on('inv'),oD=D,oT=TT,late=false;
    add(docUG+' · tweede lijn obs spoed',inv?'214023':'212026',inv?'Monitoring invasief (tweede lijn urgentie, obs spoed)':'Monitoring non-invasief (tweede lijn urgentie, obs spoed)',oD,oT,late?'off':'',late?'Tweede lijn na 00:00 aangemaakt: niet mogelijk.':'');
    if(ecgHere)add(docUG,'475075',late?'ECG (1× per dag)':'ECG op spoed',D,late?TT:'',late?'':'off','Niet cumuleerbaar met monitoring 212026.');
-   if(oD!==D)W('err','Tweede lijn na middernacht',`De tweede lijn staat op ${fmtD(oD)}, niet op de opnamedatum ${fmtD(D)}: monitoring niet mogelijk als de lijn na 00:00 werd aangemaakt.`);
    
    if(dest==='icu'||dest==='stroke')W('warn','Monitoring toch ingeven',`Patiënt naar ${dest==='icu'?'intensieve zorgen':'stroke unit'}: de spoedmonitoring valt wellicht weg voor de code van die afdeling, maar moet ingegeven worden.`);
  } else {
@@ -787,7 +735,7 @@ function compute(){
  let s=$('sed').value,sAuto=false;
  if(s===''&&redSel.length&&mode!=='cc'){const ix=(L,n)=>L==='K'?(n>=192?5:n>=121?4:n===120?3:n>=76?2:n>=25?1:0):(n>=301?5:n>=201?4:n===200?3:n>=126?2:n>=41?1:0);s=String(Math.max(...redSel.map(a=>{const f=FEES[actCode(a)];return f?ix(f[0],f[1]):0})));sAuto=true}
  if(s!==''&&mode!=='cc'){const x=SED[+s];add(ANESDOC,x[1],x[0],D,TT)}
- if(supp)add(docUG,'590833',`Bijkomend honorarium (${supp.why})`,D,supp.t,'auto');
+ if(mode==='urg')add(docUG,'590833','Bijkomend honorarium (nacht, weekend, feestdag)','','','auto');
 
  // MUG: zelfde arts voor MUG en spoed -> enkel de interessantste optie
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc')){
@@ -814,8 +762,8 @@ function compute(){
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
 
  const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':esc(fmtD(l.d)+' '+(l.t||'—'))+(FEES[l.code]?' · '+esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
- {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':l.auto?'indien van toepassing':(FEES[l.code]?esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ {const bill=lines.filter(l=>!l.off&&!l.auto),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
   $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  const order={err:0,warn:1,info:2};
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
@@ -829,9 +777,9 @@ function compute(){
  lines.forEach((l,i)=>{
    const g={head:l,id:'c'+l.code+'_'+i};G.push(g);const K=n=>g.id+'_'+n,code=l.code;
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
-   if(l.auto){cc(K('a'),'Automatisch toegevoegd: controleer dat het verschijnt','',false,g);return}
+   if(l.auto){cc(K('a'),'Supplement 590833 indien nacht, weekend of feestdag (alle codes)','',false,g);return}
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
-   if(mode==='mug'||code==='590446')cc(K('d'),mode==='mug'&&code!=='590446'?'Uur van de 112-oproep'+(l.who===docUG?'':' · '+(l.who===ANESDOC?'anesthesist':l.who===SURGDOC?'chirurg':l.who)):'Uur van de 112-missie voor de transfer','',false,g);
+   if(mode==='mug'||code==='590446')cc(K('d'),mode==='mug'&&code!=='590446'?'Uur en datum = uur van de 112-oproep'+(l.who===docUG?'':' · '+(l.who===ANESDOC?'anesthesist':l.who===SURGDOC?'chirurg':l.who)):'Uur en datum = uur van de 112-missie voor de transfer','',false,g);
    if(ALLCONS.has(code)){
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
    }
@@ -840,7 +788,7 @@ function compute(){
    if(l.who===SURGDOC)cc(K('su'),'Op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.',false,g);
    if(code==='599082'){cc(K('1'),'Niet al eerder aangerekend tijdens deze opname in dezelfde dienst','Eenmalig per opname per dienst.',false,g);
      cc(K('2'),'Aanvragende arts heeft een ander RIZIV-nummer dan de uitvoerende arts','',false,g);
-     if(on('death'))cc(K('3'),`Uur van het consult (${T||'—'}) vóór het uur van overlijden (${$('deathTime').value||'—'})`,'Anders geweigerd.',false,g)}
+     if(on('death'))cc(K('3'),'Uur van het consult vóór het uur van overlijden','Anders geweigerd.',false,g)}
  });
  letter.forEach((x,i)=>cc('l'+i,`« ${x} »`,'',true));
  last.checks=C;last.groups=G;
@@ -876,14 +824,12 @@ $('analyse').addEventListener('click',analyse);
 $('reset').addEventListener('click',()=>{
  document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death,#sameDoc,#transMug,#ecgTrans').forEach(x=>x.checked=false);
  ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
- ['sed','dDate','dTime','obsDate','obsTime','deathTime','tDate','tTime','transName','ugName','letterIn','age'].forEach(i=>$(i).value='');
+ ['sed','transName','ugName','letterIn','age'].forEach(i=>$(i).value='');
  $('nFace').value=0;$('nOther').value=0;
  document.querySelectorAll('.ev').forEach(e=>e.textContent='');$('anaMsg').innerHTML='';
- for(const [d,t] of [['aDate','aTime'],['cDate','cTime'],['kDate','kTime']]){$(d).value=today();$(t).value=nowT()}
 ticked={};compute();
 });
 loadProfile();
-for(const [d,t] of [['aDate','aTime'],['cDate','cTime'],['kDate','kTime']]){if(!$(d).value)$(d).value=today();if(!$(t).value)$(t).value=nowT()}
 skelRender();
 compute();
 }
