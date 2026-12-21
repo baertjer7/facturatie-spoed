@@ -700,7 +700,7 @@ function compute(){
    if(inWindow(A))supp={t:T,why:A.getHours()>=21||A.getHours()<8?'nacht':'weekend / feestdag'};
    else{const n21=new Date(A);n21.setHours(21,0,0,0);
      if(Dp&&Dp>=n21){supp={t:'21:00',why:'nacht'};Tenc='21:00'}
-     else if(!Dp)W('info','Vertrekuur ontbreekt','Vertrok de patiënt na 21:00, dan is het nachtsupplement mogelijk: vul het vertrekuur in.')}
+     }
    if(Dp&&Dp<A)W('err','Vertrek vóór aankomst','Controleer datum en uur van vertrek.');
  } else if(mode!=='urg'&&D&&T&&inWindow(dt(D,T)))supp={t:T,why:mode==='mug'?'uur 112-oproep':'uur oproep'};
 
@@ -819,6 +819,7 @@ function compute(){
  if(typeof skelSync==='function')skelSync();
  const C=[],G=[],cc=(k,t,sub,L,g)=>C.push({k,t,sub,L,g});
  const gen={head:null,id:'g'};G.push(gen);
+ if(mode==='urg')cc('dt',`Datum ${fmtD(D)} = opnamedatum, nooit D+1 na middernacht`,`Uur: was de patiënt op spoed tijdens een supplementperiode (21:00–8:00, weekend of feestdag 8:00–21:00), zet de consultatie dan op een uur in die periode${Tenc!==T?' (hier '+Tenc+')':''}. Alle lijnen op dezelfde datum.`,false,gen);
  msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t,false,gen));
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.',false,gen);
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst.',false,gen);
@@ -827,9 +828,8 @@ function compute(){
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
    if(l.auto){cc(K('a'),`Staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,'Wordt normaal automatisch toegevoegd volgens het uur: controleer dat het verschijnt.',false,g);return}
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
-   cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
+   if(mode==='urg'&&code!=='590446'&&l.who===docUG&&!ALLCONS.has(code)){}else if(mode==='urg'&&ALLCONS.has(code)){}else cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
    if(ALLCONS.has(code)){
-     if(mode==='urg')cc(K('c'),'Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.',false,g);
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
    }
    if((code==='212026'||code==='214023')&&obs)cc(K('o2'),'Staat op de tweede lijn « obs spoed », aangemaakt vóór 00:00','Niet op de eerste lijn.',false,g);
