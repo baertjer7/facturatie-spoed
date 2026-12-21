@@ -73,8 +73,6 @@ aside{position:sticky;top:12px}
 .quote{font-style:italic}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 h3{font-size:15px;margin:14px 0 4px}
-.day{max-width:1240px;margin:0 auto 30px;padding:0 16px}
-.day .box{background:var(--zone);border-radius:10px;padding:14px 16px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
@@ -263,25 +261,11 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <div id="out"></div>
       <div id="total"></div>
       <div id="msgs"></div>
-      <div class="btns"><button class="ghost" id="copy">Kopieer codes</button></div>
-      <p class="hint" id="copyMsg"></p>
-      <h3>Toevoegen aan daglijst</h3>
-      <div class="row"><input type="text" id="pref" data-nohot placeholder="Passagenummer" style="flex:1"><button class="ghost" id="addDay">Toevoegen</button></div>
-      <p class="hint">Geen patiëntennaam. De lijst blijft in deze browser.</p>
     </div>
   </div>
 </aside>
 </main>
 
-<div class="day">
-  <div class="box">
-    <h2 style="font-size:18px">Daglijst</h2>
-    <p class="hint">Op het einde van de dienst te vergelijken met Oasis, of met de 24-uurslijst van patiënten op spoed.</p>
-    <div class="scroll"><table class="stack" id="dayTbl"><thead><tr><th>Datum / uur</th><th>Passage</th><th>Arts</th><th>Type</th><th>Codes</th><th>Oasis</th><th>Aandachtspunten</th></tr></thead><tbody></tbody></table></div>
-    <div class="btns"><button class="ghost" id="copyDay">Kopieer lijst (Excel)</button><button class="ghost" id="clearDay">Lijst leegmaken</button></div>
-    <p class="hint" id="dayMsg"></p>
-  </div>
-</div>
 
 <footer>Bron: bundel « factu urgences final ». Hulpmiddel: de herkenning in de brief is een voorstel, de arts valideert. Te bevestigen door de facturatiedienst.</footer>
 
@@ -701,50 +685,25 @@ function compare(){
  last.got=all;renderChecks();
 }
 
-// ---------- profiel & daglijst
+// ---------- profiel
 function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({n:$('docName').value,q:$('qual').value,a:on('acc'),m:$('mugName').value}))}catch(e){}}
 function loadProfile(){try{const p=JSON.parse(localStorage.getItem('factu-profil')||'null');if(p){$('docName').value=p.n||'';$('qual').value=p.q||'SU';$('acc').checked=!!p.a;$('mugName').value=p.m||''}}catch(e){}}
-const getDay=()=>{try{return JSON.parse(localStorage.getItem('factu-jour')||'[]')}catch(e){return []}};
-const setDay=a=>{try{localStorage.setItem('factu-jour',JSON.stringify(a))}catch(e){$('dayMsg').textContent='Deze browser laat niet toe de lijst te bewaren.'}};
-const ML={urg:'Spoed',mug:'MUG',cc:'C-consult',intra:'Intramuros'};
-function renderDay(){
- const a=getDay(),tb=$('dayTbl').tBodies[0];
- tb.innerHTML=a.length?a.map(r=>`<tr><td>${esc(fmtD(r.D))} ${esc(r.T||'')}</td><td>${esc(r.ref)}</td><td>${esc(r.doc)}</td><td>${esc(ML[r.mode]||'')}</td><td>${esc(r.codes)}</td><td>${esc(r.cmp||'—')}</td><td>${esc(r.alerts)}</td></tr>`).join(''):'<tr><td colspan="7" class="hint">Nog geen patiënten.</td></tr>';
-}
-function codeText(){return last.lines.filter(l=>!l.off&&!l.auto).map(l=>`${l.code}\t${fmtD(l.d)} ${l.t||''}\t${l.who}`).join('\n')}
-async function copy(t,el,ok){try{await navigator.clipboard.writeText(t);$(el).textContent=ok}catch(e){$(el).textContent='Kopiëren geweigerd door de browser: selecteer de tekst manueel.'}}
 
 document.addEventListener('input',e=>{if(e.target.id!=='letterIn'&&!e.target.dataset?.k)compute()});
 document.addEventListener('change',e=>{if(e.target.id!=='letterIn'&&!e.target.dataset?.k)compute()});
 $('analyse').addEventListener('click',analyse);
-$('copy').addEventListener('click',()=>copy(codeText(),'copyMsg','Codes gekopieerd (code, datum, uur, arts).'));
 $('reset').addEventListener('click',()=>{
  document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death,#sameDoc,#transMug,#ecgTrans').forEach(x=>x.checked=false);
  ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
- ['sed','pref','dDate','dTime','obsDate','obsTime','deathTime','tDate','tTime','transName','ugName','letterIn','oasis','age'].forEach(i=>$(i).value='');
+ ['sed','dDate','dTime','obsDate','obsTime','deathTime','tDate','tTime','transName','ugName','letterIn','oasis','age'].forEach(i=>$(i).value='');
  $('nFace').value=0;$('nOther').value=0;
  document.querySelectorAll('.ev').forEach(e=>e.textContent='');$('anaMsg').innerHTML='';
  for(const [d,t] of [['aDate','aTime'],['cDate','cTime'],['kDate','kTime']]){$(d).value=today();$(t).value=nowT()}
- $('copyMsg').textContent='';ticked={};compute();
+ticked={};compute();
 });
-$('addDay').addEventListener('click',()=>{
- const ref=$('pref').value.trim();
- if(!ref){$('dayMsg').textContent='Vul een passagenummer in.';$('pref').focus();return}
- const a=getDay();
- a.push({ref,mode:last.mode,D:last.D,T:last.T,doc:last.doc,codes:last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code).join(' '),cmp:(last.prog?'nagekeken '+last.prog+' ':'')+(last.cmp||''),alerts:last.msgs.filter(m=>m.k!=='info').map(m=>m.b).join(' ; ')});
- setDay(a);renderDay();$('dayMsg').textContent='Toegevoegd.';$('pref').value='';
-});
-$('copyDay').addEventListener('click',()=>{const a=getDay();copy(['Datum\tUur\tPassage\tArts\tType\tCodes\tOasis\tAandachtspunten',...a.map(r=>[fmtD(r.D),r.T,r.ref,r.doc,ML[r.mode],r.codes,r.cmp||'',r.alerts].join('\t'))].join('\n'),'dayMsg','Lijst gekopieerd: plak in Excel.')});
-$('clearDay').addEventListener('click',()=>{
- const b=$('clearDay');
- if(b.dataset.c){setDay([]);renderDay();b.textContent='Lijst leegmaken';delete b.dataset.c;$('dayMsg').textContent='Lijst leeggemaakt.'}
- else{b.dataset.c=1;b.textContent='Bevestig: leegmaken';setTimeout(()=>{b.textContent='Lijst leegmaken';delete b.dataset.c},4000)}
-});
-addEventListener('claude:export',e=>e.detail.setRows('#dayTbl',getDay().map(r=>({'Datum':fmtD(r.D)+' '+(r.T||''),'Passage':r.ref,'Arts':r.doc,'Type':ML[r.mode],'Codes':r.codes,'Oasis':r.cmp||'','Aandachtspunten':r.alerts}))));
-
 loadProfile();
 for(const [d,t] of [['aDate','aTime'],['cDate','cTime'],['kDate','kTime']]){if(!$(d).value)$(d).value=today();if(!$(t).value)$(t).value=nowT()}
-renderDay();compute();
+compute();
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
