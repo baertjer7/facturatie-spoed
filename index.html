@@ -504,7 +504,7 @@ function skelToggle(id){
  cb.checked=v;cb.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-fx]');if(t){skelToggle(t.dataset.fx);return}
- const b=e.target.closest&&e.target.closest('#skel [data-bone]');if(b){skelCur=b.dataset.bone;skelSync()}});
+ const b=e.target.closest&&e.target.closest('#skel [data-bone]');if(b){skelCur=b.dataset.bone;skelSync();const pn=$('skPanel');if(pn&&pn.scrollIntoView)pn.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#skel g[data-bone]')){e.preventDefault();skelCur=e.target.dataset.bone;skelSync()}});
 $('sed').innerHTML+=SED.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
 
