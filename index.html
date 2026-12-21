@@ -826,11 +826,11 @@ let suppOff=false;
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 function holiday(d){const k=(d.getMonth()+1)+'-'+d.getDate();if(['1-1','5-1','7-21','8-15','11-1','11-11','12-25'].includes(k))return true;const e=easter(d.getFullYear());return [1,39,50].some(o=>{const x=new Date(e);x.setDate(x.getDate()+o);return x.toDateString()===d.toDateString()})}
 function suppMsg(){
- const P=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
+ const P=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
  const d=new Date(P.year,P.month-1,P.day),h=P.hour;
  if(d.getDay()===0||d.getDay()===6||holiday(d))return 'Weekend/feestdag: supplement geldt voor het hele passage.';
  if(h>=16&&h<21)return 'Let op supplement: blijft de patiënt na 21u, ingeven binnen 21u–8u.';
- if(h>=5&&h<8)return 'Ingeven vóór 8u, niet erna.';
+ if(P.hour*60+P.minute>=450&&h<12)return 'Ingeven vóór 8u, niet erna.';
  return ''}
 function suppShow(){const m=suppMsg();$('suppTxt').textContent=m;$('suppBan').classList.toggle('hide',!m||suppOff)}
 $('suppX').addEventListener('click',()=>{suppOff=true;suppShow()});
