@@ -278,11 +278,11 @@ const CONS={zonder:{acc:{SU:'590553',SA:'590671',BA:'590796',S:'590715'},non:{SU
             met:{acc:{SU:'590575',SA:'590693',BA:'590811',S:'590730'},non:{SU:'590531',SA:'590656',BA:'590774',S:'590612'}}};
 const ALLCONS=new Set(Object.values(CONS).flatMap(a=>Object.values(a).flatMap(b=>Object.values(b))));
 
-const CATS=[['tech','Courante technische prestaties'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
+const CATS=[['ped','Pediatrie (kind < 7 jaar)'],['tech','Courante technische prestaties'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
 // id, cat, label NL, code urgentie/MUG, herkenning in brief
 const ACTS=[
  ['gaz','tech','Bloedgas of arteriële katheter (1×/dag)','355530',/arteri[eë]{1,2}l(e)? ?bloedgas|\bbloedgas|\babg\b|\bbga\b|\bpao2\b|gazom[eé]trie|gaz du sang|arteri[eë]le (lijn|katheter|punctie)|\ba-lijn|arterial line|cath[eé]ter art[eé]riel/],
- ['ivk','tech','Infuus bij kind < 7 j.','474294',/\binfuus|perifere (lijn|katheter)|venflon|\biv[- ]?(lijn|toegang|katheter)|\b[pv]vk\b|perfusion|voie veineuse|cath[eé]ter p[eé]riph/],
+ ['ivk','ped','Infuus bij kind < 7 j.','474294',/\binfuus|perifere (lijn|katheter)|venflon|\biv[- ]?(lijn|toegang|katheter)|\b[pv]vk\b|perfusion|voie veineuse|cath[eé]ter p[eé]riph/],
  ['spkr','tech','Vervangen suprapubische katheter','262452',/(vervang|wissel|gewisseld|remplac)[^.]{0,40}(suprapubi|sus-?pubi|cystostom)|(suprapubi|sus-?pubi|cystostom)[^.]{0,40}(vervang|gewisseld|remplac)/],
  ['nant','tech','Neustamponnade anterieur (Rapid Rhino, Merocel)','144594',/rapid ?rhino|merocel|anterieure? (neus)?tamponnade|neustamponnade|neustampon|m[eè]chage|tamponnement (nasal )?ant[eé]rieur/],
  ['npost','tech','Posterieure neustamponnade','144653',/posterieure? (neus)?tamponnade|achterste tamponnade|bellocq|tamponnement post[eé]rieur|dubbele ballon/],
@@ -302,7 +302,7 @@ const ACTS=[
  ['drain','punc','Thoraxdrain (pleuradrain), met of zonder aspiratie (sinds 1/7/2025)','356031',/thoraxdrain|thoracostomie|pleuradrain|b[uü]lau|chest ?tube|drain (thoracique|pleural)|drainage thoracique|pigtail[^.]{0,30}(thorax|pleura|pneumothorax|\bpno\b)|(thorax|pleura|pneumothorax|\bpno\b)[^.]{0,30}pigtail/],
  ['pl','punc','Lumbaalpunctie','355493',/lumba(a)?l(e)? ?punctie|\blp\b|ponction lombaire|ruggenprik/],
  ['spk','punc','Suprapubische katheter (plaatsing)','262430',/(plaatsing|geplaatst|plaatsen|pose)[^.]{0,30}(suprapubi|sus-?pubi|cystostom)|suprapubische (katheter|sonde) geplaatst|cystostomie/],
- ['sng','punc','Maagsonde bij kind < 7 j.','474250',/maagsonde|\bngs\b|\bsng\b|nasogastri|naso-gastri|sonde gastrique|levinsonde/],
+ ['sng','ped','Maagsonde bij kind < 7 j.','474250',/maagsonde|\bngs\b|\bsng\b|nasogastri|naso-gastri|sonde gastrique|levinsonde/],
  ['abc','chir','Subcutaan abces insnijden','145574',/(abc[eè]s|absces|furunkel|furoncle|ge[iï]nfecteerde? (atheroom|cyste)|kyste (infect|surinfect))[^.]{0,60}(incisie|ge[iï]ncideerd|gedraineerd|drainage|geopend|opengelegd|insnijding|incis|drain[eé]|ouvert)|(incisie|insnijding|ge[iï]ncideerd|incision|drainage|\bi ?[&\/] ?d\b)[^.]{0,60}(abc[eè]s|absces|furunkel|furoncle)/],
  ['pan','chir','Panaritium incisie van pulpa','145552',/panarit|paronych|\bfijt\b|\bomloop\b|tourniole|p[eé]rionyxis/],
  ['nag','chir','Nagelvenestratie (subunguaal hematoom)','114052',/nagelvenestratie|trepanatie|tr[eé]panation|subungu|sous-ungu|nagel[^.]{0,20}(gefenestreerd|doorboord|geperforeerd)/],
@@ -337,7 +337,7 @@ const SURG=new Set(['drain']);const SURGDOC='Dr Baert of Dr Geens (chirurg)';con
 const SED=[['Sedatie voor onderzoek / technische verrichting (ANES)','201272'],['Sedatie K25–K75 / N41–N125','201110'],['Sedatie K76–K119 / N126–N199','201073'],['Sedatie K120 / N200','200255'],['Sedatie K121–K191 / N201–N300','200211'],['Sedatie K181–K240 / N301–N400','200196']];
 const KNOWN=new Set([...ALLCONS,'590833','475075','767056','767071','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
 
-$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${
+$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"${c==='ped'?' open':''}><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${
  ACTS.filter(a=>a[1]===c).map(a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed (spoedarts)</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`).join('')
 }</div></details>`).join('');
 $('sed').innerHTML+=SED.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
@@ -382,7 +382,7 @@ function analyse(){
  ['ecgEv','sutEv','sedEv','destEv'].forEach(i=>$(i).textContent='');
  const mark=(id,s)=>{$('x-'+id).checked=true;$('e-'+id).textContent='Brief: « '+s+' »';found.push(id)};
  // leeftijd
- const am=low.match(/(\d{1,3})[- ]?jarige|(\d{1,3}) ?jaar oud|leeftijd:? ?(\d{1,3})/);
+ const am=low.match(/(\d{1,3})[- ]?(?:jarige|jaar\b|jr\b|ans?\b)|(\d{1,3}) ?jaar oud|leeftijd:? ?(\d{1,3})/)||(/(\d{1,2}) ?(maanden|mnd|weken|mois|semaines)|baby|zuigeling|neonaat|nourrisson/.test(low)?['','0']:null);
  if(am)$('age').value=am[1]||am[2]||am[3];
  const age=$('age').value===''?null:+$('age').value;
  // reanimatie op afdeling / overlijden
