@@ -221,11 +221,10 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <label><input type="radio" name="dest" id="d-trans" value="trans"> Interhospitaal transfer naar ander ZH</label>
     </div>
     <div id="invBox">
-      <div class="row"><label class="row"><input type="checkbox" id="obsLine"> Obs spoed: tweede facturatielijn aangemaakt door het secretariaat vóór 00:00</label></div>
-      <div class="row" id="obsRow">
+      <div class="row">
         <label class="row"><input type="checkbox" id="inv"> Invasieve monitoring (arteriële lijn…)</label>
       </div>
-      <p class="hint">Monitoring 212026 / 214023 kan enkel op een tweede lijn « obs spoed », aangemaakt vóór middernacht.</p>
+      <p class="hint">Monitoring 212026 / 214023 wordt aangerekend op een tweede facturatielijn « obs spoed », aangemaakt door het secretariaat vóór 00:00.</p>
     </div>
     <div id="transBox" class="hide">
       <div class="row"><label class="row"><input type="checkbox" id="transMug"> Transfer begeleid door een spoedarts (MUG) – 590446</label></div>
@@ -558,7 +557,6 @@ function analyse(){
  let dest=null;
  for(const [k,re] of DEST){const s=find(pol,re);if(s){dest=k;$('destEv').textContent='Brief: « '+s+' »';break}}
  if(dest)$('d-'+dest).checked=true;
- $('obsLine').checked=/\bobs(ervatie)? (op )?spoed/.test(low);
  if(dest==='trans'){const ts=find(pol,/transfer|getransfereerd|overgebracht naar|overplaatsing|interhospita/);
    $('transMug').checked=!!(ts&&/\bmug\b|begeleid(ing)? door|spoedarts|urgentist|met arts/i.test(ts));
    $('ecgTrans').checked=/(ecg|ekg)[^.]{0,50}(tijdens|onderweg)[^.]{0,20}(transport|transfer|rit)|(tijdens|onderweg)[^.]{0,30}(transport|transfer|rit)[^.]{0,40}(ecg|ekg)/.test(low);}
@@ -694,11 +692,10 @@ function compute(){
    if(on('ecgTrans')){add(tw,'475075','ECG tijdens het interhospitaal transport',tD,tT,'','','T');add(tw,'767056','Pseudocode ECG extramuraal (transport), samen met 475075',tD,tT,'','','T')}
    if(on('ecgTrans')&&(on('ecg')||on('ecgRet')||on('ecgMug')))W('info','Meerdere ECG’s','ECG tijdens transport aanrekenbaar bovenop het ECG op spoed (volgens de dienst); controleer de dagregel 1×/dag in Oasis.');
  }
- const obs=patHere&&admitted&&on('obsLine');
- $('obsRow').classList.toggle('hide',!on('obsLine'));
+ const obs=patHere&&admitted;
  if(obs){
    const inv=on('inv'),oD=D,oT=TT,late=false;
-   add(docUG+' · tweede lijn obs spoed',inv?'214023':'212026',inv?'Monitoring invasief (tweede lijn urgentie, obs spoed)':'Monitoring non-invasief (tweede lijn urgentie, obs spoed)',oD,oT,late?'off':'',late?'Tweede lijn na 00:00 aangemaakt: niet mogelijk.':'');
+   add(docUG+' · tweede lijn obs spoed',inv?'214023':'212026',inv?'Monitoring invasief, op een tweede facturatielijn (obs spoed)':'Monitoring non-invasief, op een tweede facturatielijn (obs spoed)',oD,oT,late?'off':'',late?'Tweede lijn na 00:00 aangemaakt: niet mogelijk.':'');
    if(ecgHere)add(docUG,'475075',late?'ECG (1× per dag)':'ECG op spoed',D,late?TT:'',late?'':'off','Niet cumuleerbaar met monitoring 212026.');
    
    if(dest==='icu'||dest==='stroke')W('warn','Monitoring toch ingeven',`Patiënt naar ${dest==='icu'?'intensieve zorgen':'stroke unit'}: de spoedmonitoring valt wellicht weg voor de code van die afdeling, maar moet ingegeven worden.`);
@@ -771,7 +768,6 @@ function compute(){
  const gen={head:null,id:'g'};G.push(gen);
  if(mode!=='mug')cc('dt','Controleer voor elke ingegeven code: uur en datum van opname (hoofdconsultatie, indien mogelijk binnen een supplementuur)','',false,gen);
  msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t,false,gen));
- if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.',false,gen);
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst.',false,gen);
  lines.forEach((l,i)=>{
    const g={head:l,id:'c'+l.code+'_'+i};G.push(g);const K=n=>g.id+'_'+n,code=l.code;
@@ -782,7 +778,7 @@ function compute(){
    if(ALLCONS.has(code)){
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),'Op naam van de andere spoedarts, niet van de MUG-arts','Twee verschillende artsen.',false,g);
    }
-   if((code==='212026'||code==='214023')&&obs)cc(K('o2'),'Staat op de tweede lijn « obs spoed », aangemaakt vóór 00:00','Niet op de eerste lijn.',false,g);
+   if((code==='212026'||code==='214023')&&obs)cc(K('o2'),'Staat op een tweede facturatielijn « obs spoed »','Aangemaakt door het secretariaat vóór 00:00, niet op de eerste lijn.',false,g);
    if(l.who===ANESDOC)cc(K('an'),'Op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.',false,g);
    if(l.who===SURGDOC)cc(K('su'),'Op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.',false,g);
    if(code==='599082'){cc(K('1'),'Niet al eerder aangerekend tijdens deze opname in dezelfde dienst','Eenmalig per opname per dienst.',false,g);
