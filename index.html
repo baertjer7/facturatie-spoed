@@ -58,6 +58,8 @@ aside{position:sticky;top:12px}
 .who:first-child{margin-top:0}
 .line{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
 .line .code{font-family:"Space Grotesk",monospace;font-weight:600;font-size:19px;color:var(--coi)}
+.kn{display:block;color:var(--mut);font-size:13px}
+.tot{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--co);margin-top:6px;padding-top:8px;font-weight:600;font-size:17px}
 .line .dt{font-family:"Space Grotesk",monospace;font-size:14px;white-space:nowrap;text-align:right}
 .line .l small{display:block;color:var(--mut);font-size:13px}
 .line.off .code{text-decoration:line-through;color:var(--mut)}
@@ -243,6 +245,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
       <div id="letter"></div>
       <h3>Verwachte codes</h3>
       <div id="out"></div>
+      <div id="total"></div>
       <div id="msgs"></div>
       <div class="btns"><button class="ghost" id="copy">Kopieer codes</button></div>
       <p class="hint" id="copyMsg"></p>
@@ -327,6 +330,8 @@ const ACTS=[
  ['cont','cont','Contentietoestel (huidtractie heupfractuur)','145250',/huidtractie|contentietoestel|tractie[^.]{0,30}heup/]
 ];
 const SUT=[['sfl','Hechting gelaat < 3 wonden','148013'],['sfg','Hechting gelaat 3 of meer wonden','148035'],['sal','Hechting andere (ook mond, tong) < 3 wonden','148094'],['sag','Hechting andere (ook mond, tong) 3 of meer wonden','148116']];
+// Bron: RIZIV-tariefomzendbrieven artsen (deel, datum van toepassing). Honorarium 100 %, incl. accreditatiesupplement Q waar van toepassing.
+const FEES={"590516":["A","38",53.11,"deel02_20261101"],"590531":["A","38",53.11,"deel02_20261101"],"590553":["A","38",56.05,"deel02_20261101"],"590575":["A","38",56.05,"deel02_20261101"],"590590":["A","34",47.52,"deel02_20261101"],"590612":["A","34",47.52,"deel02_20261101"],"590634":["A","29",40.53,"deel02_20261101"],"590656":["A","29",40.53,"deel02_20261101"],"590671":["A","29",43.07,"deel02_20261101"],"590693":["A","29",43.07,"deel02_20261101"],"590715":["A","34",50.28,"deel02_20261101"],"590730":["A","34",50.28,"deel02_20261101"],"590752":["A","22",30.75,"deel02_20261101"],"590774":["A","22",30.75,"deel02_20261101"],"590796":["A","22",32.98,"deel02_20261101"],"590811":["A","22",32.98,"deel02_20261101"],"590833":["C","4",14.66,"deel02_20261101"],"475075":["K","14,95",21.04,"deel07_20260101"],"212026":["N","40",37.91,"deel07_20260101"],"214023":["N","96",90.97,"deel07_20260101"],"590472":["A","50",70.7,"deel02_20261101"],"590435":["A","75",106.05,"deel02_20261101"],"590446":["A","150",212.09,"deel02_20261101"],"599082":["C","26",49.99,"deel02_20261101"],"355530":["K","6",0.0,"deel07_20260101"],"474294":["K","16,95",31.61,"deel11_20260901"],"262452":["K","15",26.03,"deel09_20260701"],"144594":["K","2",3.16,"deel07_20260101"],"144653":["K","24",37.98,"deel07_20260101"],"255813":["K","20",30.86,"deel09_20260701"],"144712":["K","6",9.49,"deel07_20260101"],"350033":["K","24",36.17,"deel07_20260101"],"353172":["K","156",235.1,"deel07_20260101"],"149133":["K","20",31.65,"deel07_20260101"],"212111":["N","96",90.97,"deel07_20260101"],"355552":["K","19",28.63,"deel07_20260101"],"212214":["N","128",121.3,"deel07_20260101"],"355434":["K","10,5",15.82,"deel07_20260101"],"355493":["K","30",45.21,"deel07_20260101"],"262430":["K","50",86.78,"deel09_20260701"],"474250":["K","9,04",16.86,"deel11_20260901"],"145574":["K","10",15.82,"deel07_20260101"],"145552":["K","10",15.82,"deel07_20260101"],"114052":["K","6",9.49,"deel07_20260101"],"280033":["N","30",37.72,"deel10_20260101"],"145530":["K","20",31.65,"deel07_20260101"],"296015":["N","90",100.6,"deel10_20260101"],"296155":["N","20",22.35,"deel10_20260101"],"296133":["N","20",22.35,"deel10_20260101"],"296295":["N","200",227.31,"deel10_20260101"],"296096":["N","50",55.89,"deel10_20260101"],"296111":["N","75",83.83,"deel10_20260101"],"294792":["N","90",113.16,"deel10_20260101"],"298034":["N","100",111.77,"deel10_20260101"],"298115":["N","25",27.94,"deel10_20260101"],"298130":["N","40",44.71,"deel10_20260101"],"296973":["N","30",17.18,"deel10_20260101"],"296995":["N","40",22.91,"deel10_20260101"],"298631":["N","40",22.91,"deel10_20260101"],"299176":["N","65",72.65,"deel10_20260101"],"299154":["N","75",83.83,"deel10_20260101"],"297150":["N","50",55.89,"deel10_20260101"],"297172":["N","65",72.65,"deel10_20260101"],"297113":["N","20",22.35,"deel10_20260101"],"145250":["K","12",18.99,"deel07_20260101"],"148013":["K","27",42.73,"deel07_20260101"],"148035":["K","45",71.21,"deel07_20260101"],"148094":["K","18",28.48,"deel07_20260101"],"148116":["K","30",47.47,"deel07_20260101"],"201272":["K","30",59.51,"deel07_20260101"],"201110":["K","36",101.17,"deel07_20260101"],"201073":["K","45",124.88,"deel07_20260101"],"200255":["K","51",124.87,"deel07_20260101"],"200211":["K","72",174.55,"deel07_20260101"],"200196":["K","105",253.14,"deel07_20260101"],"229191":["N","375",495.11,"deel07_20260101"]};
 const SED=[['Sedatie voor onderzoek / technische verrichting (ANES)','201272'],['Sedatie K25–K75 / N41–N125','201110'],['Sedatie K76–K119 / N126–N199','201073'],['Sedatie K120 / N200','200255'],['Sedatie K121–K191 / N201–N300','200211'],['Sedatie K181–K240 / N301–N400','200196']];
 const KNOWN=new Set([...ALLCONS,'590833','475075','475A75','212026','214023','590472','590435','590446','599082',...ACTS.map(a=>a[3]),...SUT.map(s=>s[2]),...SED.map(s=>s[1])].filter(Boolean));
 
@@ -341,6 +346,7 @@ function holiday(d){const k=(d.getMonth()+1)+'-'+d.getDate();if(['1-1','5-1','7-
 const dt=(D,T)=>{if(!D||!T)return null;const [y,m,d]=D.split('-').map(Number),[h,mi]=T.split(':').map(Number);return new Date(y,m-1,d,h,mi)};
 const weekendOrHoliday=d=>d.getDay()===0||d.getDay()===6||holiday(d);
 const inWindow=d=>{const h=d.getHours();return h>=21||h<8||weekendOrHoliday(d)};
+const eur=n=>n.toLocaleString('nl-BE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const fmtD=s=>{if(!s)return '—';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -575,7 +581,9 @@ function compute(){
  if(mode==='mug')W('err','MUG: uur = 112-oproep',`Alle lijnen op ${fmtD(D)} ${T||'—'}. Een ander uur (aankomst ter plaatse, aankomst spoed, ingave, ontslagdatum) betekent weigering door het RIZIV.`);
 
  const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(l.code)}</span><span class="l">${esc(l.nl)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(l.code)}</span><span class="l">${esc(l.nl)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
+  $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">Honorarium 100 % volgens de RIZIV-tarieven (omzendbrieven artsen, deel 2 van 01/11/2026, overige delen 2026), accreditatiesupplement inbegrepen waar van toepassing. Ter informatie: het werkelijke bedrag hangt af van accreditatie, conventionering en terugbetalingsregels.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  $('letter').innerHTML=letter.length?`<div class="msg warn"><b>Verplicht in de ontslagbrief</b>${letter.map(x=>`<div class="quote">« ${esc(x)} »</div>`).join('')}</div>`:'';
  const order={err:0,warn:1,info:2};
  $('msgs').innerHTML=msgs.sort((a,b)=>order[a.k]-order[b.k]).map(m=>`<div class="msg ${m.k}"><b>${esc(m.b)}</b>${esc(m.t)}</div>`).join('');
