@@ -822,16 +822,16 @@ function compute(){
  if(typeof skelSync==='function')skelSync();
  const C=[],G=[],cc=(k,t,sub,L,g)=>C.push({k,t,sub,L,g});
  const gen={head:null,id:'g'};G.push(gen);
- if(mode==='urg')cc('dt',`Datum ${fmtD(D)} = opnamedatum, nooit D+1 na middernacht`,`Uur: was de patiënt op spoed tijdens een supplementperiode (21:00–8:00, weekend of feestdag 8:00–21:00), zet de consultatie dan op een uur in die periode${Tenc!==T?' (hier '+Tenc+')':''}. Alle lijnen op dezelfde datum.`,false,gen);
+ {const f=lines.find(l=>!l.off&&!l.auto);if(f)cc('dt',`Datum ${fmtD(f.d)} · uur ${f.t||'—'}`,mode==='mug'?'Uur van de 112-oproep, voor alle MUG-lijnen.':'Nooit D+1 na middernacht. Raakte het verblijf een supplementperiode (21–8 u, weekend of feestdag 8–21 u), dan staat het uur in die periode. Zelfde datum en uur op elke lijn, behalve de transfer.',false,gen)}
  msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t,false,gen));
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.',false,gen);
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft in de lijst.',false,gen);
  lines.forEach((l,i)=>{
    const g={head:l,id:'c'+l.code+'_'+i};G.push(g);const K=n=>g.id+'_'+n,code=l.code;
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
-   if(l.auto){cc(K('a'),`Staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,'Wordt normaal automatisch toegevoegd volgens het uur: controleer dat het verschijnt.',false,g);return}
+   if(l.auto){cc(K('a'),`${fmtD(l.d)} · ${l.t||'—'}`,'Automatisch toegevoegd: controleer dat het verschijnt.',false,g);return}
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
-   if(mode==='urg'&&code!=='590446'){}else cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
+   cc(K('d'),`${fmtD(l.d)} · ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · '+(l.who===ANESDOC?'anesthesist':l.who===SURGDOC?'chirurg':l.who)}`,code==='590446'?'Uur van de 112-missie voor de transfer.':'',false,g);
    if(ALLCONS.has(code)){
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
    }
