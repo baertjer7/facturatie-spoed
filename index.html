@@ -828,7 +828,7 @@ function compute(){
    if(l.off){cc(K('o'),'Staat niet in Oasis',l.why,false,g);return}
    if(l.auto){cc(K('a'),`Staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,'Wordt normaal automatisch toegevoegd volgens het uur: controleer dat het verschijnt.',false,g);return}
    const sub=mode==='mug'?'Uur van de 112-oproep, niet aankomst of ingave.':code==='590446'?'Uur van de 112-missie voor de transfer, niet het uur van aankomst.':mode==='urg'?('Opnamedatum, niet ontslagdatum.'+(Tenc!==T?' Uur 21:00 (supplementperiode), niet het aankomstuur '+T+'.':'')):'';
-   if(mode==='urg'&&code!=='590446'&&l.who===docUG&&!ALLCONS.has(code)){}else if(mode==='urg'&&ALLCONS.has(code)){}else cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
+   if(mode==='urg'&&code!=='590446'){}else cc(K('d'),`Datum ${fmtD(l.d)} · uur ${l.t||'—'}${l.who===docUG&&mode!=='mug'?'':' · arts: '+l.who}`,sub,false,g);
    if(ALLCONS.has(code)){
      if(mode==='mug'&&mugt==='halle'&&!on('sameDoc'))cc(K('m'),`Op naam van ${ugN||'de spoedarts'}, niet van de MUG-arts (${docMug})`,'Twee verschillende artsen.',false,g);
    }
