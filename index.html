@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facturatiehulp spoed</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1240e0">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5068,#9aa3bf);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#cfd7f3,#26304f);--co:#1240e0;--coi:light-dark(#1240e0,#7d9bff);--warn:light-dark(#8a5a00,#f2c14e);--err:light-dark(#b0151b,#ff7b7f);--ok:light-dark(#0b6b3a,#5fd39a);--card:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+header{background:var(--co);color:#fff;padding:18px 16px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(24px,4vw,36px);line-height:1.05}
+header p{margin:0;opacity:.9;font-size:14px}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+section.f{background:var(--zone);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+section.f h2{font-size:18px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+label{cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}
+.seg label:has(input:checked){border-color:var(--coi);box-shadow:inset 0 0 0 1px var(--coi);font-weight:600}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:var(--co);margin:0}
+input[type=date],input[type=time],input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{width:100%;resize:vertical}
+#letterIn{min-height:180px}
+input[type=number]{width:5em}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--coi);outline-offset:2px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.fld>*:last-child{color:var(--ink)}
+.hint{font-size:13px;color:var(--mut);margin:4px 0}
+details.cat{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+details.cat summary{padding:10px 12px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+details.cat summary .n{font-weight:500;color:var(--coi);font-size:14px}
+.acts{padding:0 12px 8px}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.act .c{font-family:"Space Grotesk",monospace;font-size:14px;color:var(--mut);text-align:right}
+.act select{grid-column:2/4;min-height:36px;padding:4px 8px;font-size:14px}
+.ev{grid-column:2/4;font-size:13px;color:var(--ok);font-style:italic}
+.ev:empty{display:none}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--coi);border-color:var(--line)}
+aside{position:sticky;top:12px}
+@media(max-width:900px){aside{position:static}}
+.res{border:2px solid var(--co);border-radius:10px;overflow:hidden;background:var(--card)}
+.res>h2{background:var(--co);color:#fff;font-size:18px;padding:10px 14px}
+.res .body{padding:12px 14px}
+.who{font-weight:600;margin:12px 0 4px;font-size:15px}
+.who:first-child{margin-top:0}
+.line{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.line .code{font-family:"Space Grotesk",monospace;font-weight:600;font-size:19px;color:var(--coi)}
+.line .dt{font-family:"Space Grotesk",monospace;font-size:14px;white-space:nowrap;text-align:right}
+.line .l small{display:block;color:var(--mut);font-size:13px}
+.line.off .code{text-decoration:line-through;color:var(--mut)}
+.line.auto .code{color:var(--mut)}
+.msg{padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px;border-inline-start:4px solid}
+.msg.err{border-color:var(--err);background:color-mix(in srgb,var(--err) 10%,transparent)}
+.msg.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.msg.info{border-color:var(--coi);background:var(--zone)}
+.msg.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.msg b{display:block}
+.quote{font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+h3{font-size:15px;margin:14px 0 4px}
+.day{max-width:1240px;margin:0 auto 30px;padding:0 16px}
+.day .box{background:var(--zone);border-radius:10px;padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in"><h1>Facturatiehulp spoed</h1><p>SM Halle · plak de brief, controleer, geef in Oasis in</p></div></header>
+
+<main>
+<div>
+  <section class="f">
+    <h2>1. Plak de ontslagbrief</h2>
+    <textarea id="letterIn" data-nohot placeholder="Plak hier de volledige spoedbrief uit KWS (anamnese, technische onderzoeken, behandeling, beleid)."></textarea>
+    <div class="btns"><button id="analyse">Analyseer brief</button><button class="ghost" id="reset">Nieuwe patiënt</button></div>
+    <p class="hint">De brief blijft in deze browser en wordt nergens naartoe gestuurd. Alles wat herkend wordt, staat hieronder aangevinkt met de zin uit de brief: controleer en pas aan.</p>
+    <div id="anaMsg"></div>
+  </section>
+
+  <section class="f">
+    <h2>2. Type prestatie</h2>
+    <div class="seg">
+      <label><input type="radio" name="mode" id="m-urg" value="urg" checked> Spoedpassage</label>
+      <label><input type="radio" name="mode" id="m-mug" value="mug"> MUG-interventie</label>
+    </div>
+    <p class="hint" id="modeHint"></p>
+  </section>
+
+  <section class="f">
+    <h2 id="profTitle">3. Arts</h2>
+    <div class="row">
+      <div class="fld"><span>Naam (optioneel)</span><input type="text" id="docName" placeholder="Dr ..."></div>
+      <div class="fld"><span>Kwalificatie</span>
+        <select id="qual"><option value="SU">Specialist urgentie (SU)</option><option value="SA">Specialist acute (SA)</option><option value="BA">Brevet acute (BA)</option><option value="S">Andere specialist (S)</option></select></div>
+      <label class="row"><input type="checkbox" id="acc"> Geaccrediteerd</label>
+    </div>
+    <div id="mugDocBox" class="hide row">
+      <div class="fld"><span>MUG-arts (naam, optioneel)</span><input type="text" id="mugName" placeholder="Dr ..."></div>
+      <p class="hint">De consultatie bij terugkeer wordt aangerekend door de spoedarts hierboven, niet door de MUG-arts.</p>
+    </div>
+  </section>
+
+  <section class="f" id="sArrival">
+    <h2>4. Aankomst en vertrek</h2>
+    <div class="seg">
+      <label><input type="radio" name="arr" id="a-self" value="self" checked> Op eigen initiatief (zonder verwijsbrief)</label>
+      <label><input type="radio" name="arr" id="a-ref" value="ref"> Verwezen door arts (met verwijsbrief)</label>
+      <label><input type="radio" name="arr" id="a-amb" value="amb"> Ziekenwagen 100/112 of MUG (met verwijsbrief)</label>
+    </div>
+    <div class="row">
+      <div class="fld"><span>Datum aankomst</span><input type="date" id="aDate"></div>
+      <div class="fld"><span>Uur aankomst</span><input type="time" id="aTime"></div>
+      <div class="fld"><span>Datum vertrek</span><input type="date" id="dDate"></div>
+      <div class="fld"><span>Uur vertrek</span><input type="time" id="dTime"></div>
+    </div>
+    <p class="hint">Het vertrekuur bepaalt of het nacht- of weekendsupplement mogelijk is.</p>
+  </section>
+
+  <section class="f hide" id="sMug">
+    <h2>4. MUG</h2>
+    <div class="seg">
+      <label><input type="radio" name="mugt" id="g-halle" value="halle" checked> Transport naar SM Halle</label>
+      <label><input type="radio" name="mugt" id="g-other" value="other"> Transport naar ander ZH</label>
+      <label><input type="radio" name="mugt" id="g-inter" value="inter"> Interhospitaal transfer (ambulante patiënt)</label>
+    </div>
+    <div class="row">
+      <div class="fld"><span>Datum 112-oproep</span><input type="date" id="cDate"></div>
+      <div class="fld"><span>Uur 112-oproep</span><input type="time" id="cTime"></div>
+    </div>
+    <p class="hint">Niet het uur van aankomst ter plaatse, op spoed of van de ingave.</p>
+    <div class="row"><label class="row"><input type="checkbox" id="ecgMug"> ECG extramuraal (MUG)</label></div>
+    <div class="row" id="ecgRetBox"><label class="row"><input type="checkbox" id="ecgRet"> Nieuw ECG bij terugkeer op spoed</label></div>
+  </section>
+
+  <section class="f" id="sDest">
+    <h2>5. Bestemming</h2>
+    <div class="seg">
+      <label><input type="radio" name="dest" id="d-home" value="home" checked> Naar huis</label>
+      <label><input type="radio" name="dest" id="d-hosp" value="hosp"> Opname afdeling</label>
+      <label><input type="radio" name="dest" id="d-icu" value="icu"> Intensieve zorgen</label>
+      <label><input type="radio" name="dest" id="d-stroke" value="stroke"> Stroke unit</label>
+      <label><input type="radio" name="dest" id="d-obs" value="obs"> Obs spoed</label>
+      <label><input type="radio" name="dest" id="d-trans" value="trans"> Transfer ander ZH</label>
+    </div>
+    <div id="invBox">
+      <div class="row"><label class="row"><input type="checkbox" id="obsLine"> Obs spoed: tweede facturatielijn aangemaakt door het secretariaat vóór 00:00</label></div>
+      <div class="row" id="obsRow">
+        <div class="fld"><span>Datum tweede lijn</span><input type="date" id="obsDate"></div>
+        <div class="fld"><span>Uur tweede lijn</span><input type="time" id="obsTime"></div>
+        <label class="row"><input type="checkbox" id="inv"> Invasieve monitoring (arteriële lijn…)</label>
+      </div>
+      <p class="hint">Monitoring 212026 / 214023 kan enkel op een tweede lijn « obs spoed », aangemaakt vóór middernacht.</p>
+    </div>
+    <div id="destEv" class="ev"></div>
+  </section>
+
+  <section class="f">
+    <h2>6. Prestaties</h2>
+    <div class="row" id="ecgBox"><label class="row"><input type="checkbox" id="ecg"> ECG op spoed</label></div>
+    <div id="ecgEv" class="ev"></div>
+    <div class="row">
+      <div class="fld"><span>Gehechte wonden gelaat</span><input type="number" id="nFace" min="0" max="20" value="0"></div>
+      <div class="fld"><span>Gehechte wonden elders</span><input type="number" id="nOther" min="0" max="20" value="0"></div>
+      <div class="fld"><span>Leeftijd patiënt</span><input type="number" id="age" min="0" max="120" placeholder="—"></div>
+    </div>
+    <div id="sutEv" class="ev"></div>
+    <div id="cats"></div>
+    <div id="fxBox" class="hide">
+      <h3>Opvolging fractuur</h3>
+      <div class="seg">
+        <label><input type="radio" name="fu" id="fu-ortho" value="ortho" checked> Fractuurconsult orthopedie SM Halle</label>
+        <label><input type="radio" name="fu" id="fu-gp" value="gp"> Geen orthopedische opvolging (huisarts)</label>
+        <label><input type="radio" name="fu" id="fu-ext" value="ext"> Externe orthopedische opvolging (keuze patiënt)</label>
+      </div>
+    </div>
+    <div id="contBox" class="hide">
+      <h3>Contentietoestel</h3>
+      <label class="row"><input type="checkbox" id="cont24"> Heupfractuur met ingreep meer dan 24 u na opname</label>
+    </div>
+    <div class="row">
+      <div class="fld" style="flex:1"><span>Sedatie</span><select id="sed"><option value="">Geen sedatie</option></select></div>
+    </div>
+    <div id="sedEv" class="ev"></div>
+  </section>
+</div>
+
+<aside>
+  <div class="res">
+    <h2>In te geven in Oasis</h2>
+    <div class="body">
+      <div id="out"></div>
+      <div id="letter"></div>
+      <div id="msgs"></div>
+      <div class="btns"><button id="copy">Kopieer codes</button></div>
+      <p class="hint" id="copyMsg"></p>
+      <h3>Controle: wat staat in Oasis?</h3>
+      <textarea id="oasis" data-nohot rows="2" placeholder="Plak of typ de codes uit Oasis, bv. 590575 212026 350033"></textarea>
+      <div id="cmp"></div>
+      <h3>Toevoegen aan daglijst</h3>
+      <div class="row"><input type="text" id="pref" data-nohot placeholder="Passagenummer" style="flex:1"><button class="ghost" id="addDay">Toevoegen</button></div>
+      <p class="hint">Geen patiëntennaam. De lijst blijft in deze browser.</p>
+    </div>
+  </div>
+</aside>
+</main>
+
+<div class="day">
+  <div class="box">
+    <h2 style="font-size:18px">Daglijst</h2>
+    <p class="hint">Op het einde van de dienst te vergelijken met Oasis, of met de 24-uurslijst van patiënten op spoed.</p>
+    <div class="scroll"><table class="stack" id="dayTbl"><thead><tr><th>Datum / uur</th><th>Passage</th><th>Arts</th><th>Type</th><th>Codes</th><th>Oasis</th><th>Aandachtspunten</th></tr></thead><tbody></tbody></table></div>
+    <div class="btns"><button class="ghost" id="copyDay">Kopieer lijst (Excel)</button><button class="ghost" id="clearDay">Lijst leegmaken</button></div>
+    <p class="hint" id="dayMsg"></p>
+  </div>
+</div>
+
+<footer>Bron: bundel « factu urgences final ». Hulpmiddel: de herkenning in de brief is een voorstel, de arts valideert. Te bevestigen door de facturatiedienst.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const CONS={zonder:{acc:{SU:'590553',SA:'590671',BA:'590796',S:'590715'},non:{SU:'590516',SA:'590634',BA:'590752',S:'590590'}},
+            met:{acc:{SU:'590575',SA:'590693',BA:'590811',S:'590730'},non:{SU:'590531',SA:'590656',BA:'590774',S:'590612'}}};
+const ALLCONS=new Set(Object.values(CONS).flatMap(a=>Object.values(a).flatMap(b=>Object.values(b))));
+
+const CATS=[['tech','Courante technische prestaties'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
+// id, cat, label NL, code urgentie/MUG, code intramuros, herkenning in brief
+const ACTS=[
+ ['gaz','tech','Bloedgas of arteriële katheter (1×/dag)','355530',null,/arteri[eë]{1,2}l(e)? ?bloedgas|\bbloedgas|\babg\b|arteri[eë]le (lijn|katheter)|\ba-lijn/],
+ ['ivk','tech','Infuus bij kind < 7 j.','474294',null,/\binfuus|perifere (lijn|katheter)|venflon|\biv[- ]?(lijn|toegang)/],
+ ['spkr','tech','Vervangen suprapubische katheter','262452',null,/(vervang|wissel|gewisseld|vervangen)[^.]{0,40}suprapubi|suprapubi[^.]{0,40}(vervang|gewisseld)/],
+ ['nant','tech','Neustamponnade anterieur (Rapid Rhino, Merocel)','144594',null,/rapid ?rhino|merocel|anterieure? (neus)?tamponnade|neustamponnade/],
+ ['npost','tech','Posterieure neustamponnade','144653',null,/posterieure? (neus)?tamponnade|achterste tamponnade/],
+ ['cenez','tech','Verwijderen vreemd voorwerp uit neus','255813',null,/(vreemd voorwerp|corpus alienum|vreemd lichaam)[^.]{0,40}neus|neus[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam)/],
+ ['ceorl','tech','Verwijderen vreemd lichaam farynx / gehoorgang','144712',null,/(vreemd voorwerp|corpus alienum|vreemd lichaam|visgraat)[^.]{0,40}(keel|farynx|pharynx|oor|gehoorgang)|(keel|farynx|pharynx|oor|gehoorgang)[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam|visgraat)/],
+ ['intub','rea','Intubatie','350033','350044',/ge[iï]ntubeerd|intubatie|endotracheale tube|\brsi\b/],
+ ['trach','rea','Tracheotomie','353172','353183',/tracheotomie|coniotomie|cricothyro/],
+ ['mce','rea','Uitwendige hartmassage (1×/dag)','149133','149144',/hartmassage|borstcompressie|\bcpr\b|cardiopulmonale reanimatie|gereanimeerd/],
+ ['defib','rea','Defibrillatie','212111','212122',/gedefibrilleerd|defibrillatie|\bdc[- ]?shock|geshockt|shock toegediend/],
+ ['pace','rea','Uitwendige pacing','212111','212122',/(externe|uitwendige|transcutane) pacing/],
+ ['cvk','rea','Plaatsing CVK of dialysekatheter','355552','355563',/centrale (veneuze )?(lijn|katheter)|\bcvk\b|dialysekatheter/],
+ ['pm','rea','Plaatsing voorlopige PM of Swan-Ganz','212214','212225',/(tijdelijke|voorlopige) (pacemaker|pm)|swan[- ]?ganz/],
+ ['mci','rea','Inwendige hartmassage','229191','229202',/inwendige hartmassage|open hartmassage/],
+ ['asc','punc','Ascitespunctie','355434','355445',/ascitespunctie|paracentese|ascites[^.]{0,20}punctie/],
+ ['pleu','punc','Pleurapunctie','355434','355445',/pleurapunctie|thoracocentese|pleura(vocht)?[^.]{0,20}punctie/],
+ ['drain','punc','Thoraxdrain – thoracostomie','227496','227500',/thoraxdrain|thoracostomie/],
+ ['pl','punc','Lumbaalpunctie','355493','355504',/lumba(a)?l(e)? ?punctie|\blp\b/],
+ ['spk','punc','Suprapubische katheter (plaatsing)','262430','262441',/(plaatsing|geplaatst|plaatsen)[^.]{0,30}suprapubi|suprapubische katheter geplaatst/],
+ ['sng','punc','Maagsonde bij kind < 7 j.','474250','474261',/maagsonde/],
+ ['abc','chir','Subcutaan abces insnijden','145574','145585',/abces[^.]{0,60}(incisie|ge[iï]ncideerd|gedraineerd|drainage)|(incisie|insnijding)[^.]{0,60}abces/],
+ ['pan','chir','Panaritium incisie van pulpa','145552','145563',/panarit|paronychia/],
+ ['nag','chir','Nagelvenestratie (subunguaal hematoom)','114052','114063',/nagelvenestratie|trepanatie[^.]{0,20}nagel|subungu/],
+ ['mat','chir','Wegnemen subcutaan synthesemateriaal (HLK)','280033','280044',/(verwijder|wegnemen|weggenomen)[^.]{0,40}(osteosynthese|synthesemateriaal|k-draad|kirschner)/],
+ ['hemh','chir','Incisie hemorroïdale trombose (HLK)','220135','220146',/(hemorro[iï]d|perianale?)[^.]{0,30}tromb|tromb[^.]{0,30}hemorro/],
+ ['hemi','chir','Incisie hemorroïdale trombose (Int)','474054','472065',null],
+ ['ongl','chir','Extractie ingegroeide nagel','145530','145541',/ingegroeide (teen)?nagel|unguis incarnatus/],
+ ['lsh','lux','Luxatie schouder (glenohumeraal)','296015','296026',null],
+ ['lshr','lux','Recidiverende luxatie schouder','296155','296166',null],
+ ['lpro','lux','Behandeling pijnlijke pronatie','296133','296144',/pronatio dolorosa|pijnlijke pronatie|zondagsarm|radiuskop(je)?subluxatie/],
+ ['lcou','lux','Luxatie – fractuur elleboog m/r','296295','296306',null],
+ ['ld1','lux','Luxatie van een vinger','296096','296100',null],
+ ['ld2','lux','Luxatie van 2 of meer vingers (zelfde hand)','296111','296122',null],
+ ['lhip','lux','Luxatie van heup / heupprothese','294792','294803',null],
+ ['lpat','lux','Luxatie van patella','298034','298045',null],
+ ['lt1','lux','Luxatie van één teen m/r','298115','298126',null],
+ ['lt2','lux','Luxatie van 2 of meer tenen (zelfde voet)','298130','292141',null],
+ ['fd1','fx','Fractuur van een vinger z/r','296973','296984',null],
+ ['fd2','fx','Fractuur 2 of meer vingers (zelfde hand) z/r','296995','297006',null],
+ ['ft','fx','Fractuur van één of meer tenen (zelfde voet)','298631','298642',null],
+ ['gob','gips','Gips onderbeen (OB)','299176','299180',null],
+ ['gcp','gips','Gips dij tot voet of dij tot enkel (CP/CM)','299154','299165',null],
+ ['gva','gips','Gips onderarm (VA)','297150','297161',null],
+ ['gava','gips','Gips elleboog (AVA)','297172','297183',null],
+ ['gvi','gips','Gips vinger – vingers','297113','297124',null],
+ ['cont','cont','Contentietoestel (huidtractie heupfractuur)','145250',null,/huidtractie|contentietoestel|tractie[^.]{0,30}heup/]
+];
+const SUT=[['sfl','Hechting gelaat < 3 wonden','148013','148024'],['sfg','Hechting gelaat 3 of meer wonden','148035','148046'],['sal','Hechting andere (ook mond, tong) < 3 wonden','148094','148105'],['sag','Hechting andere (ook mond, tong) 3 of meer wonden','148116','148120']];
+const SED=[['Sedatie voor onderzoek / technische verrichting (ANES)','201272','201283'],['Sedatie K25–K75 / N41–N125','201110','201121'],['Sedatie K76–K119 / N126–N199','201073','201084'],['Sedatie K120 / N200','200255','200266'],['Sedatie K121–K191 / N201–N300','200211','200222'],['Sedatie K181–K240 / N301–N400','200196','200200']];
+const KNOWN=new Set([...ALLCONS,'590833','475075','475A75','212026','214023','590472','590435','590446','599082',...ACTS.flatMap(a=>[a[3],a[4]]),...SUT.flatMap(s=>[s[2],s[3]]),...SED.flatMap(s=>[s[1],s[2]])].filter(Boolean));
+
+$('cats').innerHTML=CATS.map(([c,t])=>`<details class="cat" id="cat-${c}"><summary>${t} <span class="n" id="n-${c}"></span></summary><div class="acts">${
+ ACTS.filter(a=>a[1]===c).map(a=>`<div class="act"><input type="checkbox" id="x-${a[0]}"><label for="x-${a[0]}">${esc(a[2])}</label><span class="c" id="c-${a[0]}"></span><select id="w-${a[0]}" class="hide" aria-label="Uitgevoerd door"><option value="ug">Uitgevoerd op spoed bij terugkeer</option><option value="mug">Uitgevoerd door MUG ter plaatse</option></select><span class="ev" id="e-${a[0]}"></span></div>`).join('')
+}</div></details>`).join('');
+$('sed').innerHTML+=SED.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+
+// ---------- datum / feestdagen
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function holiday(d){const k=(d.getMonth()+1)+'-'+d.getDate();if(['1-1','5-1','7-21','8-15','11-1','11-11','12-25'].includes(k))return true;const e=easter(d.getFullYear());return [1,39,50].some(o=>{const x=new Date(e);x.setDate(x.getDate()+o);return x.toDateString()===d.toDateString()})}
+const dt=(D,T)=>{if(!D||!T)return null;const [y,m,d]=D.split('-').map(Number),[h,mi]=T.split(':').map(Number);return new Date(y,m-1,d,h,mi)};
+const weekendOrHoliday=d=>d.getDay()===0||d.getDay()===6||holiday(d);
+const inWindow=d=>{const h=d.getHours();return h>=21||h<8||weekendOrHoliday(d)};
+const fmtD=s=>{if(!s)return '—';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const nowT=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const on=id=>$(id).checked;
+let last={lines:[],msgs:[]};
+
+// ---------- briefanalyse
+const NEG=/\b(geen|zonder|niet|uitgesloten|negatief voor)\b[^.]{0,25}$/;
+function sentences(t){return t.replace(/\r/g,'').split(/(?<=[.;!?\n])\s+/).map(s=>s.trim()).filter(Boolean)}
+const cut=s=>s.length>140?s.slice(0,137)+'…':s;
+function find(ss,re,neg=true){for(const s of ss){const l=s.toLowerCase(),m=l.match(re);if(!m)continue;if(neg&&NEG.test(l.slice(0,m.index)))continue;return cut(s)}return null}
+const FACE=/aangezicht|gelaat|voorhoofd|wenkbrauw|ooglid|oogleden|neus|\blip|\bkin\b|wang|oorschelp|\boor\b|slaap|jukbeen|mond/;
+const NUMW={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6};
+function section(t,re){const m=t.match(re);return m?t.slice(m.index):''}
+
+function analyse(){
+ const t=$('letterIn').value;
+ if(!t.trim()){$('anaMsg').innerHTML='<div class="msg warn"><b>Geen tekst</b>Plak eerst de brief.</div>';return}
+ const ss=sentences(t),low=t.toLowerCase(),found=[];
+ ACTS.forEach(a=>{$('x-'+a[0]).checked=false;$('e-'+a[0]).textContent=''});
+ ['ecgEv','sutEv','sedEv','destEv'].forEach(i=>$(i).textContent='');
+ const mark=(id,s)=>{$('x-'+id).checked=true;$('e-'+id).textContent='Brief: « '+s+' »';found.push(id)};
+ // leeftijd
+ const am=low.match(/(\d{1,3})[- ]?jarige|(\d{1,3}) ?jaar oud|leeftijd:? ?(\d{1,3})/);
+ if(am)$('age').value=am[1]||am[2]||am[3];
+ const age=$('age').value===''?null:+$('age').value;
+ // aankomst
+ let arr=null,ae,mugHint=false;
+ if(find(ss,/eigen initiatief|eigen beweging|komt zelf|zelf naar (de )?spoed|op eigen houtje/,false))arr='self';
+ else if(ae=find(ss,/\bmug\b|\bpit\b/,false)){arr='amb';mugHint=/\bmug\b/i.test(ae)}
+ else if(find(ss,/ziekenwagen|ambulance|via (de )?(100|112)\b|\b(100|112)[- ]?(oproep|ziekenwagen|dienst)/,false))arr='amb';
+ else if(find(ss,/verwijsbrief|verwezen (door|via)|op verwijzing|huisarts verwijst|verwijzing (door|van) (de )?(huisarts|ha|wachtpost)|\bhap\b|huisartsenwachtpost/,false))arr='ref';
+ if(arr)$('a-'+arr).checked=true;
+ // bestemming, eerst in het beleid
+ const pol=sentences(section(t,/opnamebeleid|\bbeleid|besluit|conclusie|dispositie/i)||t);
+ const DEST=[['icu',/intensieve zorg|\biz\b|\bicu\b|\bccu\b|\bmicu\b|coronaire zorg/],['stroke',/stroke ?unit/],['trans',/transfer|getransfereerd|overgebracht naar|overplaatsing/],['obs',/obs(ervatie)? spoed|observatie|blijft (ter observatie|op spoed)|nacht op spoed/],['hosp',/opname|opgenomen|hospitalisatie|gehospitaliseerd|opnemen/],['home',/naar huis|ontslag|ambulant|thuis/]];
+ let dest=null;
+ for(const [k,re] of DEST){const s=find(pol,re);if(s){dest=k;$('destEv').textContent='Brief: « '+s+' »';break}}
+ if(dest)$('d-'+dest).checked=true;
+ $('obsLine').checked=/\bobs(ervatie)? (op )?spoed/.test(low);
+ // ECG
+ const e=find(ss,/\becg\b|\bekg\b|elektrocardiogram|electrocardiogram/,false);
+ $('ecg').checked=!!e;if(e)$('ecgEv').textContent='Brief: « '+e+' »';
+ // generieke prestaties
+ ACTS.forEach(a=>{if(!a[5])return;const s=find(ss,a[5]);if(!s)return;
+   if((a[0]==='ivk'||a[0]==='sng')&&!(age!==null&&age<7))return;
+   if(a[0]==='spk'&&on('x-spkr'))return;
+   mark(a[0],s)});
+ // hechtingen (aantal wonden)
+ let nF=0,nO=0,sutS=null;
+ for(const s of ss){const l=s.toLowerCase(),m=l.match(/gehecht|hechting|hechtingen|histoacryl|dermabond|gelijmd|steristrip|nietjes|geniet\b|agrafe/);if(!m||NEG.test(l.slice(0,m.index))||/verwijder|wegnemen|laten verwijderen|controle/.test(l))continue;
+   const nm=l.match(/(\d+|een|één|twee|drie|vier|vijf|zes) ?(snij|scheur|lacero|kap)?wonde?n?\b/);const n=nm?(NUMW[nm[1]]||+nm[1]||1):1;
+   if(FACE.test(l))nF+=n;else nO+=n;sutS=sutS||s}
+ $('nFace').value=nF;$('nOther').value=nO;if(sutS)$('sutEv').textContent='Brief: « '+cut(sutS)+' » · controleer het aantal wonden.';
+ // luxaties met reductie
+ const LX=/luxatie|ontwrichting|geluxeerd|uit de kom/,RED=/reductie|gereduceerd|gereponeerd|repositie|reponeren|teruggezet|ingezet/;
+ for(const s of ss){const l=s.toLowerCase(),i=l.search(LX);if(i<0||NEG.test(l.slice(0,i)))continue;if(!RED.test(l)&&!RED.test(low))continue;
+   const id=/schouder/.test(l)?(/recidiv/.test(l)?'lshr':'lsh'):/elleboog/.test(l)?'lcou':/vingers/.test(l)?'ld2':/vinger|\bpip\b|\bdip\b|duim/.test(l)?'ld1':/heup|prothese/.test(l)?'lhip':/patella|knieschijf/.test(l)?'lpat':/tenen/.test(l)?'lt2':/teen/.test(l)?'lt1':null;
+   if(id&&!on('x-'+id))mark(id,cut(s))}
+ // fracturen (enkel vingers/tenen hebben een code)
+ for(const s of ss){const l=s.toLowerCase(),m=l.match(/fractuur|breuk|\bfx\b|gebroken/);if(!m||NEG.test(l.slice(0,m.index)))continue;
+   const id=/vingers/.test(l)?'fd2':/vinger|phalanx|falanx|duim/.test(l)?'fd1':/teen|tenen|hallux/.test(l)?'ft':null;
+   if(id&&!on('x-'+id))mark(id,cut(s))}
+ // gips
+ for(const s of ss){const l=s.toLowerCase();if(!/gips|\bcast\b|spalk/.test(l))continue;
+   const id=/\bdij|femur|knie/.test(l)?'gcp':/onderbeen|enkel|voet|tibia|fibula|malleol|achilles/.test(l)?'gob':/elleboog|bovenarm|humerus|brachio/.test(l)?'gava':/vinger|duim|phalanx|falanx/.test(l)?'gvi':/onderarm|pols|radius|ulna|scafo|scaph|hand/.test(l)?'gva':null;
+   if(id&&!on('x-'+id))mark(id,cut(s))}
+ // opvolging
+ if(/geen orthopedische opvolging|follow-up via (de )?huisarts|opvolging (via|door) (de )?huisarts/.test(low))$('fu-gp').checked=true;
+ else if(/externe orthopedische opvolging|kiest zelf|elders opgevolgd|opvolging elders/.test(low))$('fu-ext').checked=true;
+ else $('fu-ortho').checked=true;
+ // sedatie
+ const sd=find(ss,/sedatie|propofol|ketamine|ketalar|etomidaat|etomidate|midazolam|dormicum|onder narcose/);
+ $('sed').value=sd?'0':'';if(sd)$('sedEv').textContent='Brief: « '+sd+' » · kies de juiste K/N-categorie van de verrichting.';
+ // feedback
+ const n=found.length+(e?1:0)+(nF+nO?1:0),m=[];
+ m.push(`<div class="msg ok"><b>${n} prestatie(s) herkend</b>Controleer de aangevinkte items en de zinnen uit de brief.</div>`);
+ if(!arr)m.push('<div class="msg warn"><b>Aankomstwijze niet gevonden</b>Kies eigen initiatief, verwijsbrief of ziekenwagen.</div>');
+ if(!dest)m.push('<div class="msg warn"><b>Bestemming niet gevonden</b>Kies naar huis, opname, IZ, stroke unit of transfer.</div>');
+ if(mugHint)m.push('<div class="msg warn"><b>MUG vermeld in de brief</b>Kies « MUG-interventie » als de MUG van SM Halle uitrukte: alles op het uur van de 112-oproep.</div>');
+ m.push('<div class="msg info"><b>Nog in te vullen</b>Uur van aankomst en vertrek (voor het supplement).</div>');
+ $('anaMsg').innerHTML=m.join('');
+ CATS.forEach(([c])=>{if(ACTS.some(a=>a[1]===c&&on('x-'+a[0])))$('cat-'+c).open=true});
+ compute();
+}
+
+// ---------- berekening
+function compute(){
+ const mode=val('mode'),dest=val('dest'),mugt=val('mugt');
+ const admitted=['hosp','icu','stroke','obs'].includes(dest);
+ const lines=[],msgs=[],letter=[];
+ const add=(who,code,nl,D,T,kind,why)=>lines.push({who,code,nl,d:D,t:T,off:kind==='off',auto:kind==='auto',why});
+ const W=(k,b,t)=>msgs.push({k,b,t});
+ const docUG=$('docName').value.trim()||'Spoedarts';
+ const docMug=$('mugName').value.trim()||'MUG-arts';
+ const q=$('qual').value,acc=on('acc')?'acc':'non';
+ const consLbl=`Hoofdconsultatie ${q}, ${acc==='acc'?'geaccrediteerd':'niet geaccrediteerd'}`;
+
+ $('sArrival').classList.toggle('hide',mode!=='urg');
+ $('sMug').classList.toggle('hide',mode!=='mug');
+ $('mugDocBox').classList.toggle('hide',mode!=='mug');
+ $('sDest').classList.toggle('hide',mode==='mug'&&mugt!=='halle');
+ $('ecgBox').classList.toggle('hide',mode!=='urg');
+ $('ecgRetBox').classList.toggle('hide',mugt!=='halle');
+ $('invBox').classList.toggle('hide',!admitted);
+ $('d-trans').parentElement.classList.toggle('hide',mode==='mug');
+ if(mode==='mug'&&dest==='trans')$('d-home').checked=true;
+ $('profTitle').textContent=mode==='mug'?'3. Artsen':'3. Arts die de consultatie aanrekent';
+ $('modeHint').textContent=mode==='urg'?'Alles op de datum van aankomst, ook als de patiënt na middernacht vertrekt.':
+   'Alle codes, ook de consultatie en het ECG bij terugkeer, op het uur van de 112-oproep.';
+
+ let D,T,refLbl;
+ if(mode==='urg'){D=$('aDate').value;T=$('aTime').value;refLbl='aankomst'}
+ else if(mode==='mug'){D=$('cDate').value;T=$('cTime').value;refLbl='de 112-oproep'}
+ 
+ if(!D||!T)W('err','Datum of uur ontbreekt',`Vul datum en uur van ${refLbl} in: zonder correct uur wordt de code niet aanvaard.`);
+
+ // supplement 590833: optimaal uur
+ let supp=null,Tenc=T;
+ if(mode==='urg'&&D&&T){
+   const A=dt(D,T),Dp=$('dTime').value?dt($('dDate').value||D,$('dTime').value):null;
+   if(inWindow(A))supp={t:T,why:A.getHours()>=21||A.getHours()<8?'nacht':'weekend / feestdag'};
+   else{const n21=new Date(A);n21.setHours(21,0,0,0);
+     if(Dp&&Dp>=n21){supp={t:'21:00',why:'nacht'};Tenc='21:00';W('warn','Uur aangepast voor nachtsupplement',`Aankomst ${T}, vertrek na 21:00: geef alle codes in op ${fmtD(D)} om 21:00, binnen de supplementperiode.`)}
+     else if(!Dp)W('info','Vertrekuur ontbreekt','Vertrok de patiënt na 21:00, dan is het nachtsupplement mogelijk: vul het vertrekuur in.')}
+   if($('dDate').value&&$('dDate').value!==D)W('warn','Overgang middernacht',`Vertrek op ${fmtD($('dDate').value)}: alles op de opnamedatum ${fmtD(D)}, nooit op de ontslagdatum.`);
+   if(Dp&&Dp<A)W('err','Vertrek vóór aankomst','Controleer datum en uur van vertrek.');
+ } else if(mode!=='urg'&&D&&T&&inWindow(dt(D,T)))supp={t:T,why:mode==='mug'?'uur 112-oproep':'uur oproep'};
+
+ const intra=false;
+ const actCode=a=>intra&&a[4]?a[4]:a[3];
+ const sel=ACTS.filter(a=>on('x-'+a[0]));
+ ACTS.forEach(a=>{$('c-'+a[0]).textContent=actCode(a);$('w-'+a[0]).classList.toggle('hide',!(mode==='mug'&&mugt==='halle'&&on('x-'+a[0])))});
+ CATS.forEach(([c])=>{const n=sel.filter(a=>a[1]===c).length;$('n-'+c).textContent=n?n+' aangevinkt':''});
+ const whoOf=a=>mode!=='mug'?docUG:mugt!=='halle'?docMug:$('w-'+a[0]).value==='mug'?docMug:docUG;
+ const TT=mode==='urg'?Tenc:T;
+
+ if(mode==='urg'){
+   const k=val('arr')==='self'?'zonder':'met';
+   add(docUG,CONS[k][acc][q],consLbl+(k==='met'?', met verwijsbrief / 100 / MUG':', zonder verwijsbrief'),D,TT);
+ } else if(mode==='mug'){
+   const mc={halle:['590472','Honorarium MUG met transport naar SM Halle'],other:['590435','Honorarium MUG met transport naar ander ZH'],inter:['590446','Honorarium interhospitaal transfer ambulante patiënt']}[mugt];
+   add(docMug,mc[0],mc[1],D,T);
+   if(on('ecgMug'))add(docMug,'475A75','ECG MUG (extramuraal)',D,T);
+   if(mugt==='halle'){add(docUG,CONS.met[acc][q],consLbl+', aankomst via MUG',D,T);
+     W('warn','Consultatie bij terugkeer',`In te geven door de spoedarts, niet door de MUG-arts, op het uur van de 112-oproep (${T||'—'}).`)}
+   if(mugt==='inter')W('info','Interhospitaal transfer','De consultatie van de spoedpassage zelf wordt apart aangerekend (type « Spoedpassage »).');
+ }
+
+ // ECG en monitoring
+ const ecgHere=(mode==='urg'&&on('ecg'))||(mode==='mug'&&mugt==='halle'&&on('ecgRet'));
+ const patHere=mode==='urg'||(mode==='mug'&&mugt==='halle');
+ const obs=patHere&&admitted&&on('obsLine');
+ $('obsRow').classList.toggle('hide',!on('obsLine'));
+ if(obs){
+   const inv=on('inv'),oD=$('obsDate').value||D,oT=$('obsTime').value||TT;
+   const late=oD!==D;
+   add(docUG+' · tweede lijn obs spoed',inv?'214023':'212026',inv?'Monitoring invasief (tweede lijn urgentie, obs spoed)':'Monitoring non-invasief (tweede lijn urgentie, obs spoed)',oD,oT,late?'off':'',late?'Tweede lijn na 00:00 aangemaakt: niet mogelijk.':'');
+   if(ecgHere)add(docUG,'475075',late?'ECG (1× per dag)':'ECG op spoed',D,late?TT:'',late?'':'off','Niet cumuleerbaar met monitoring 212026.');
+   if(oD!==D)W('err','Tweede lijn na middernacht',`De tweede lijn staat op ${fmtD(oD)}, niet op de opnamedatum ${fmtD(D)}: monitoring niet mogelijk als de lijn na 00:00 werd aangemaakt.`);
+   W('warn','Tweede lijn controleren','Kijk in Oasis na of het secretariaat de lijn « obs spoed » wel aanmaakte, vóór 00:00. Zonder die lijn wordt de monitoring geweigerd.');
+   if(dest==='icu'||dest==='stroke')W('warn','Monitoring toch ingeven',`Patiënt naar ${dest==='icu'?'intensieve zorgen':'stroke unit'}: de spoedmonitoring valt wellicht weg voor de code van die afdeling, maar moet ingegeven worden.`);
+ } else {
+   if(ecgHere)add(docUG,'475075',mode==='mug'?'ECG bij terugkeer op spoed':'ECG (1× per dag)',D,TT);
+   if(patHere&&admitted){
+     W('info','Geen monitoring','Monitoring 212026 kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.');
+     if(ecgHere)W('info','ECG bij opname','ECG ingeven; het kan wegvallen door de monitoring van de afdeling.');
+   }
+ }
+ if(mode==='mug'&&on('ecgMug')&&mugt==='halle')W('info','ECG MUG cumuleerbaar',obs?'475A75 + monitoring 212026: toegestaan bij opgenomen patiënt.':'475A75 + 475075: toegestaan bij ambulante patiënt.');
+
+ // hechtingen
+ const nF=+$('nFace').value||0,nO=+$('nOther').value||0,sc=s=>intra?s[3]:s[2],sw=mode==='mug'&&mugt!=='halle'?docMug:docUG;
+ if(nF){const s=SUT[nF>=3?1:0];add(sw,sc(s),s[1]+` (${nF})`,D,TT)}
+ if(nO){const s=SUT[nO>=3?3:2];add(sw,sc(s),s[1]+` (${nO})`,D,TT)}
+ if(nF||nO)W('info','Hechting','Materiaal en verband inbegrepen (draad, lijm, nietjes).');
+
+ // overige prestaties
+ const fxSel=sel.filter(a=>a[1]==='fx'),gSel=sel.filter(a=>a[1]==='gips'),lSel=sel.filter(a=>a[1]==='lux');
+ $('fxBox').classList.toggle('hide',!(fxSel.length||gSel.length));
+ $('contBox').classList.toggle('hide',!on('x-cont'));
+ const fu=val('fu');
+ sel.forEach(a=>{
+   const c=actCode(a),who=whoOf(a);
+   if(a[1]==='fx'&&fu==='ortho'){add(who,c,a[2],D,'','off','Opvolging op fractuurconsult: gips aanrekenen, niet de fractuur.');return}
+   if(a[1]==='gips'&&fu!=='ortho'){add(who,c,a[2],D,'','off','Geen orthopedische opvolging hier: fractuur aanrekenen, geen gips.');return}
+   if(a[0]==='cont'){
+     if((fxSel.length&&fu!=='ortho')||lSel.length){add(who,c,a[2],D,'','off','Verboden met een fractuur- of luxatiecode (al inbegrepen).');return}
+     if(!on('cont24')){add(who,c,a[2],D,'','off','Enkel als de ingreep meer dan 24 u later plaatsvindt.');return}
+   }
+   add(who,c,a[2],D,TT);
+ });
+ const s=$('sed').value;
+ if(s!==''){const x=SED[+s];add(sw,intra?x[2]:x[1],x[0],D,TT)}
+ if(supp)add(docUG,'590833',`Bijkomend honorarium (${supp.why})`,D,supp.t,'auto');
+
+ // regels en optimalisatie
+ if(gSel.length&&fu!=='ortho'&&!fxSel.length)W('warn','Geen fractuurcode in de bundel','Zonder orthopedische opvolging hier wordt de fractuur aangerekend in plaats van de gips, maar de bundel geeft enkel codes voor vingers en tenen. Na te vragen bij de facturatie.');
+ if(fxSel.length&&fu==='ortho'&&!gSel.length)W('warn','Fractuur zonder gips','Opvolging op fractuurconsult maar geen gips aangevinkt: geen code. Vink de gips aan, of pas de opvolging aan.');
+ if(fxSel.length||gSel.length){
+   if(fu==='gp')letter.push('Follow-up via huisarts, geen orthopedische opvolging vereist.');
+   if(fu==='ext')letter.push('Patiënt kiest zelf voor externe orthopedische opvolging.');
+   if(fu==='ortho')W('info','Fractuurconsult','Alle fracturen worden binnen de week teruggezien op consult orthopedie. Geen distorsies of wondcontroles in dit blok.');
+ }
+ if(lSel.length){letter.push('Reductie op urgentie onder narcose door urgentie-arts.');letter.push('Radiologische controle post reductie.');
+   if(s==='')W('warn','Reductie zonder sedatiecode','Gebeurde de reductie onder sedatie? Geef dan ook de sedatiecode in.')}
+ if(s==='0'&&(lSel.length||sel.some(a=>a[0]==='intub')))W('info','Sedatiecategorie','Kies de categorie volgens de K/N-waarde van de verrichting: dat levert meer op dan de algemene code.');
+ if(on('x-gaz'))W('info','Bloedgas','Eén keer per dag.');
+ if(on('x-mce'))W('info','Hartmassage','Eén keer per dag.');
+ const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i);
+ if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
+ if(mode==='mug')W('err','MUG: uur = 112-oproep',`Alle lijnen op ${fmtD(D)} ${T||'—'}. Een ander uur (aankomst ter plaatse, aankomst spoed, ingave, ontslagdatum) betekent weigering door het RIZIV.`);
+
+ const groups=[...new Set(lines.map(l=>l.who))];
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(l.code)}</span><span class="l">${esc(l.nl)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ $('letter').innerHTML=letter.length?`<div class="msg warn"><b>Verplicht in de ontslagbrief</b>${letter.map(x=>`<div class="quote">« ${esc(x)} »</div>`).join('')}</div>`:'';
+ const order={err:0,warn:1,info:2};
+ $('msgs').innerHTML=msgs.sort((a,b)=>order[a.k]-order[b.k]).map(m=>`<div class="msg ${m.k}"><b>${esc(m.b)}</b>${esc(m.t)}</div>`).join('');
+ last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
+ compare();
+ saveProfile();
+}
+
+// ---------- vergelijking met Oasis
+function compare(){
+ const raw=$('oasis').value;
+ if(!raw.trim()){$('cmp').innerHTML='';last.cmp='';return}
+ const got=[...new Set((raw.toUpperCase().match(/\b\d{3}[0-9A]\d{2}\b/g)||[]))];
+ const want=last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),offs=last.lines.filter(l=>l.off).map(l=>l.code);
+ const out=[];
+ const miss=want.filter(c=>!got.includes(c));
+ const bad=got.filter(c=>offs.includes(c)&&!want.includes(c));
+ const wrongCons=got.filter(c=>ALLCONS.has(c)&&!want.includes(c));
+ const extra=got.filter(c=>!want.includes(c)&&!offs.includes(c)&&!ALLCONS.has(c)&&c!=='590833');
+ if(miss.length)out.push(`<div class="msg err"><b>Ontbreekt in Oasis</b>${miss.map(c=>esc(c)+' · '+esc(last.lines.find(l=>l.code===c).nl)).join('<br>')}</div>`);
+ if(wrongCons.length)out.push(`<div class="msg err"><b>Verkeerde consultatiecode</b>${wrongCons.map(esc).join(', ')}: past niet bij kwalificatie, accreditatie of aankomstwijze.</div>`);
+ if(bad.length)out.push(`<div class="msg err"><b>Niet aanrekenen</b>${bad.map(c=>esc(c)+' · '+esc(last.lines.find(l=>l.code===c).why)).join('<br>')}</div>`);
+ if(extra.length)out.push(`<div class="msg warn"><b>Niet in het voorstel</b>${extra.map(c=>esc(c)+(KNOWN.has(c)?'':' (onbekend in de bundel)')).join(', ')}: controleer met de brief.</div>`);
+ if(!out.length)out.push('<div class="msg ok"><b>Oasis klopt met het voorstel</b>Controleer nog datum en uur van elke lijn.</div>');
+ else out.push('<div class="msg info"><b>Uur</b>Controleer ook datum en uur van elke lijn in Oasis.</div>');
+ $('cmp').innerHTML=out.join('');
+ last.cmp=miss.length||bad.length||wrongCons.length?'fouten':extra.length?'te controleren':'ok';
+}
+
+// ---------- profiel & daglijst
+function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({n:$('docName').value,q:$('qual').value,a:on('acc'),m:$('mugName').value}))}catch(e){}}
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem('factu-profil')||'null');if(p){$('docName').value=p.n||'';$('qual').value=p.q||'SU';$('acc').checked=!!p.a;$('mugName').value=p.m||''}}catch(e){}}
+const getDay=()=>{try{return JSON.parse(localStorage.getItem('factu-jour')||'[]')}catch(e){return []}};
+const setDay=a=>{try{localStorage.setItem('factu-jour',JSON.stringify(a))}catch(e){$('dayMsg').textContent='Deze browser laat niet toe de lijst te bewaren.'}};
+const ML={urg:'Spoed',mug:'MUG',intra:'Intramuros'};// intra: oude lijnen
+function renderDay(){
+ const a=getDay(),tb=$('dayTbl').tBodies[0];
+ tb.innerHTML=a.length?a.map(r=>`<tr><td>${esc(fmtD(r.D))} ${esc(r.T||'')}</td><td>${esc(r.ref)}</td><td>${esc(r.doc)}</td><td>${esc(ML[r.mode]||'')}</td><td>${esc(r.codes)}</td><td>${esc(r.cmp||'—')}</td><td>${esc(r.alerts)}</td></tr>`).join(''):'<tr><td colspan="7" class="hint">Nog geen patiënten.</td></tr>';
+}
+function codeText(){return last.lines.filter(l=>!l.off&&!l.auto).map(l=>`${l.code}\t${fmtD(l.d)} ${l.t||''}\t${l.who}`).join('\n')}
+async function copy(t,el,ok){try{await navigator.clipboard.writeText(t);$(el).textContent=ok}catch(e){$(el).textContent='Kopiëren geweigerd door de browser: selecteer de tekst manueel.'}}
+
+document.addEventListener('input',e=>{if(e.target.id!=='letterIn')compute()});
+document.addEventListener('change',e=>{if(e.target.id!=='letterIn')compute()});
+$('analyse').addEventListener('click',analyse);
+$('copy').addEventListener('click',()=>copy(codeText(),'copyMsg','Codes gekopieerd (code, datum, uur, arts).'));
+$('reset').addEventListener('click',()=>{
+ document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine').forEach(x=>x.checked=false);
+ ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
+ ['sed','pref','dDate','dTime','obsDate','obsTime','letterIn','oasis','age'].forEach(i=>$(i).value='');
+ $('nFace').value=0;$('nOther').value=0;
+ document.querySelectorAll('.ev').forEach(e=>e.textContent='');$('anaMsg').innerHTML='';
+ for(const [d,t] of [['aDate','aTime'],['cDate','cTime']]){$(d).value=today();$(t).value=nowT()}
+ $('copyMsg').textContent='';compute();
+});
+$('addDay').addEventListener('click',()=>{
+ const ref=$('pref').value.trim();
+ if(!ref){$('dayMsg').textContent='Vul een passagenummer in.';$('pref').focus();return}
+ const a=getDay();
+ a.push({ref,mode:last.mode,D:last.D,T:last.T,doc:last.doc,codes:last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code).join(' '),cmp:last.cmp||'',alerts:last.msgs.filter(m=>m.k!=='info').map(m=>m.b).join(' ; ')});
+ setDay(a);renderDay();$('dayMsg').textContent='Toegevoegd.';$('pref').value='';
+});
+$('copyDay').addEventListener('click',()=>{const a=getDay();copy(['Datum\tUur\tPassage\tArts\tType\tCodes\tOasis\tAandachtspunten',...a.map(r=>[fmtD(r.D),r.T,r.ref,r.doc,ML[r.mode],r.codes,r.cmp||'',r.alerts].join('\t'))].join('\n'),'dayMsg','Lijst gekopieerd: plak in Excel.')});
+$('clearDay').addEventListener('click',()=>{
+ const b=$('clearDay');
+ if(b.dataset.c){setDay([]);renderDay();b.textContent='Lijst leegmaken';delete b.dataset.c;$('dayMsg').textContent='Lijst leeggemaakt.'}
+ else{b.dataset.c=1;b.textContent='Bevestig: leegmaken';setTimeout(()=>{b.textContent='Lijst leegmaken';delete b.dataset.c},4000)}
+});
+addEventListener('claude:export',e=>e.detail.setRows('#dayTbl',getDay().map(r=>({'Datum':fmtD(r.D)+' '+(r.T||''),'Passage':r.ref,'Arts':r.doc,'Type':ML[r.mode],'Codes':r.codes,'Oasis':r.cmp||'','Aandachtspunten':r.alerts}))));
+
+loadProfile();
+for(const [d,t] of [['aDate','aTime'],['cDate','cTime']]){if(!$(d).value)$(d).value=today();if(!$(t).value)$(t).value=nowT()}
+renderDay();compute();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
