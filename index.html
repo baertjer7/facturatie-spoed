@@ -101,6 +101,7 @@ aside{position:sticky;top:12px}
 .sumry{font-size:12.5px;color:var(--mut)}
 .sumry .line{padding:4px 0}.sumry .line .code{font-size:13px;color:var(--mut)}.sumry .line .dt{font-size:12px}.sumry .tot{font-size:14px;color:var(--mut);border-top-width:1px}
 @media(max-width:640px){.sumry .line{grid-template-columns:4.6em minmax(0,1fr)}.sumry .line .dt{grid-column:2;text-align:left;white-space:normal}}
+.sumry i{font-style:normal;font-size:11px;color:var(--mut)}
 .sumry .who{font-size:12px;margin:8px 0 2px}
 .unst{margin-left:6px;border:1px solid #1240e0;background:#fff;color:#1240e0;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
 .line.off .code{text-decoration:line-through;color:var(--mut)}
@@ -762,12 +763,9 @@ function compute(){
  const codes=lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),dup=codes.filter((c,i)=>codes.indexOf(c)!==i&&c!=='475075');
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
 
- const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':l.auto?'indien van toepassing':(FEES[l.code]?esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'')}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
- {const bill=lines.filter(l=>!l.off&&!l.auto),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
-  $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  const order={err:0,warn:1,info:2};
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
+ renderSum();
  if(typeof skelSync==='function')skelSync();
  const C=[],G=[],cc=(k,t,sub,L,g)=>C.push({k,t,sub,L,g});
  const gen={head:null,id:'g'};G.push(gen);
@@ -800,6 +798,20 @@ function compute(){
 
 // ---------- controlelijst
 let ticked={};
+const consAlt=code=>{for(const k of Object.keys(CONS))for(const ac of Object.keys(CONS[k]))for(const q of Object.keys(CONS[k][ac]))if(CONS[k][ac][q]===code){const o=CONS[k][ac==='acc'?'non':'acc'][q];return {acc:ac==='acc',d:Math.abs((FEES[CONS[k].acc[q]]||[0,0,0])[2]-(FEES[CONS[k].non[q]]||[0,0,0])[2])}}return null};
+function renderSum(){
+ const lines=last.lines||[],mode=last.mode,groups=[...new Set(lines.map(l=>l.who))];
+ const sI=lines.findIndex(l=>l.code==='590833'),suppOn=sI>=0&&!!ticked['c590833_'+sI+'_a'];
+ let accIn=0,accPot=0;
+ const fee=l=>FEES[l.code]?esc(FEES[l.code][0]+' '+FEES[l.code][1]+' · '+eur(FEES[l.code][2])):'';
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>{
+   let ex='';
+   if(!l.off&&ALLCONS.has(l.code)){const c=consAlt(l.code);if(c&&c.d){if(c.acc){accIn+=c.d;ex=`<br><i>waarvan accreditatie +${esc(eur(c.d))}</i>`}else{accPot+=c.d;ex=`<br><i>accreditatie: +${esc(eur(c.d))} mogelijk</i>`}}}
+   if(!l.off&&l.auto)ex=FEES[l.code]?`<br><i>${suppOn?'aangevinkt: in totaal':'+'+esc(eur(FEES[l.code][2]))+' indien van toepassing'}</i>`:'';
+   return `<div class="line${l.off?' off':''}${l.auto&&!suppOn?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}</span><span class="dt">${l.off?'niet ingeven':fee(l)+ex}</span></div>`}).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ const bill=lines.filter(l=>!l.off&&(!l.auto||suppOn)),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
+ $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${accIn?` Accreditatie in dit totaal: +${esc(eur(accIn))}.`:''}${accPot?` Met accreditatie: +${esc(eur(accPot))}.`:''}${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';
+}
 const openC={};
 function renderChecks(){
  const C=last.checks||[],G=last.groups||[];
@@ -813,7 +825,7 @@ function renderChecks(){
  last.prog=C.length?`${n}/${C.length}`:'';
 }
 $('checks').addEventListener('click',e=>{const c=e.target.closest('.cd.done .ch');if(!c||e.target.closest('button,.inf'))return;const g=c.parentNode.dataset.g;openC[g]=!openC[g];renderChecks()});
-for(const id of ['checks','checksL'])$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks()});
+for(const id of ['checks','checksL'])$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks();renderSum()});
 
 // ---------- profiel
 function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({q:$('qual').value,a:on('acc')}))}catch(e){}}
