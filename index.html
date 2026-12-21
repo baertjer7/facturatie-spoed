@@ -90,6 +90,7 @@ aside{position:sticky;top:12px}
 .tot{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--co);margin-top:6px;padding-top:8px;font-weight:600;font-size:17px}
 .line .dt{font-family:"Space Grotesk",monospace;font-size:14px;white-space:nowrap;text-align:right}
 .line .l small{display:block;color:var(--mut);font-size:13px}
+.unst{margin-left:6px;border:1px solid #1240e0;background:#fff;color:#1240e0;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
 .line.off .code{text-decoration:line-through;color:var(--mut)}
 .line.auto .code{color:var(--mut)}
 .msg{padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px;border-inline-start:4px solid}
@@ -262,6 +263,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
         <label><input type="radio" name="fu" id="fu-ortho" value="ortho" checked> Fractuurconsult orthopedie SM Halle</label>
         <label><input type="radio" name="fu" id="fu-gp" value="gp"> Geen orthopedische opvolging (huisarts)</label>
         <label><input type="radio" name="fu" id="fu-ext" value="ext"> Externe orthopedische opvolging (keuze patiënt)</label>
+        <label><input type="radio" name="fu" id="fu-tr" value="tr"> Transfer naar ander ziekenhuis</label>
       </div>
     </div>
     <div id="contBox" class="hide">
@@ -500,6 +502,7 @@ function skelToggle(id){
   [pair,...ex].filter(Boolean).forEach(o=>{if($('x-'+o))$('x-'+o).checked=false})}
  cb.checked=v;cb.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('click',e=>{
+ const u=e.target.closest&&e.target.closest('[data-un]');if(u){const r=$(u.dataset.un==='ext'?'fu-ext':'fu-ortho');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));return}
  const t=e.target.closest&&e.target.closest('[data-fx]');if(t){skelToggle(t.dataset.fx);return}
  const b=e.target.closest&&e.target.closest('#skel [data-bone]');if(b){skelCur=b.dataset.bone;skelSync();const pn=$('skPanel');if(pn&&pn.scrollIntoView)pn.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#skel g[data-bone]')){e.preventDefault();skelCur=e.target.dataset.bone;skelSync()}});
@@ -625,6 +628,7 @@ function analyse(){
    if(id&&!on('x-'+id))mark(id,cut(s))}
  // opvolging
  if(/geen orthopedische opvolging|follow-up via (de )?huisarts|opvolging (via|door) (de )?huisarts/.test(low))$('fu-gp').checked=true;
+ else if(/transfer[^.]{0,40}(ander|ziekenhuis)|overgebracht naar/.test(low))$('fu-tr').checked=true;
  else if(/externe orthopedische opvolging|kiest zelf|elders opgevolgd|opvolging elders/.test(low))$('fu-ext').checked=true;
  else $('fu-ortho').checked=true;
  // sedatie
@@ -758,9 +762,9 @@ function compute(){
  const fu=val('fu');
  sel.forEach(a=>{
    const c=actCode(a),who=whoOf(a);
-   if(a[1]==='fx'&&a[0]!=='fhtr'&&fu==='ortho'){add(who,c,a[2],D,'','off','Opvolging op fractuurconsult: gips aanrekenen, niet de fractuur.');return}
-   if(a[1]==='luxs'&&fu==='ortho'){add(who,c,a[2],D,'','off','Enkel als de patiënt buiten het ziekenhuis wordt opgevolgd (niet bij orthopedische opvolging hier).');return}
-   if(a[1]==='gips'&&fu!=='ortho'){add(who,c,a[2],D,'','off','Geen orthopedische opvolging hier: fractuur aanrekenen, geen gips.');return}
+   if(a[1]==='fx'&&a[0]!=='fhtr'&&fu==='ortho'){add(who,c,a[2],D,'','off','Opvolging op fractuurconsult: gips aanrekenen, niet de fractuur.');lines[lines.length-1].un='ext';return}
+   if(a[1]==='luxs'&&fu==='ortho'){add(who,c,a[2],D,'','off','Enkel als de patiënt buiten het ziekenhuis wordt opgevolgd (niet bij orthopedische opvolging hier).');lines[lines.length-1].un='ext';return}
+   if(a[1]==='gips'&&fu!=='ortho'){add(who,c,a[2],D,'','off','Geen orthopedische opvolging hier: fractuur aanrekenen, geen gips.');lines[lines.length-1].un='ortho';return}
    if(a[0]==='cont'){
      if((fxSel.length&&fu!=='ortho')||lSel.length){add(who,c,a[2],D,'','off','Verboden met een fractuur- of luxatiecode (al inbegrepen).');return}
      if(!on('cont24')){add(who,c,a[2],D,'','off','Enkel als de ingreep meer dan 24 u later plaatsvindt.');return}
@@ -786,6 +790,7 @@ function compute(){
  if(fxSel.length||gSel.length){
    if(fu==='gp')letter.push('Follow-up via huisarts, geen orthopedische opvolging vereist.');
    if(fu==='ext')letter.push('Patiënt kiest zelf voor externe orthopedische opvolging.');
+   if(fu==='tr')letter.push('Transfer naar ander ziekenhuis voor orthopedische opvolging.');
    if(fu==='ortho')W('info','Fractuurconsult','Alle fracturen worden binnen de week teruggezien op consult orthopedie. Geen distorsies of wondcontroles in dit blok.');
  }
  if(redSel.length){letter.push('Reductie op urgentie onder narcose door urgentie-arts.');letter.push('Radiologische controle post reductie.');
@@ -795,7 +800,7 @@ function compute(){
  if(dup.length)W('warn','Zelfde code dubbel',`${[...new Set(dup)].join(', ')}: één keer ingeven (bv. defibrillatie en pacing, of ascites- en pleurapunctie, hebben dezelfde code).`);
 
  const groups=[...new Set(lines.map(l=>l.who))];
- $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}${ib(l.code)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
+ $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}${ib(l.code)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}${l.un?` <button type="button" class="unst" data-un="${l.un}">${l.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
  {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
   $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
  $('letter').innerHTML=letter.length?`<div class="msg warn"><b>Verplicht in de ontslagbrief</b>${letter.map(x=>`<div class="quote">« ${esc(x)} »</div>`).join('')}</div>`:'';
