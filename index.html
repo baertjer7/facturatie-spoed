@@ -130,6 +130,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
     <div id="mugDocBox" class="hide row">
       <div class="fld"><span>MUG-arts (naam, optioneel)</span><input type="text" id="mugName" placeholder="Dr ..."></div>
       <p class="hint">De consultatie bij terugkeer wordt aangerekend door de spoedarts hierboven, niet door de MUG-arts.</p>
+      <label class="row"><input type="checkbox" id="sameDoc"> Dezelfde arts deed de MUG én de opvang op spoed</label>
     </div>
   </section>
 
@@ -509,7 +510,7 @@ function compute(){
    add(docMug,mc[0],mc[1],D,T);
    if(on('ecgMug'))add(docMug,'475A75','ECG MUG (extramuraal): 475075 met pseudocode 767056',D,T);
    if(mugt==='halle'){add(docUG,CONS.met[acc][q],consLbl+', aankomst via MUG',D,T);
-     W('warn','Consultatie bij terugkeer',`In te geven door de spoedarts, niet door de MUG-arts, op het uur van de 112-oproep (${T||'—'}).`)}
+     if(!on('sameDoc'))W('warn','Consultatie bij terugkeer',`In te geven door de spoedarts, niet door de MUG-arts, op het uur van de 112-oproep (${T||'—'}).`)}
    if(mugt==='inter')W('info','Interhospitaal transfer','De consultatie van de spoedpassage zelf wordt apart aangerekend (type « Spoedpassage »).');
  } else {
    add(docUG,'599082',on('death')?'C-consult (vaststelling overlijden)':'C-consult (reanimatie op afdeling)',D,T);
@@ -566,6 +567,15 @@ function compute(){
  if(s!==''&&mode!=='cc'){const x=SED[+s];add(ANESDOC,x[1],x[0],D,TT)}
  if(supp)add(docUG,'590833',`Bijkomend honorarium (${supp.why})`,D,supp.t,'auto');
 
+ // MUG: zelfde arts voor MUG en spoed -> enkel de interessantste optie
+ if(mode==='mug'&&mugt==='halle'&&on('sameDoc')){
+   const A=lines.filter(l=>!l.off&&['590472','475A75'].includes(l.code)),B=lines.filter(l=>!l.off&&(ALLCONS.has(l.code)||l.code==='475R75'));
+   const sum=g=>g.reduce((a,l)=>a+(FEES[l.code]?.[2]||0),0),sa=sum(A),sb=sum(B),keepA=sa>=sb,lose=keepA?B:A;
+   const la=A.map(l=>dc(l.code)).join(' + ')||'—',lb=B.map(l=>dc(l.code)).join(' + ')||'—';
+   lose.forEach(l=>{l.off=true;l.why=`Zelfde arts voor MUG en spoed: twee verschillende artsen nodig. Optie ${keepA?'MUG':'spoed'} levert meer op (${eur(keepA?sa:sb)} tegen ${eur(keepA?sb:sa)}).`});
+   lines.forEach(l=>{if(l.who===docMug||l.who===docUG)l.who=docUG});
+   W('warn','Eén arts voor MUG en spoed',`Optie MUG (${la}): ${eur(sa)}. Optie spoed (${lb}): ${eur(sb)}. Enkel de optie ${keepA?'MUG':'spoed'} aanrekenen.`);
+ }
  // regels en optimalisatie
  if(gSel.length&&fu!=='ortho'&&!fxSel.length)W('warn','Geen fractuurcode in de bundel','Zonder orthopedische opvolging hier wordt de fractuur aangerekend in plaats van de gips, maar de bundel geeft enkel codes voor vingers en tenen. Na te vragen bij de facturatie.');
  if(fxSel.length&&fu==='ortho'&&!gSel.length)W('warn','Fractuur zonder gips','Opvolging op fractuurconsult maar geen gips aangevinkt: geen code. Vink de gips aan, of pas de opvolging aan.');
@@ -598,8 +608,9 @@ function compute(){
  lines.filter(l=>l.off).forEach(l=>cc('o'+l.code,`${dc(l.code)} staat NIET in Oasis`,l.why));
  if(mode==='urg'){cc('date','Elke lijn staat op de opnamedatum '+fmtD(D),'Niet op de ontslagdatum, ook niet als de patiënt na middernacht vertrok.');
    cc('cons','Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.')}
+ if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft staan; de andere lijnen staan hierboven als « NIET in Oasis ».');
  if(mode==='mug'){cc('mugT',`Alle MUG-lijnen op ${fmtD(D)} om ${T||'—'} (uur 112-oproep)`,'Ook de consultatie bij terugkeer en het ECG bij terugkeer. Niet het uur van aankomst of ingave.');
-   if(mugt==='halle')cc('mugDoc','Consultatie bij terugkeer op naam van de spoedarts, niet van de MUG-arts','')}
+   if(mugt==='halle'&&!on('sameDoc'))cc('mugDoc','Consultatie bij terugkeer op naam van de spoedarts, niet van de MUG-arts','')}
  if(mode==='cc'){cc('ccOnce','599082 niet al eerder aangerekend tijdens deze opname in dezelfde dienst','Eenmalig per opname per dienst.');
    cc('ccRiziv','Aanvragende arts heeft een ander RIZIV-nummer dan de uitvoerende arts','');
    if(on('death'))cc('ccDeath',`Uur van het consult (${T||'—'}) vóór het uur van overlijden (${$('deathTime').value||'—'})`,'Anders geweigerd.')}
@@ -672,7 +683,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='letterIn'&&!e.target.da
 $('analyse').addEventListener('click',analyse);
 $('copy').addEventListener('click',()=>copy(codeText(),'copyMsg','Codes gekopieerd (code, datum, uur, arts).'));
 $('reset').addEventListener('click',()=>{
- document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death').forEach(x=>x.checked=false);
+ document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death,#sameDoc').forEach(x=>x.checked=false);
  ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
  ['sed','pref','dDate','dTime','obsDate','obsTime','deathTime','letterIn','oasis','age'].forEach(i=>$(i).value='');
  $('nFace').value=0;$('nOther').value=0;
