@@ -279,18 +279,16 @@ footer{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;color:var
 
 <aside>
   <div class="res">
-    <h2>Te controleren in Oasis</h2>
+    <h2>Te controleren</h2>
     <div class="body">
       <div id="prog" class="prog"></div>
+      <h3>In Oasis</h3>
       <div id="checks"></div>
-      <h3>Codes uit Oasis plakken (optioneel)</h3>
-      <textarea id="oasis" data-nohot rows="2" placeholder="Plak of typ de codes uit Oasis, bv. 590575 212026 350033"></textarea>
-      <div id="cmp"></div>
-      <div id="letter"></div>
+      <div id="letterBox"><h3>In ontslagbrief</h3>
+      <div id="checksL"></div></div>
       <h3>Verwachte codes</h3>
       <div id="out"></div>
       <div id="total"></div>
-      <div id="msgs"></div>
     </div>
   </div>
 </aside>
@@ -803,12 +801,11 @@ function compute(){
  $('out').innerHTML=groups.map(g=>`${groups.length>1||mode==='mug'?`<div class="who">${esc(g)}</div>`:''}${lines.filter(l=>l.who===g).map(l=>`<div class="line${l.off?' off':''}${l.auto?' auto':''}"><span class="code">${esc(dc(l.code))}</span><span class="l">${esc(l.nl)}${ib(l.code)}${l.off?`<small><b>Niet ingeven.</b> ${esc(l.why)}${l.un?` <button type="button" class="unst" data-un="${l.un}">${l.un==='ext'?'Toch aanrekenen (opvolging elders)':'Gips aanrekenen (opvolging hier)'}</button>`:''}</small>`:''}${l.auto?'<small>Normaal automatisch toegevoegd volgens het uur: controleer dat het in Oasis verschijnt.</small>':''}</span><span class="dt">${l.off?'':esc(fmtD(l.d))+'<br>'+esc(l.t||'—')}${FEES[l.code]?`<span class="kn">${esc(FEES[l.code][0]+' '+FEES[l.code][1])} · ${esc(eur(FEES[l.code][2]))}</span>`:'<span class="kn">— · —</span>'}</span></div>`).join('')}`).join('')||'<p class="hint">Geen codes.</p>';
  {const bill=lines.filter(l=>!l.off),known=bill.filter(l=>FEES[l.code]),unk=bill.filter(l=>!FEES[l.code]).map(l=>l.code),sum=known.reduce((a,l)=>a+FEES[l.code][2],0);
   $('total').innerHTML=bill.length?`<div class="tot"><span>Totaal indicatief</span><span>${esc(eur(sum))}</span></div><p class="hint">RIZIV-tarief 100 %, ter informatie.${unk.length?` Geen tarief gevonden voor ${esc(unk.join(', '))}: niet meegeteld.`:''}</p>`:'';}
- $('letter').innerHTML=letter.length?`<div class="msg warn"><b>Verplicht in de ontslagbrief</b>${letter.map(x=>`<div class="quote">« ${esc(x)} »</div>`).join('')}</div>`:'';
  const order={err:0,warn:1,info:2};
- $('msgs').innerHTML=msgs.sort((a,b)=>order[a.k]-order[b.k]).map(m=>`<div class="msg ${m.k}"><b>${esc(m.b)}</b>${esc(m.t)}</div>`).join('');
  last={mode,D,T:TT,lines,msgs,letter,doc:docUG};
  if(typeof skelSync==='function')skelSync();
- const C=[],cc=(k,t,sub)=>C.push({k,t,sub});
+ const C=[],cc=(k,t,sub,L)=>C.push({k,t,sub,L});
+ msgs.sort((a,b)=>order[a.k]-order[b.k]).forEach((m,i)=>cc('m'+i+'_'+m.b,m.b,m.t));
  lines.filter(l=>!l.off&&!l.auto).forEach((l,i)=>cc('c'+l.code+'_'+i,`${dc(l.code)} staat in Oasis op ${fmtD(l.d)} om ${l.t||'—'}`,`${l.nl} · arts: ${l.who}`));
  if(obs){cc('obs2','Tweede facturatielijn « obs spoed » bestaat, aangemaakt door het secretariaat vóór 00:00',`Monitoring ${on('inv')?'214023':'212026'} moet op die tweede lijn staan, niet op de eerste.`)}
  if(patHere&&admitted&&!obs)cc('noMon','Geen 212026 in Oasis zonder tweede lijn « obs spoed »','Monitoring kan enkel op een tweede lijn « obs spoed », aangemaakt door het secretariaat vóór 00:00. Bleef de patiënt in obs spoed? Vraag de lijn aan vóór middernacht en vink ze aan.');
@@ -824,51 +821,29 @@ function compute(){
    if(on('death'))cc('ccDeath',`Uur van het consult (${T||'—'}) vóór het uur van overlijden (${$('deathTime').value||'—'})`,'Anders geweigerd.')}
  if(supp)cc('supp',`590833 (supplement) verschijnt in Oasis`,`Uur ${supp.t} valt in de supplementperiode (${supp.why}).`);
  if(Tenc!==T&&mode==='urg')cc('t21','Uur in Oasis is 21:00, niet het aankomstuur '+T,'Zo valt de passage in het nachtsupplement.');
- letter.forEach((x,i)=>cc('l'+i,'Zin staat in de ontslagbrief',`« ${x} »`));
+ letter.forEach((x,i)=>cc('l'+i,`« ${x} »`,'',true));
  if(lines.some(l=>l.who===ANESDOC&&!l.off))cc('anes','Sedatie aangerekend op naam van een anesthesist: Dr Haest, Dr Cornelis, Dr Brillouet of Dr Permentier','Niet op naam van de spoedarts.');
  if(lines.some(l=>l.who===SURGDOC&&!l.off))cc('surg','Thoraxdrain aangerekend op naam van Dr Baert of Dr Geens (chirurg)','Afspraak van de dienst.');
  cc('doc','Juiste arts geselecteerd in Oasis','De arts die de patiënt zag.');
  last.checks=C;
  renderChecks();
- compare();
+ last.got=null;renderChecks();
  saveProfile();
 }
 
 // ---------- controlelijst
 let ticked={};
 function renderChecks(){
- const C=last.checks||[],got=last.got||null,used={},cnt=c=>got.filter(x=>x===c).length;
- $('checks').innerHTML=C.map(c=>{const code=(c.k.match(/^c(\w{6})/)||[])[1],off=(c.k.match(/^o(\w{6})/)||[])[1];
-   let lack=false;if(got&&code){used[code]=(used[code]||0)+1;lack=used[code]>cnt(code)}
-   const miss=lack?' <b class="miss">· ontbreekt in de geplakte codes</b>':got&&off&&got.includes(off)?' <b class="miss">· staat wél in de geplakte codes</b>':'';
-   return `<label class="chk${ticked[c.k]?' done':''}"><input type="checkbox" data-k="${esc(c.k)}"${ticked[c.k]?' checked':''}><span>${esc(c.t)}${miss}${c.sub?`<small>${esc(c.sub)}</small>`:''}</span></label>`}).join('');
+ const C=last.checks||[];
+ const row=c=>`<label class="chk${ticked[c.k]?' done':''}"><input type="checkbox" data-k="${esc(c.k)}"${ticked[c.k]?' checked':''}><span>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</span></label>`;
+ $('checks').innerHTML=C.filter(c=>!c.L).map(row).join('');
+ $('checksL').innerHTML=C.filter(c=>c.L).map(row).join('');
+ $('letterBox').classList.toggle('hide',!C.some(c=>c.L));
  const n=C.filter(c=>ticked[c.k]).length;
  $('prog').textContent=C.length?`${n} / ${C.length} nagekeken`+(n===C.length?' · alles in orde':''):'';
  last.prog=C.length?`${n}/${C.length}`:'';
 }
-$('checks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks()});
-
-// ---------- vergelijking met Oasis
-function compare(){
- const raw=$('oasis').value;
- if(!raw.trim()){$('cmp').innerHTML='';last.cmp='';last.got=null;renderChecks();return}
- const all=raw.toUpperCase().match(/\b\d{6}\b/g)||[],got=[...new Set(all)];
- const want=last.lines.filter(l=>!l.off&&!l.auto).map(l=>l.code),offs=last.lines.filter(l=>l.off).map(l=>l.code);
- const out=[];
- const left=[...all],miss=[];want.forEach(c=>{const i=left.indexOf(c);if(i<0)miss.push(c);else left.splice(i,1)});
- const bad=got.filter(c=>offs.includes(c)&&!want.includes(c));
- const wrongCons=got.filter(c=>ALLCONS.has(c)&&!want.includes(c));
- const extra=got.filter(c=>!want.includes(c)&&!offs.includes(c)&&!ALLCONS.has(c)&&c!=='590833');
- if(miss.length)out.push(`<div class="msg err"><b>Ontbreekt in Oasis</b>${miss.map(c=>esc(dc(c))+' · '+esc(last.lines.find(l=>l.code===c).nl)).join('<br>')}</div>`);
- if(wrongCons.length)out.push(`<div class="msg err"><b>Verkeerde consultatiecode</b>${wrongCons.map(esc).join(', ')}: past niet bij kwalificatie, accreditatie of aankomstwijze.</div>`);
- if(bad.length)out.push(`<div class="msg err"><b>Niet aanrekenen</b>${bad.map(c=>esc(dc(c))+' · '+esc(last.lines.find(l=>l.code===c).why)).join('<br>')}</div>`);
- if(extra.length)out.push(`<div class="msg warn"><b>Niet in het voorstel</b>${extra.map(c=>esc(c)+(KNOWN.has(c)?'':' (onbekend in de bundel)')).join(', ')}: controleer met de brief.</div>`);
- if(!out.length)out.push('<div class="msg ok"><b>Oasis klopt met het voorstel</b>Controleer nog datum en uur van elke lijn.</div>');
- else out.push('<div class="msg info"><b>Uur</b>Controleer ook datum en uur van elke lijn in Oasis.</div>');
- $('cmp').innerHTML=out.join('');
- last.cmp=miss.length||bad.length||wrongCons.length?'fouten':extra.length?'te controleren':'ok';
- last.got=all;renderChecks();
-}
+for(const id of ['checks','checksL'])$(id).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.stopPropagation();ticked[k]=e.target.checked;renderChecks()});
 
 // ---------- profiel
 function saveProfile(){try{localStorage.setItem('factu-profil',JSON.stringify({n:$('docName').value,q:$('qual').value,a:on('acc'),m:$('mugName').value}))}catch(e){}}
@@ -880,7 +855,7 @@ $('analyse').addEventListener('click',analyse);
 $('reset').addEventListener('click',()=>{
  document.querySelectorAll('#cats input[type=checkbox],#ecg,#inv,#ecgMug,#ecgRet,#cont24,#obsLine,#death,#sameDoc,#transMug,#ecgTrans').forEach(x=>x.checked=false);
  ['m-urg','a-self','d-home','fu-ortho','g-halle'].forEach(i=>$(i).checked=true);
- ['sed','dDate','dTime','obsDate','obsTime','deathTime','tDate','tTime','transName','ugName','letterIn','oasis','age'].forEach(i=>$(i).value='');
+ ['sed','dDate','dTime','obsDate','obsTime','deathTime','tDate','tTime','transName','ugName','letterIn','age'].forEach(i=>$(i).value='');
  $('nFace').value=0;$('nOther').value=0;
  document.querySelectorAll('.ev').forEach(e=>e.textContent='');$('anaMsg').innerHTML='';
  for(const [d,t] of [['aDate','aTime'],['cDate','cTime'],['kDate','kTime']]){$(d).value=today();$(t).value=nowT()}
