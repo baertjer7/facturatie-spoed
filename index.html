@@ -291,37 +291,37 @@ const ALLCONS=new Set(Object.values(CONS).flatMap(a=>Object.values(a).flatMap(b=
 const CATS=[['tech','Courante technische prestaties'],['rea','Reanimatie – high care'],['punc','Puncties – drain'],['chir','Kleine heelkunde'],['lux','Luxatie (reductie)'],['fx','Fractuur'],['gips','Gips'],['cont','Contentie']];
 // id, cat, label NL, code urgentie/MUG, herkenning in brief
 const ACTS=[
- ['gaz','tech','Bloedgas of arteriële katheter (1×/dag)','355530',/arteri[eë]{1,2}l(e)? ?bloedgas|\bbloedgas|\babg\b|arteri[eë]le (lijn|katheter)|\ba-lijn/],
- ['ivk','tech','Infuus bij kind < 7 j.','474294',/\binfuus|perifere (lijn|katheter)|venflon|\biv[- ]?(lijn|toegang)/],
- ['spkr','tech','Vervangen suprapubische katheter','262452',/(vervang|wissel|gewisseld|vervangen)[^.]{0,40}suprapubi|suprapubi[^.]{0,40}(vervang|gewisseld)/],
- ['nant','tech','Neustamponnade anterieur (Rapid Rhino, Merocel)','144594',/rapid ?rhino|merocel|anterieure? (neus)?tamponnade|neustamponnade/],
- ['npost','tech','Posterieure neustamponnade','144653',/posterieure? (neus)?tamponnade|achterste tamponnade/],
- ['cenez','tech','Verwijderen vreemd voorwerp uit neus','255813',/(vreemd voorwerp|corpus alienum|vreemd lichaam)[^.]{0,40}neus|neus[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam)/],
- ['ceorl','tech','Verwijderen vreemd lichaam farynx / gehoorgang','144712',/(vreemd voorwerp|corpus alienum|vreemd lichaam|visgraat)[^.]{0,40}(keel|farynx|pharynx|oor|gehoorgang)|(keel|farynx|pharynx|oor|gehoorgang)[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam|visgraat)/],
- ['intub','rea','Intubatie','350033',/ge[iï]ntubeerd|intubatie|endotracheale tube|\brsi\b/],
- ['trach','rea','Tracheotomie','353172',/tracheotomie|coniotomie|cricothyro/],
- ['mce','rea','Uitwendige hartmassage (1×/dag)','149133',/hartmassage|borstcompressie|\bcpr\b|cardiopulmonale reanimatie|gereanimeerd/],
- ['defib','rea','Defibrillatie','212111',/gedefibrilleerd|defibrillatie|\bdc[- ]?shock|geshockt|shock toegediend/],
- ['pace','rea','Uitwendige pacing','212111',/(externe|uitwendige|transcutane) pacing/],
- ['cvk','rea','Plaatsing CVK of dialysekatheter','355552',/centrale (veneuze )?(lijn|katheter)|\bcvk\b|dialysekatheter/],
- ['pm','rea','Plaatsing voorlopige PM of Swan-Ganz','212214',/(tijdelijke|voorlopige) (pacemaker|pm)|swan[- ]?ganz/],
- ['mci','rea','Inwendige hartmassage','229191',/inwendige hartmassage|open hartmassage/],
- ['asc','punc','Ascitespunctie','355434',/ascitespunctie|paracentese|ascites[^.]{0,20}punctie/],
- ['pleud','punc','Pleurapunctie, diagnostisch (sinds 1/7/2025)','355994',/diagnostische pleurapunctie|pleurapunctie[^.]{0,40}diagnost/],
- ['pleu','punc','Pleurapunctie, therapeutisch: evacuatie vocht of lucht (sinds 1/7/2025)','356016',/pleurapunctie|thoracocentese|pleura(vocht)?[^.]{0,20}punctie|exsufflatie/],
- ['drain','punc','Thoraxdrain (pleuradrain), met of zonder aspiratie (sinds 1/7/2025)','356031',/thoraxdrain|thoracostomie|pleuradrain/],
- ['pl','punc','Lumbaalpunctie','355493',/lumba(a)?l(e)? ?punctie|\blp\b/],
- ['spk','punc','Suprapubische katheter (plaatsing)','262430',/(plaatsing|geplaatst|plaatsen)[^.]{0,30}suprapubi|suprapubische katheter geplaatst/],
- ['sng','punc','Maagsonde bij kind < 7 j.','474250',/maagsonde/],
- ['abc','chir','Subcutaan abces insnijden','145574',/abces[^.]{0,60}(incisie|ge[iï]ncideerd|gedraineerd|drainage)|(incisie|insnijding)[^.]{0,60}abces/],
- ['pan','chir','Panaritium incisie van pulpa','145552',/panarit|paronychia/],
- ['nag','chir','Nagelvenestratie (subunguaal hematoom)','114052',/nagelvenestratie|trepanatie[^.]{0,20}nagel|subungu/],
- ['mat','chir','Wegnemen subcutaan synthesemateriaal (HLK)','280033',/(verwijder|wegnemen|weggenomen)[^.]{0,40}(osteosynthese|synthesemateriaal|k-draad|kirschner)/],
- ['hemi','chir','Insnijding hemorroïdale trombose','472054',/(hemorro[iï]d|perianale?)[^.]{0,30}tromb|tromb[^.]{0,30}hemorro/],
- ['ongl','chir','Extractie ingegroeide nagel','145530',/ingegroeide (teen)?nagel|unguis incarnatus/],
+ ['gaz','tech','Bloedgas of arteriële katheter (1×/dag)','355530',/arteri[eë]{1,2}l(e)? ?bloedgas|\bbloedgas|\babg\b|\bbga\b|\bpao2\b|gazom[eé]trie|gaz du sang|arteri[eë]le (lijn|katheter|punctie)|\ba-lijn|arterial line|cath[eé]ter art[eé]riel/],
+ ['ivk','tech','Infuus bij kind < 7 j.','474294',/\binfuus|perifere (lijn|katheter)|venflon|\biv[- ]?(lijn|toegang|katheter)|\b[pv]vk\b|perfusion|voie veineuse|cath[eé]ter p[eé]riph/],
+ ['spkr','tech','Vervangen suprapubische katheter','262452',/(vervang|wissel|gewisseld|remplac)[^.]{0,40}(suprapubi|sus-?pubi|cystostom)|(suprapubi|sus-?pubi|cystostom)[^.]{0,40}(vervang|gewisseld|remplac)/],
+ ['nant','tech','Neustamponnade anterieur (Rapid Rhino, Merocel)','144594',/rapid ?rhino|merocel|anterieure? (neus)?tamponnade|neustamponnade|neustampon|m[eè]chage|tamponnement (nasal )?ant[eé]rieur/],
+ ['npost','tech','Posterieure neustamponnade','144653',/posterieure? (neus)?tamponnade|achterste tamponnade|bellocq|tamponnement post[eé]rieur|dubbele ballon/],
+ ['cenez','tech','Verwijderen vreemd voorwerp uit neus','255813',/(vreemd voorwerp|corpus alienum|vreemd lichaam|corps [eé]tranger)[^.]{0,40}(neus|nez|nasal|narine)|(neus|nez|narine)[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam|corps [eé]tranger)/],
+ ['ceorl','tech','Verwijderen vreemd lichaam farynx / gehoorgang','144712',/(vreemd voorwerp|corpus alienum|vreemd lichaam|corps [eé]tranger|visgraat|ar[eê]te)[^.]{0,40}(keel|farynx|pharynx|\boor|gehoorgang|oorkanaal|gorge|oreille|conduit auditif)|(keel|farynx|pharynx|\boor|gehoorgang|oorkanaal|gorge|oreille|conduit auditif)[^.]{0,40}(vreemd voorwerp|corpus alienum|vreemd lichaam|corps [eé]tranger|visgraat|ar[eê]te)/],
+ ['intub','rea','Intubatie','350033',/ge[iï]ntubeerd|intub|endotracheale? tube|\bett\b|\brsi\b|\biot\b/],
+ ['trach','rea','Tracheotomie','353172',/trache[oa]?tomie|tracheostomie|trach[eé]otomie|coniotomie|cricothyro|crico-thyro/],
+ ['mce','rea','Uitwendige hartmassage (1×/dag)','149133',/hartmassage|borstcompressie|thoraxcompressie|\bcpr\b|\brcp\b|\bbls\b|\bacls\b|cardiopulmonale reanimatie|gereanimeerd|\breanimatie\b(?! ?(code|beleid))|massage cardiaque|\bmce\b|r[eé]animation cardio/],
+ ['defib','rea','Defibrillatie','212111',/gedefibrilleerd|defibrillatie|d[eé]fibrillation|\bdc[- ]?sho(c)?k|geshockt|geshockeerd|(shock|schok)(ken)? toegediend|\bchoc [eé]lectrique|elektrische cardioversie|electrische cardioversie|cardioversion [eé]lectrique/],
+ ['pace','rea','Uitwendige pacing','212111',/(externe|uitwendige|transcutane|transthoracale) pacing|pacing (externe|transcutan)|\btcp\b|entra[iî]nement [eé]lectro-?systolique externe/],
+ ['cvk','rea','Plaatsing CVK of dialysekatheter','355552',/centrale (veneuze )?(lijn|katheter)|\bcvk\b|\bcvc\b|\bcvl\b|dialysekatheter|(jugularis|subclavia|femoralis)[^.]{0,15}katheter|cath[eé]ter (veineux )?central|voie (veineuse )?centrale|shaldon|cath[eé]ter de dialyse/],
+ ['pm','rea','Plaatsing voorlopige PM of Swan-Ganz','212214',/(tijdelijke|voorlopige) (pacemaker|pm|pacing)|swan[- ]?ganz|pacemaker (provisoire|temporaire)|transveneuze pacing|sonde (d'entra[iî]nement|endocavitaire)/],
+ ['mci','rea','Inwendige hartmassage','229191',/inwendige hartmassage|open hartmassage|massage cardiaque interne|clamshell/],
+ ['asc','punc','Ascitespunctie','355434',/ascitespunctie|ascites ?drain|ascites[^.]{0,20}(punctie|gepuncteerd)|paracent[eè]se|ponction d'ascite/],
+ ['pleud','punc','Pleurapunctie, diagnostisch (sinds 1/7/2025)','355994',/diagnostische (pleurapunctie|thoracocentese)|(pleurapunctie|ponction pleurale)[^.]{0,40}diagnost/],
+ ['pleu','punc','Pleurapunctie, therapeutisch: evacuatie vocht of lucht (sinds 1/7/2025)','356016',/pleura ?punctie|thoraco?cent[eè]se|pleura(vocht)?[^.]{0,20}(punctie|gepuncteerd)|exsufflat|ponction pleurale|naald ?(de)?compressie|naaldthoracocentese|needle decompression/],
+ ['drain','punc','Thoraxdrain (pleuradrain), met of zonder aspiratie (sinds 1/7/2025)','356031',/thoraxdrain|thoracostomie|pleuradrain|b[uü]lau|chest ?tube|drain (thoracique|pleural)|drainage thoracique|pigtail[^.]{0,30}(thorax|pleura|pneumothorax|\bpno\b)|(thorax|pleura|pneumothorax|\bpno\b)[^.]{0,30}pigtail/],
+ ['pl','punc','Lumbaalpunctie','355493',/lumba(a)?l(e)? ?punctie|\blp\b|ponction lombaire|ruggenprik/],
+ ['spk','punc','Suprapubische katheter (plaatsing)','262430',/(plaatsing|geplaatst|plaatsen|pose)[^.]{0,30}(suprapubi|sus-?pubi|cystostom)|suprapubische (katheter|sonde) geplaatst|cystostomie/],
+ ['sng','punc','Maagsonde bij kind < 7 j.','474250',/maagsonde|\bngs\b|\bsng\b|nasogastri|naso-gastri|sonde gastrique|levinsonde/],
+ ['abc','chir','Subcutaan abces insnijden','145574',/(abc[eè]s|absces|furunkel|furoncle|ge[iï]nfecteerde? (atheroom|cyste)|kyste (infect|surinfect))[^.]{0,60}(incisie|ge[iï]ncideerd|gedraineerd|drainage|geopend|opengelegd|insnijding|incis|drain[eé]|ouvert)|(incisie|insnijding|ge[iï]ncideerd|incision|drainage|\bi ?[&\/] ?d\b)[^.]{0,60}(abc[eè]s|absces|furunkel|furoncle)/],
+ ['pan','chir','Panaritium incisie van pulpa','145552',/panarit|paronych|\bfijt\b|\bomloop\b|tourniole|p[eé]rionyxis/],
+ ['nag','chir','Nagelvenestratie (subunguaal hematoom)','114052',/nagelvenestratie|trepanatie|tr[eé]panation|subungu|sous-ungu|nagel[^.]{0,20}(gefenestreerd|doorboord|geperforeerd)/],
+ ['mat','chir','Wegnemen subcutaan synthesemateriaal (HLK)','280033',/(verwijder|wegnemen|weggenomen|retrait|ablation|enlev)[^.]{0,40}(osteosynthe|synthesemateriaal|k-?dra(a)?d|kirschner|broche|cerclage)|(osteosynthe|synthesemateriaal|k-?dra(a)?d|kirschner|broche|cerclage)[^.]{0,30}(verwijderd|weggenomen|retir)/],
+ ['hemi','chir','Insnijding hemorroïdale trombose','472054',/(hemorro[iï]d|haemorro[iï]d|h[eé]morro[iï]d|aambei|perianale?)[^.]{0,30}(tromb|thromb)|(tromb|thromb)[^.]{0,30}(hemorro|h[eé]morro|aambei|perian)/],
+ ['ongl','chir','Extractie ingegroeide nagel','145530',/ingegroeide (teen)?nagel|unguis incarnatus|onychocrypt|ongle incarn[eé]|wigexcisie|wigresectie|\bemmert|nagelextractie|(teen)?nagel(rand)?[^.]{0,20}(verwijderd|ge[eë]xtraheerd|extractie)/],
  ['lsh','lux','Luxatie schouder (glenohumeraal)','296015',null],
  ['lshr','lux','Recidiverende luxatie schouder','296155',null],
- ['lpro','lux','Behandeling pijnlijke pronatie','296133',/pronatio dolorosa|pijnlijke pronatie|zondagsarm|radiuskop(je)?subluxatie/],
+ ['lpro','lux','Behandeling pijnlijke pronatie','296133',/pronatio dolorosa|pijnlijke pronatie|zondagsarm|radiuskop(je)? ?(sub)?luxatie|pronation douloureuse|chassaignac|nursemaid|pulled elbow/],
  ['lcou','lux','Luxatie – fractuur elleboog m/r','296295',null],
  ['ld1','lux','Luxatie van een vinger','296096',null],
  ['ld2','lux','Luxatie van 2 of meer vingers (zelfde hand)','296111',null],
@@ -337,7 +337,7 @@ const ACTS=[
  ['gva','gips','Gips onderarm (VA)','297150',null],
  ['gava','gips','Gips elleboog (AVA)','297172',null],
  ['gvi','gips','Gips vinger – vingers','297113',null],
- ['cont','cont','Contentietoestel (huidtractie heupfractuur)','145250',/huidtractie|contentietoestel|tractie[^.]{0,30}heup/]
+ ['cont','cont','Contentietoestel (huidtractie heupfractuur)','145250',/huidtractie|contentietoestel|tractie[^.]{0,30}heup|\bbuck|traction (cutan[eé]e|coll[eé]e)/]
 ];
 const SUT=[['sfl','Hechting gelaat < 3 wonden','148013'],['sfg','Hechting gelaat 3 of meer wonden','148035'],['sal','Hechting andere (ook mond, tong) < 3 wonden','148094'],['sag','Hechting andere (ook mond, tong) 3 of meer wonden','148116']];
 // Bron: RIZIV-tariefomzendbrieven artsen (deel, datum van toepassing). Honorarium 100 %, incl. accreditatiesupplement Q waar van toepassing.
@@ -374,8 +374,13 @@ const POSTNEG=/^\s*(\w+\s)?(niet|was niet|werd niet|overbodig)\b/;
 function sentences(t){return t.replace(/\r/g,'').split(/(?<=[.;!?\n])\s+/).map(s=>s.trim()).filter(Boolean)}
 const cut=s=>s.length>140?s.slice(0,137)+'…':s;
 function find(ss,re,neg=true){for(const s of ss){const l=s.toLowerCase(),m=l.match(re);if(!m)continue;if(neg&&(NEG.test(l.slice(0,m.index))||POSTNEG.test(l.slice(m.index+m[0].length,m.index+m[0].length+25))))continue;return cut(s)}return null}
-const FACE=/aangezicht|gelaat|voorhoofd|wenkbrauw|ooglid|oogleden|neus|\blip|\bkin\b|wang|oorschelp|\boor\b|slaap|jukbeen|mond/;
-const NUMW={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6};
+const FACE=/gezicht|gelaat|voorhoofd|fronta|wenkbrauw|supra-?orbit|ooglid|oogleden|palpebr|\bneus|nasa(a)?l|\b(onder|boven)?lip(pen)?\b|lippenrood|vermilion|\bkin\b|mentum|menton|wang|jukbeen|zygom|oorschelp|\boor\b|oorlel|auricul|\bslaap\b|tempora|sourcil|paupi[eè]re|\bnez\b|l[eè]vre|joue|visage|\bface\b|oreille|arcade|pommette|\bfront\b/;
+const MOUTH=/(binnenzijde|binnenkant|mucosa|slijmvlies|muqueuse)[^.,]{0,25}l(ip|[eè]vre)\w*/g;
+const SUTRE=/\b(ge)?he[ch]{1,2}t(ing|ig|ng|en|e)?|\bhola\b|\bgesutu|\bsutu|sutur|hechtpunt|nietje|\bgeniet\b|agraf|\bstaple|(?<!s)lijm|histoacryl|dermabond|glubran|indermil|liquiband|colle (tissulaire|biologique|cutan)|points? de suture/;
+const SUTRM=/(verwijder\w*|wegnemen|weghalen|retirer|ablation)[^.;]{0,25}(hechting\w*|draadjes|nietjes|agrafes|fils|points)|(hechting\w*|draadjes|nietjes|agrafes|fils|points)[^.;]{0,40}(verwijder\w*|wegnemen|weghalen|retirer|[oô]ter)|controle (van de )?(wonde|hechting\w*)/g;
+const BODY=/hoofdhuid|schedel|capillit|occipit|pari[eë]ta|cuir chevelu|scalp|\bhand|vinger|duim|onderarm|bovenarm|\barm\b|elleboog|pols|knie|onderbeen|scheen|\bbeen\b|voet|hiel|teen|tenen|\bdij|rug\b|romp|thorax|buik|mond|tong|gingiva|tandvlees|mucosa|slijmvlies|muqueuse|doigt|main\b|bras\b|jambe|genou|pied|bouche|langue|dos\b/;
+const WREG=/wonde|wond\b|snijwond|scheurwond|kapwond|lacera|\blac\b|plaie|coupure|entaille|hoofdhuid|schedel|capillit|occipit|pari[eë]ta|cuir chevelu|scalp/;
+const NUMW={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,beide:2,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,meerdere:3,multipele:3,verschillende:3,multiples:3,plusieurs:3};
 function section(t,re){const m=t.match(re);return m?t.slice(m.index):''}
 
 function analyse(){
@@ -391,21 +396,21 @@ function analyse(){
  if(am)$('age').value=am[1]||am[2]||am[3];
  const age=$('age').value===''?null:+$('age').value;
  // reanimatie op afdeling / overlijden
- const ccS=find(ss,/(reanimatie|oproep|opgeroepen)[^.]{0,40}(afdeling|verdieping|kamer)|interne mug|overlijdensattest|vaststelling (van )?(het )?overlijden|overlijden vastgesteld/,false);
+ const ccS=find(ss,/(reanimatie|oproep|opgeroepen)[^.]{0,40}(afdeling|verdieping|kamer)|interne mug|overlijdensattest|vaststelling (van )?(het )?overlijden|overlijden vastgesteld|constat(ation)? de d[eé]c[eè]s|certificat de d[eé]c[eè]s|r[eé]animation [aà] l'[eé]tage/,false);
  if(ccS){$('m-cc').checked=true;
    const dm=low.match(/(overleden|overlijden|dood verklaard)[^.]{0,30}?(\d{1,2})[u:h.](\d{2})/);
    $('death').checked=/overl(eden|ijden)|dood verklaard/.test(low);if(dm)$('deathTime').value=dm[2].padStart(2,'0')+':'+dm[3]}
  else if($('m-cc').checked)$('m-urg').checked=true;
  // aankomst
  let arr=null,ae,mugHint=false;
- if(find(ss,/eigen initiatief|eigen beweging|komt zelf|zelf naar (de )?spoed|op eigen houtje/,false))arr='self';
- else if(ae=find(ss,/\bmug\b|\bpit\b/,false)){arr='amb';mugHint=/\bmug\b/i.test(ae)}
- else if(find(ss,/ziekenwagen|ambulance|via (de )?(100|112)\b|\b(100|112)[- ]?(oproep|ziekenwagen|dienst)/,false))arr='amb';
- else if(find(ss,/verwijsbrief|verwezen (door|via)|op verwijzing|huisarts verwijst|verwijzing (door|van) (de )?(huisarts|ha|wachtpost)|\bhap\b|huisartsenwachtpost/,false))arr='ref';
+ if(find(ss,/eigen initiatief|eigen beweging|komt zelf|zelf naar (de )?spoed|op eigen houtje|eigen vervoer|spontaan (aangemeld|naar|op spoed|gekomen)|(gebracht|meegebracht|vergezeld) door (de |zijn |haar )?(familie|partner|ouders|moeder|vader|echtgeno|zoon|dochter|vriend)|propre initiative|de (sa|son) propre chef|vient (de lui|d'elle)-m[eê]me|amen[eé]e? par (sa |son |ses )?(famille|parents|m[eè]re|p[eè]re|[eé]pou|conjoint)/,false))arr='self';
+ else if(ae=find(ss,/\bmug\b|\bpit\b|\bsmur\b/,false)){arr='amb';mugHint=/\bmug\b|\bsmur\b/i.test(ae)}
+ else if(find(ss,/ziekenwagen|ambulance|\bdgh\b|dringende geneeskundige hulp|via (de |le )?(100|112)\b|\b(100|112)[- ]?(oproep|ziekenwagen|dienst|ambulance)|ambulanciers?/,false))arr='amb';
+ else if(find(ss,/verwijsbrief|verwezen (door|via)|op verwijzing|(huisarts|\bha\b|wachtdokter|specialist) (verwijst|stuurt)|verwijzing (door|van) (de )?(huisarts|ha|wachtpost)|\bhap\b|wachtpost|(gestuurd|doorgestuurd) door (de |zijn |haar )?(huisarts|ha|wachtdokter|arts|specialist)|adress[eé]e? par|envoy[eé]e? par (son|sa|le|la) (m[eé]decin|g[eé]n[eé]raliste|docteur)|lettre (de r[eé]f[eé]rence|du m[eé]decin)|r[eé]f[eé]r[eé]e? par/,false))arr='ref';
  if(arr)$('a-'+arr).checked=true;
  // bestemming, eerst in het beleid
  const pol=sentences(section(t,/opnamebeleid|\bbeleid|besluit|conclusie|dispositie/i)||t);
- const DEST=[['icu',/intensieve zorg|\biz\b|\bicu\b|\bccu\b|\bmicu\b|coronaire zorg/],['stroke',/stroke ?unit/],['trans',/transfer|getransfereerd|overgebracht naar|overplaatsing/],['obs',/obs(ervatie)? spoed|observatie|blijft (ter observatie|op spoed)|nacht op spoed/],['hosp',/opname|opgenomen|hospitalisatie|gehospitaliseerd|opnemen/],['home',/naar huis|ontslag|ambulant|thuis/]];
+ const DEST=[['icu',/intensieve zorg|\biz\b|\bicu\b|\bccu\b|\bmicu\b|coronaire zorg|soins intensifs|\busi\b|intensive care/],['stroke',/stroke ?unit|unit[eé] (neuro-?vasculaire|stroke)/],['trans',/transfer|getransfereerd|overgebracht naar|overplaatsing|overgeplaatst|interhospita/],['obs',/obs(ervatie)? spoed|observatie|blijft (ter observatie|op spoed)|nacht op spoed|observation aux urgences/],['hosp',/opname|opgenomen|hospitalisatie|gehospitaliseerd|opnemen|hospitalis|admis (en|dans|[aà] l)/],['home',/naar huis|huiswaarts|ontslag|ambulant|thuis|domicile|rentre chez|\brad\b/]];
  let dest=null;
  for(const [k,re] of DEST){const s=find(pol,re);if(s){dest=k;$('destEv').textContent='Brief: « '+s+' »';break}}
  if(dest)$('d-'+dest).checked=true;
@@ -414,39 +419,48 @@ function analyse(){
    $('transMug').checked=!!(ts&&/\bmug\b|begeleid(ing)? door|spoedarts|urgentist|met arts/i.test(ts));
    $('ecgTrans').checked=/(ecg|ekg)[^.]{0,50}(tijdens|onderweg)[^.]{0,20}(transport|transfer|rit)|(tijdens|onderweg)[^.]{0,30}(transport|transfer|rit)[^.]{0,40}(ecg|ekg)/.test(low);}
  // ECG
- const e=find(ss,/\becg\b|\bekg\b|elektrocardiogram|electrocardiogram/,false);
+ const e=find(ss,/\be[ck]g'?s?\b|elektrocardiogra|electrocardiogra|[eé]lectrocardiogramme/,false);
  $('ecg').checked=!!e;if(e)$('ecgEv').textContent='Brief: « '+e+' »';
  // generieke prestaties
  ACTS.forEach(a=>{if(!a[4])return;const s=find(ss,a[4]);if(!s)return;
    if((a[0]==='ivk'||a[0]==='sng')&&!(age!==null&&age<7))return;
    if(a[0]==='spk'&&on('x-spkr'))return;
+   if(a[0]==='gaz'&&/vene|veine|\bvbg\b/i.test(s)&&!/arteri|art[eé]ri/i.test(s))return;
    if(a[0]==='pleu'&&/diagnost/i.test(s)&&!/therapeut|evacu|ontlast|exsuffl/i.test(s))return;
    mark(a[0],s)});
  // hechtingen (aantal wonden)
- let nF=0,nO=0,sutS=null;
- for(const s of ss){const l=s.toLowerCase(),m=l.match(/gehecht|hechting|hechtingen|histoacryl|dermabond|gelijmd|steristrip|nietjes|geniet\b|agrafe/);if(!m||NEG.test(l.slice(0,m.index))||/verwijder|wegnemen|laten verwijderen|controle/.test(l))continue;
-   const nm=l.match(/(\d+|een|één|twee|drie|vier|vijf|zes) ?(snij|scheur|lacero|kap)?wonde?n?\b/);const n=nm?(NUMW[nm[1]]||+nm[1]||1):1;
-   if(FACE.test(l))nF+=n;else nO+=n;sutS=sutS||s}
- $('nFace').value=nF;$('nOther').value=nO;if(sutS)$('sutEv').textContent='Brief: « '+cut(sutS)+' » · controleer het aantal wonden.';
+ let nF=0,nO=0,sutS=null,sutWarn=[];const seen=new Set();
+ for(let i=0;i<ss.length;i++){const l0=ss[i].toLowerCase(),l=l0.replace(SUTRM,' '),m=l.match(SUTRE);if(!m||NEG.test(l.slice(0,m.index)))continue;
+   // context: de zin zelf, anders tot 2 vorige zinnen voor locatie en aantal
+   let ctx=l;if(!FACE.test(ctx)&&!BODY.test(ctx))ctx=[ss[i-2]||'',ss[i-1]||'',l].join(' ').toLowerCase();
+   const cx=ctx.replace(MOUTH,' ');
+   const face=FACE.test(cx);
+   const nm=cx.match(/(\d+|een|één|twee|drie|vier|vijf|zes|zeven|acht|beide|une|deux|trois|quatre|cinq|six|meerdere|multipele|verschillende|multiples|plusieurs) ?(snij|scheur|lacero|kap|hoofd|aangezichts?)?(wonde?n?|wonden|lacerat\w*|plaies?|coupures?|letsels)\b/);
+   let n=nm?(NUMW[nm[1]]||+nm[1]||1):1;
+   if(nm&&/meerdere|multipele|verschillende|multiples|plusieurs/.test(nm[1]))sutWarn.push('« '+nm[0]+' »: aantal niet exact');
+   const lm=face?cx.match(FACE):cx.match(BODY),key=(face?'F':'O')+(lm?lm[0]:'');
+   if(!nm){if(seen.has(key))continue;seen.add(key)}else seen.add(key);
+   if(face)nF+=n;else nO+=n;sutS=sutS||ss[i]}
+ $('nFace').value=nF;$('nOther').value=nO;if(sutS)$('sutEv').textContent='Brief: « '+cut(sutS)+' » · controleer het aantal wonden'+(sutWarn.length?' ('+sutWarn.join('; ')+')':'')+'.';
  // luxaties met reductie
- const LX=/luxatie|ontwrichting|geluxeerd|uit de kom/,RED=/reductie|gereduceerd|gereponeerd|repositie|reponeren|teruggezet|ingezet/;
+ const LX=/luxatie|luxation|luxé|ontwrichting|geluxeerd|uit de kom|\bdislocat/,RED=/reductie|gereduceerd|gereponeerd|repositie|reponeren|teruggezet|ingezet|terug op zijn plaats|r[eé]duction|r[eé]duit|kocher|cunningham|stimson|milch|\bfares\b|spaso|hippocrat|davos/;
  for(const s of ss){const l=s.toLowerCase(),i=l.search(LX);if(i<0||NEG.test(l.slice(0,i)))continue;if(!RED.test(l)&&!RED.test(low))continue;
-   const id=/schouder/.test(l)?(/recidiv/.test(l)?'lshr':'lsh'):/elleboog/.test(l)?'lcou':/vingers/.test(l)?'ld2':/vinger|\bpip\b|\bdip\b|duim/.test(l)?'ld1':/heup|prothese/.test(l)?'lhip':/patella|knieschijf/.test(l)?'lpat':/tenen/.test(l)?'lt2':/teen/.test(l)?'lt1':null;
+   const id=/schouder|[eé]paule|glenohum|gleno-hum/.test(l)?(/recidiv|r[eé]cidiv/.test(l)?'lshr':'lsh'):/elleboog|coude/.test(l)?'lcou':/vingers|doigts/.test(l)?'ld2':/vinger|\bpip\b|\bdip\b|\bmcp\b|duim|doigt|pouce/.test(l)?'ld1':/heup|hanche|prothe|\bthp\b/.test(l)?'lhip':/patella|knieschijf|rotule/.test(l)?'lpat':/tenen|orteils/.test(l)?'lt2':/teen|orteil|hallux/.test(l)?'lt1':null;
    if(id&&!on('x-'+id))mark(id,cut(s))}
  // fracturen (enkel vingers/tenen hebben een code)
- for(const s of ss){const l=s.toLowerCase(),m=l.match(/fractuur|breuk|\bfx\b|gebroken/);if(!m||NEG.test(l.slice(0,m.index)))continue;
-   const id=/vingers/.test(l)?'fd2':/vinger|phalanx|falanx|duim/.test(l)?'fd1':/teen|tenen|hallux/.test(l)?'ft':null;
+ for(const s of ss){const l=s.toLowerCase(),m=l.match(/fractu|breuk|\bfx\b|gebroken/);if(!m||NEG.test(l.slice(0,m.index)))continue;
+   const id=/vingers|doigts/.test(l)?'fd2':/vinger|phalan|falanx|duim|digit|doigt|pouce/.test(l)?'fd1':/teen|tenen|hallux|orteil/.test(l)?'ft':null;
    if(id&&!on('x-'+id))mark(id,cut(s))}
  // gips
- for(const s of ss){const l=s.toLowerCase();if(!/gips|\bcast\b|spalk/.test(l))continue;
-   const id=/\bdij|femur|knie/.test(l)?'gcp':/onderbeen|enkel|voet|tibia|fibula|malleol|achilles/.test(l)?'gob':/elleboog|bovenarm|humerus|brachio/.test(l)?'gava':/vinger|duim|phalanx|falanx/.test(l)?'gvi':/onderarm|pols|radius|ulna|scafo|scaph|hand/.test(l)?'gva':null;
+ for(const s of ss){const l=s.toLowerCase();if(!/gips|cast\b|spalk|pl[aâ]tre|attelle|\bbotte\b|\b(ava|va|cp|ob)[- ]?(gips|spalk)/.test(l))continue;
+   const id=/\bdij|femur|knie|cruro|\bcp\b|\bcm\b|cuisse|genou/.test(l)?'gcp':/onderbeen|enkel|voet|tibia|fibula|malleol|achilles|\bob\b|cheville|jambe|\bpied|botte/.test(l)?'gob':/elleboog|bovenarm|humerus|brachio|\bava\b|coude|bras\b/.test(l)?'gava':/vinger|duim|phalan|falanx|doigt|pouce|syndactyl/.test(l)?'gvi':/onderarm|pols|radius|ulna|scafo|scaph|hand|\bva\b|antebrach|avant-bras|poignet|colles|smith|\bmain\b/.test(l)?'gva':null;
    if(id&&!on('x-'+id))mark(id,cut(s))}
  // opvolging
  if(/geen orthopedische opvolging|follow-up via (de )?huisarts|opvolging (via|door) (de )?huisarts/.test(low))$('fu-gp').checked=true;
  else if(/externe orthopedische opvolging|kiest zelf|elders opgevolgd|opvolging elders/.test(low))$('fu-ext').checked=true;
  else $('fu-ortho').checked=true;
  // sedatie
- const sd=find(ss,/sedatie|propofol|ketamine|ketalar|etomidaat|etomidate|midazolam|dormicum|onder narcose/);
+ const sd=find(ss,/sedatie|ges[eé]deerd|s[eé]dation|propofol|diprivan|ketamine|ketalar|etomida|hypnomidate|midazolam|dormicum|onder narcose|algosedatie|narcose/);
  $('sed').value=sd?'0':'';if(sd)$('sedEv').textContent='Brief: « '+sd+' » · kies de juiste K/N-categorie van de verrichting.';
  // feedback
  const n=found.length+(e?1:0)+(nF+nO?1:0),m=[];
@@ -537,7 +551,7 @@ function compute(){
  const trans=patHere&&dest==='trans'&&on('transMug');
  if(trans){const tw=$('transName').value.trim()||'Arts transfer',tD=$('tDate').value,tT=$('tTime').value;
    add(tw,'590446','Honorarium interhospitaal transfer (MUG) van ambulante patiënt',tD,tT,'','','T');
-   if(on('ecgTrans'))add(tw,'475075','ECG tijdens het interhospitaal transport',tD,tT,'','','T');
+   if(on('ecgTrans')){add(tw,'475075','ECG tijdens het interhospitaal transport',tD,tT,'','','T');add(tw,'767056','Pseudocode ECG extramuraal (transport), samen met 475075',tD,tT,'','','T')}
    if(!tD||!tT)W('err','Uur 112-missie transfer ontbreekt','Vul datum en uur van de 112-missie voor de transfer in.');
    else if(D&&T&&dt(tD,tT)<dt(D,T))W('err','Uur transfer vóór de andere lijnen','Het uur van de 112-missie voor de transfer moet later zijn dan aankomst of 112-oproep.');
    if(on('ecgTrans')&&(on('ecg')||on('ecgRet')||on('ecgMug')))W('info','Meerdere ECG’s','ECG tijdens transport aanrekenbaar bovenop het ECG op spoed (volgens de dienst); controleer de dagregel 1×/dag in Oasis.');
@@ -628,7 +642,7 @@ function compute(){
  lines.filter(l=>l.off).forEach((l,i)=>cc('o'+l.code+'_'+i,`${dc(l.code)} (${l.nl}) staat NIET in Oasis`,l.why));
  if(mode==='urg'){cc('date',(trans?'Elke spoedlijn (behalve de transfer)':'Elke lijn')+' staat op de opnamedatum '+fmtD(D),'Niet op de ontslagdatum, ook niet als de patiënt na middernacht vertrok.');
    cc('cons','Juiste consultatiecode','Kwalificatie '+q+', '+(acc==='acc'?'geaccrediteerd':'niet geaccrediteerd')+', '+(val('arr')==='self'?'op eigen initiatief: zonder verwijsbrief':'verwezen of ziekenwagen: met verwijsbrief')+'.')}
- if(trans)cc('trT',`Transferlijnen (590446${on('ecgTrans')?' en ECG 475075':''}) op ${fmtD($('tDate').value)} om ${$('tTime').value||'—'}`,'Uur van de 112-missie voor de transfer, niet het uur van aankomst of 112-oproep.');
+ if(trans)cc('trT',`Transferlijnen (590446${on('ecgTrans')?' en ECG 475075 + 767056':''}) op ${fmtD($('tDate').value)} om ${$('tTime').value||'—'}`,'Uur van de 112-missie voor de transfer, niet het uur van aankomst of 112-oproep.');
  if(mode==='mug'&&mugt==='halle'&&on('sameDoc'))cc('same','Niet tegelijk MUG-honorarium én spoedconsultatie op naam van dezelfde arts','Enkel de interessantste optie blijft staan; de andere lijnen staan hierboven als « NIET in Oasis ».');
  if(mode==='mug'){cc('mugT',`Alle MUG-lijnen op ${fmtD(D)} om ${T||'—'} (uur 112-oproep)`,'Ook de consultatie bij terugkeer en het ECG bij terugkeer. Niet het uur van aankomst of ingave.');
    if(mugt==='halle'&&!on('sameDoc'))cc('mugDoc','Consultatie bij terugkeer op naam van de spoedarts, niet van de MUG-arts','')}
